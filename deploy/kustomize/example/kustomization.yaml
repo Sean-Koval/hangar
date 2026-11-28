@@ -41,7 +41,7 @@ configMapGenerator:
       # Spend guardrails (KAN-290). The base sets them on (docs/team-scale.md#spend-guardrails); put your team's
       # amounts here, and the zone your working day is in, so a daily cap resets at your midnight.
       - HANGAR_JOB_BUDGET_MAX_COST_USD=5
-      - HANGAR_PERSON_MAX_USD_PER_DAY=20
-      - HANGAR_PERSON_MAX_USD_PER_MONTH=400
-      - HANGAR_REPO_MAX_USD_PER_DAY=40
+      - HANGAR_PERSON_MAX_USD_PER_DAY=25
+      - HANGAR_PERSON_MAX_USD_PER_MONTH=500
+      - HANGAR_REPO_MAX_USD_PER_DAY=50
       - HANGAR_BUDGET_DAY_TIMEZONE=America/New_York
