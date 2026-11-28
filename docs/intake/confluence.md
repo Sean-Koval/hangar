@@ -48,3 +48,12 @@ A page that can't be read is a line in `jira-<key>.md`, never a job that doesn't
 - **Data Center.** On Data Center, links are listed, not read.
 - **Links inside a page.** hangar reads one level: the pages the ticket links to.
 - **Other sources.** Helpjuice and other knowledge bases can come later through the tracker plugin API.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Jira intake](jira.md) The token, the webhook and the configuration for Jira Cloud or Data Center.
+- [Who releases a ticket to agents](agent-release.md) Why only a person releases a Jira ticket, and how hangar checks.
+
+</div>

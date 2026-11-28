@@ -38,3 +38,12 @@ Then retry it from the console's deck, which is the same job again or a fresh on
 ## 4. Check it's over
 
 The `jobs-stuck` alert closes ten minutes after the last stuck job. Watch the next job start on the **hangar SLOs** dashboard. If the cause was hangar's, open a KAN ticket with the job id and its last events.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [A full disk or quota](disk-and-quota.md) When sandbox creates fail because a disk or a quota is full.
+- [Troubleshooting](../troubleshooting.md) What you see from the outside, and where to look.
+
+</div>

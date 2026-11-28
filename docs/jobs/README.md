@@ -148,3 +148,12 @@ listed in `HANGAR_JOB_CALLBACK_HOSTS`. That includes names that *resolve* to non
 sending. Context contents are never echoed in callbacks. The agent's summary and verification output are redacted
 for known secrets before they leave hangar.
 
+## Next
+
+<div class="af-next" markdown>
+
+- [After you submit a job](after-submit.md) The states a job goes through, and how you follow it.
+- [From GitHub, Slack and Jira](from-github-slack-jira.md) Starting a job from an issue, a PR comment, a Slack thread or a ticket.
+- [Working with the agent](working-with-the-agent.md) Following along, replying, taking over, the pull request, forks and best-of-N.
+
+</div>

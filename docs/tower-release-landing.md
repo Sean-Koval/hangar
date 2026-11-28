@@ -66,3 +66,13 @@ Nothing that goes wrong is ever an allow. In `enforce`:
 With `passport`, hangar exchanges its token at Tower's token endpoint for a 15-minute passport. The endpoint is `HANGAR_GOVERNANCE_TOKEN_URL`, by default `<HANGAR_GOVERNANCE_URL>/oauth/token`. hangar checks the passport against Tower's published keys before it uses it: issuer, audience, expiry and the chain of agents. It must name the agent `hangar`.
 
 A failed exchange fails every decision closed. Tower's decision API takes passports only once [Tower#14](https://github.com/Sean-Koval/tower/issues/14) lands, so keep `key` until then.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Governed approvals](governed-approvals.md) How hangar asks Tower before a risky call, a blocked host or a missing secret.
+- [Tower beside hangar on GKE](runbooks/tower.md) The settings for Tower on hangar's cluster.
+- [Governance break-glass](runbooks/break-glass.md) What to do when Tower is unreachable, or denies what it shouldn't.
+
+</div>

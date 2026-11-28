@@ -38,3 +38,12 @@ Work out how it got out, then shut that path:
 ## 4. Tell people and record it
 
 Tell the credential's owner and Sean. Open a KAN ticket with the timeline: when it leaked, when it was revoked, and where it went. Never put the secret, or any part of it, in the ticket, Slack or a commit.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [The vault key ring](../security/vault-key.md) Where the key that encrypts hangar's secrets lives, and how to rotate it.
+- [Secret scanning and redaction](../security/secret-scanning.md) What hangar scans before a push, and what gets past it.
+
+</div>

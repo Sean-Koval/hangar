@@ -32,3 +32,12 @@ For hangar, an admin can put an enforcing kind back to `shadow`, or turn on brea
 ## 4. Afterwards
 
 The alert closes ten minutes after the last fail-closed decision. Check that hangar's waiting approvals moved on: hangar re-reads each one's status once Tower answers. Open a KAN ticket for the outage, with Tower's cause.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Governance break-glass](break-glass.md) Putting a decision kind back from `enforce` to `shadow` or `off`.
+- [On call and escalation](on-call.md) Who answers Tower's alerts, and how fast.
+
+</div>

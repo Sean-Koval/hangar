@@ -92,3 +92,13 @@ ones a repo may name.
 hangar uses the file only as last seen by a sandbox of the job's own environment, or of one the allowlist names. It
 never uses the file as another environment's sandbox recorded it: its `setup` and `install` run before the read, and
 members make environments.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Builds](builds.md) Where the `install` step runs ahead of time, and what the image keeps.
+- [Services](services.md) Where a repo's services run, and which images and sizes are allowed.
+- [Agent-led setup](agent-led-setup.md) How agents write the file for a repo nobody has configured.
+
+</div>

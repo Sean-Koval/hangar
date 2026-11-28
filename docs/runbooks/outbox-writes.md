@@ -62,3 +62,12 @@ Two kinds of `failed` objects aren't retried:
   `run.json` lists it in `withheld`. Nothing to do in the outbox; find where the secret came from.
 - **`its staged payload is gone`**: the staged copy disappeared from the volume (a lost or replaced volume).
   `hangar outbox backfill` skips runs that already have queue records, so those objects stay missing.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Run capture: the outbox](outbox.md) Switching the outbox on and keeping it healthy.
+- [Run capture (hangar.run/v1)](../api/outbox.md) The objects hangar writes for each finished run.
+
+</div>

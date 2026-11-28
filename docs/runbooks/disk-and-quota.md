@@ -44,3 +44,12 @@ A failed create that isn't a quota is usually an image pull or a node that won't
 ## Afterwards
 
 The disk alerts close when usage is back under the threshold for their window. Open a KAN ticket if the disk or quota needs a lasting change.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [GKE capacity for 60 sessions](../team-scale/gke-capacity.md) The quotas to request, and what fills a node's disk.
+- [A stuck job](stuck-job.md) When a job is queued or starting for too long.
+
+</div>

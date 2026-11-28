@@ -33,3 +33,12 @@ Then submit one small job, or wait for the next real one, and watch it start on 
 ## 4. Afterwards
 
 Open a KAN ticket for the bad change: what broke, and the check that would have caught it before the deploy. Tower has its own [rollback](https://sean-koval.github.io/tower/deploy/#roll-back) for a bad Tower deploy.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Deploying from CI/CD](../cicd.md#4-when-it-fails-it-rolls-back) The rollback a failed deploy runs.
+- [A deploy waiting too long](deploy.md) What to do when production falls behind main.
+
+</div>

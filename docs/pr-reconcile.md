@@ -31,3 +31,12 @@ A correction is a symptom, not a fix. The reconcile keeps hangar's counts right,
 ## Backfilling old merges
 
 Nothing to run by hand. The first pass after an upgrade reads every PR hangar still counts as open, so PRs merged weeks ago are recorded at startup.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Landing](landing.md) What the `pull_request` webhook drives: an approval lands the PR.
+- [Outcome labels on a merged PR](api/outcome-labels.md) What the merge kept of the agent's work.
+
+</div>

@@ -59,3 +59,12 @@ An App installation token has no user, so it passes.
 hangar's own release check runs only where a Jira job starts: the webhook, an Automation request or a `/hangar`
 comment. `hangar env local` has no Jira door. So a local run that you start yourself counts as your release: you
 chose the ticket and started the agent. The identity check above still applies, so the agent can't act as you.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Running one on your computer](local-run.md) How `hangar env local` starts an environment spec on a laptop.
+- [Linked accounts and inbox delivery](../team/linked-accounts.md) How an admin links a GitHub, Slack or Jira account to a hangar person.
+
+</div>

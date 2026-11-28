@@ -31,3 +31,12 @@ awk '{ e += $2 + $3 } END { printf "%d PRs, %d review events, %.2f per merged PR
 Put the summary line, the dates and `baseline.txt` on the repo's onboarding ticket in Jira. Then compare it with `reviewer_attention.events_per_merged_pr` from `hangar metrics weekly --repo owner/repo-1`.
 
 The two differ in one way. The baseline counts humans' PRs, and hangar counts agent PRs. Change both if the definition changes.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Weekly adoption metrics](metrics.md) What hangar records, and how it computes the standup line.
+- [The per-repo checklist](runbooks/repo-checklist.md) The onboarding steps each repo goes through.
+
+</div>

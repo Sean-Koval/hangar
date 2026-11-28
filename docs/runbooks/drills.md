@@ -62,3 +62,12 @@ install too, since real records exercise more of each model.
 | 2026-11-17 | main at `ca88be3` | Upgrade from v0.2.0, both rollbacks | Pass | 1.7 s (by restore) |
 
 Add a row for each drill, newest at the bottom. The tests run both drills on every change too (`tests/test_ops_drill.py`).
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Backups and recovery objectives](recovery.md) What holds hangar's state, and how much can be lost.
+- [Backups and restore on GKE](../gke/backups.md) Backing up and restoring hangar's database.
+
+</div>

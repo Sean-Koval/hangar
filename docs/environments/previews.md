@@ -40,3 +40,12 @@ take no other ingress.
 The proxy drops hangar's credentials, but it can't tell the app's own cookies from others the browser sends. Under
 `preview.example.com`, cookies your SSO or intranet set for `example.com` would reach the agent's app. A domain of its
 own (as `githubusercontent.com` is GitHub's) also keeps the agent's pages from being same-site with your other apps.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [The repo's own file](repo-file.md) Where a repo declares its `ports:`.
+- [The service supervisor](supervisor.md) One command for the agent to start, restart and read the environment's processes.
+
+</div>

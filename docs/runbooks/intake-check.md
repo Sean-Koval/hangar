@@ -59,3 +59,12 @@ setup caused it. In that case fix the setup and run the check again.
 
 A ticket with an open job never starts a second one. Once its job has finished, moving the ticket back to the trigger
 status starts a new job. That is a deliberate re-request, not a duplicate, so this check doesn't test it.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Jira intake](../intake/jira.md) The token, the webhook and the configuration behind the Jira door.
+- [Acceptance on the cluster](../acceptance.md) The suite that proves a deploy over REST and MCP.
+
+</div>

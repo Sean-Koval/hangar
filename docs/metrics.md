@@ -98,3 +98,12 @@ Yesterday: 14 agent PRs merged, 3 abandoned (2 flaky_env, 1 unlabelled), review 
 ```
 
 On Mondays the line covers last week (UTC) instead and adds yield, active delegators and review events per merged PR. The line also says how many new jobs review-aware admission (#159) holds for review capacity. Unset the channel to stop the line.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Cost reporting](cost-reporting.md) What a team's agent work cost, and what it bought.
+- [Reviewer attention baseline](metrics-baseline.md) Recording a repo's number from before hangar's first job there.
+
+</div>
