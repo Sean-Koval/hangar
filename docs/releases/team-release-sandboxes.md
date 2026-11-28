@@ -1,6 +1,6 @@
 # The team release: step 9, front doors
 
-For the admin upgrading to the [team release](team-release.md) (#75–#117): what to set up on GitHub and Jira so work reaches hangar and approved PRs land.
+For the admin upgrading to the [team release](team-release.md) (#75–#117): what to set up on GitHub and Jira so work reaches hangar and approved PRs land.<span id="the-team-release-steps-911-front-doors-and-sandboxes"></span>
 
 Steps 1–8 are on [the procedure](team-release-procedure.md). Step 10 starts with [egress allowlists](team-release-egress.md), and steps 12–14 and the rollback are on [operations](team-release-operations.md).
 
