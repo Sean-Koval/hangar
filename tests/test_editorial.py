@@ -46,7 +46,6 @@ LONG_PAGES: dict[str, tuple[int, int, str]] = {
     "api/outbox.md": (1517, 26, CONTRACT),
     "api/traces.md": (1704, 31, CONTRACT),
     "api/trials.md": (953, 12, CONTRACT),
-    "caches.md": (1784, 26, LATER + "what is cached, the store"),
     "changesets.md": (1397, 21, LATER + "the profile, the apply"),
     "ci.md": (1635, 8, LATER + "the pre-merge job, main's full run"),
     "cicd.md": (1497, 29, LATER + "the setup script, the pipeline"),

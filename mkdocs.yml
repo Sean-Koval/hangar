@@ -192,7 +192,11 @@ nav:
           - Computer use:
               - computer-use.md
               - "Computer use under gVisor, and self-diagnosis": computer-use/troubleshooting.md
-          - Build caches: caches.md
+          - Build caches:
+              - caches.md
+              - Dependency caches: caches/dependency.md
+              - Compile caches: caches/compile.md
+              - Operating the build caches: caches/operating.md
       - Usage and insight:
           - Activity, usage and budgets: activity.md
           - Observability:
