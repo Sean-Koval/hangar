@@ -208,7 +208,12 @@ nav:
       - Overview: reference.md
       - APIs:
           - The Fleet API: api/fleet.md
-          - hangar-envd: envd.md
+          - hangar-envd:
+              - envd.md
+              - How hangar-envd is secured: envd/security.md
+              - What hangar-envd saves: envd/performance.md
+              - hangar-envd and E2B clients: envd/e2b.md
+              - Building and shipping hangar-envd: envd/building.md
           - Trace export (hangar.trace/v1): api/traces.md
           - What a command wrote and ran: api/shell-facts.md
           - Importing a Claude Code session: api/trace-import.md
