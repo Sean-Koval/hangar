@@ -23,9 +23,9 @@ hangar doctor                                 # the deploy, the loops, anything 
 ```
 
 While it's off, nothing receives webhooks. On its next start hangar asks GitHub to redeliver the deliveries it missed,
-but GitHub keeps them for 3 days only ([redelivering webhooks][redeliver]: "You can redeliver webhook deliveries that
+but GitHub keeps them for 3 days only ([redelivering webhooks](https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks): "You can redeliver webhook deliveries that
 occurred in the past 3 days"), so a `/hangar` label or comment from earlier in the week is lost: add it again. Jira
-retries a failed webhook up to five times, 5 to 15 minutes apart ([Jira webhooks][jirahooks]), and has no
+retries a failed webhook up to five times, 5 to 15 minutes apart ([Jira webhooks](https://developer.atlassian.com/cloud/jira/platform/webhooks/)), and has no
 redelivery, so a Jira issue moved during the week is lost: move it again. Slack events and slash commands are lost
 too. A hold from `off` ends by itself at its date, and the next scheduled power-up then brings everything back; pick a
 date after your return, or come back with `power.sh up`.

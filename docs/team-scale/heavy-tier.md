@@ -29,7 +29,7 @@ n2d-standard-16 Spot node holds 14 standard sandboxes at ~$0.023 each an hour, s
 
 ## Packing an n2-standard-32
 
-From GKE's reservation formulas ([plan node sizes][nodes], the conservative case) and kata-deploy's RuntimeClass
+From GKE's reservation formulas ([plan node sizes](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/plan-node-sizes), the conservative case) and kata-deploy's RuntimeClass
 overhead for its QEMU runtime (320 MiB and 250 m a pod, [kata-deploy chart][kata-rc]); *estimates*, not measured:
 
 | | |

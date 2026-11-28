@@ -6,8 +6,8 @@ Which node type, how many nodes and which quotas hold 60 sandboxes on GKE, for w
 ## Node type: why AMD
 
 GKE Sandbox (gVisor) uses Linux core scheduling against side channels, and **on Intel machine types it turns
-Hyper-Threading off by default** ([GKE Sandbox][sandbox]); with SMT off a VM shows half its vCPUs
-([Configure SMT][smt]), and it is still billed for all of them. AMD machine types keep SMT on. So the previous default,
+Hyper-Threading off by default** ([GKE Sandbox](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/sandbox-pods)); with SMT off a VM shows half its vCPUs
+([Configure SMT](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/configure-smt)), and it is still billed for all of them. AMD machine types keep SMT on. So the previous default,
 an `n2-standard-8`, gives gVisor pods **4 usable vCPUs**, not 8: with 2-vCPU sandboxes reserving their full limit,
 that is *one sandbox per node*, and `sandbox_max_nodes = 4` meant about 4 sandboxes in all. (This follows from the
 docs; nobody has measured it on this cluster. `kubectl get nodes -o jsonpath='{..allocatable.cpu}'` on a sandbox
@@ -19,7 +19,7 @@ nested virtualization, so `kata_machine_type` is unchanged. (Keeping Intel and t
 
 ## Packing
 
-Allocatable per node, from GKE's reservation formulas ([plan node sizes][nodes]; node pools created on GKE 1.36 or
+Allocatable per node, from GKE's reservation formulas ([plan node sizes](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/plan-node-sizes); node pools created on GKE 1.36 or
 earlier, the conservative case) less an *estimate* of ~0.5 vCPU and ~1 GiB for the node's DaemonSets (Dataplane V2,
 metadata server, logging and metrics agents, CSI):
 
@@ -35,7 +35,7 @@ metadata server, logging and metrics agents, CSI):
 Why request half the CPU: a coding agent spends most of a turn waiting on the model, then bursts (tests, builds).
 Each sandbox keeps its 2-vCPU limit and its full 4 GiB; only the CPU it is *guaranteed* under contention halves.
 Memory is never overcommitted, so nothing is OOM-killed for its neighbours. gVisor enforces both limits only when all
-containers set them (they do) ([GKE Sandbox][sandbox]).
+containers set them (they do) ([GKE Sandbox](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/sandbox-pods)).
 
 **Services** ([environments.md](../environments/services.md)) are sidecars in the sandbox's pod, so their requests add to
 it, up to `HANGAR_ENV_SERVICES_MAX_CPUS` and `HANGAR_ENV_SERVICES_MAX_MEMORY_GB` (2 and 2 GiB by default; the repo
@@ -43,15 +43,15 @@ writes each service's size, the budget caps the sum). A sandbox that uses the wh
 7 a node (CPU-bound) instead of 14. Size the node count for the share of sessions whose repos declare services.
 
 **gVisor overhead.** Google gives no number for gVisor ("dynamic overhead with low base memory for the userspace
-kernel") and declares no pod overhead for it ([GKE Sandbox][sandbox]). Google doesn't say where the sentry's memory is
+kernel") and declares no pod overhead for it ([GKE Sandbox](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/sandbox-pods)). Google doesn't say where the sentry's memory is
 charged; gVisor runs it in the pod's cgroup, so expect it to come out of the sandbox's own 4 GiB rather than the
 node's (*estimate*: tens of MB per sandbox). Agents that need the whole 4 GiB should get a larger
 `resources.memory_gb`.
 
 **Disk is the next limit.** gVisor writes a sandbox's root filesystem (the workspace lives there) to a file in the
-container's upper layer on the node's boot disk ([rootfs overlay][overlay]), so it counts as ephemeral storage. GKE
+container's upper layer on the node's boot disk ([rootfs overlay](https://gvisor.dev/blog/2023/05/08/rootfs-overlay/)), so it counts as ephemeral storage. GKE
 keeps 10% of the boot disk for eviction plus min(50%, 6 GiB + 35%, 100 GiB) for the system ([plan node
-sizes][nodes]): a 200 GB disk leaves ~104 GiB for environment images and 14 workspaces, a 100 GB one ~49 GiB.
+sizes](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/plan-node-sizes)): a 200 GB disk leaves ~104 GiB for environment images and 14 workspaces, a 100 GB one ~49 GiB.
 Sandboxes set no ephemeral-storage request unless their environment sets `resources.disk_gb`, so a full disk shows as
 DiskPressure evictions, not as a scheduling wait. Keep `sandbox_disk_gb = 200` at 14 a node, and check
 `kubectl describe node` on a busy node (*not measured*).
@@ -68,7 +68,7 @@ DiskPressure evictions, not as a scheduling wait. Keep `sandbox_disk_gb = 200` a
 sandbox pool at its maximum, `CPUS_ALL_REGIONS` to
 match, and `SSD_TOTAL_GB` ≥ 2,250: 10 sandbox nodes with 200 GB pd-balanced boot disks, the system pool at its
 2 nodes of 100 GB, and the 20 GiB `hangar-data` volume (the default quota is 500 GB; pd-balanced counts against it,
-[quotas][quotas]). Don't halve it with `sandbox_disk_gb = 100` at 14 sandboxes a node (see *Disk* above). Spot VMs
+[quotas](https://docs.cloud.google.com/compute/quotas)). Don't halve it with `sandbox_disk_gb = 100` at 14 sandboxes a node (see *Disk* above). Spot VMs
 take standard `N2D_CPUS` quota unless the region has been granted preemptible quota. `hangar doctor` and the create
 error name the quota when a scale-up is refused for one.
 
