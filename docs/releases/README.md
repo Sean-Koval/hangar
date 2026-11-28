@@ -5,7 +5,7 @@ it starts, what you configure, the ordered steps and how to roll back. The proce
 and when to deploy, is on [upgrading.md](../upgrading.md). What each PR added is in
 [CHANGELOG.md](https://github.com/Sean-Koval/hangar/blob/main/CHANGELOG.md).
 
-<div class="hg-stack" markdown>
+<div class="af-table--stack" markdown>
 
 | Release | Tag | Pages |
 | --- | --- | --- |
