@@ -359,7 +359,11 @@ nav:
               - "One hangar for a team": releases/team-release.md
               - "One hangar for a team: changed defaults": releases/team-release-changes.md
               - "One hangar for a team: backup to budgets": releases/team-release-procedure.md
-              - "One hangar for a team: doors and sandboxes": releases/team-release-sandboxes.md
+              - "One hangar for a team: front doors": releases/team-release-sandboxes.md
+              - "One hangar for a team: egress allowlists": releases/team-release-egress.md
+              - "One hangar for a team: sandbox settings": releases/team-release-environments.md
+              - "One hangar for a team: the heavy tier and caches": releases/team-release-heavy.md
+              - "One hangar for a team: models and the canary": releases/team-release-models.md
               - "One hangar for a team: operations, rollback": releases/team-release-operations.md
               - "Upgrading an early install": releases/overnight-stack.md
               - "Early install: changed defaults": releases/overnight-stack-defaults.md

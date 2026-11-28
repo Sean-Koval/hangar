@@ -80,7 +80,7 @@ If some people can't have a key by the rollout, set `HANGAR_SUBSCRIPTION_LOGINS=
 On GKE, `deploy/k8s/config.yaml` sets `HANGAR_GATEWAY_URL`, `HANGAR_EGRESS_URL` and `HANGAR_INTAKE_POSTURE=enforce`.
 Check that your `hangar-site` doesn't override them. On Docker, [turn on the gateway](../security/git-gateway/setup.md#turning-it-on)
 (on a laptop, `http://host.docker.internal:8788`). Set up the proxy as in
-[step 10a of the team release](team-release-sandboxes.md#10a-egress-allowlists). If either isn't ready on the day,
+[step 10a of the team release](team-release-egress.md#10a-egress-allowlists). If either isn't ready on the day,
 set `HANGAR_INTAKE_POSTURE=warn` on v0.2.0, and unset it before the next release, which refuses it.
 
 ## 3. Run the merge dry run

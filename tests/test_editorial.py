@@ -96,7 +96,6 @@ LONG_PAGES: dict[str, tuple[int, int, str]] = {
     "releases/team-release-changes.md": (36, 52, LATER + "to split by question"),
     "releases/team-release-operations.md": (1259, 25, "an upgrade procedure, followed step by step"),
     "releases/team-release-procedure.md": (1632, 33, "an upgrade procedure, followed step by step"),
-    "releases/team-release-sandboxes.md": (1968, 20, "an upgrade procedure, followed step by step"),
     "releases/team-release.md": (92, 1, REWRITE),
     "repo-policy.md": (439, 6, LATER + "the file, shadows, caps"),
     "repo-policy/readiness.md": (720, 17, MOVED.format("repo-policy.md") + "split it by question"),

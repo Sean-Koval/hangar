@@ -1,6 +1,6 @@
 # The team release: steps 1–8
 
-Back up, quotas, images, the node pool, the rollout, the check, people and budgets. Part of the [team release](team-release.md) (#75–#117); steps 9–11 are on [sandboxes and front doors](team-release-sandboxes.md), 12–14 and the rollback on [operations](team-release-operations.md).
+Back up, quotas, images, the node pool, the rollout, the check, people and budgets. Part of the [team release](team-release.md) (#75–#117); steps 9–11 start on [front doors](team-release-sandboxes.md), 12–14 and the rollback on [operations](team-release-operations.md).
 
 ## 1. Back up
 
