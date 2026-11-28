@@ -1,6 +1,7 @@
 # GKE capacity for 60 sessions
 
-This page is part of [Team scale](../team-scale.md).
+Which node type, how many nodes and which quotas hold 60 sandboxes on GKE, for whoever sizes
+[the team's cluster](../team-scale.md).
 
 ## Node type: why AMD
 
@@ -12,9 +13,9 @@ that is *one sandbox per node*, and `sandbox_max_nodes = 4` meant about 4 sandbo
 docs; nobody has measured it on this cluster. `kubectl get nodes -o jsonpath='{..allocatable.cpu}'` on a sandbox
 node shows it.)
 
-The new default is **`n2d-standard-16`** (AMD EPYC, 16 vCPU, 64 GiB, Spot). The Kata pool needs a series with
+The default is **`n2d-standard-16`** (AMD EPYC, 16 vCPU, 64 GiB, Spot). The Kata pool needs a series with
 nested virtualization, so `kata_machine_type` is unchanged. (Keeping Intel and turning SMT back on with
-`--threads-per-core=2` is also possible, but Google warns it exposes MDS-vulnerable CPUs to side channels.)
+`--threads-per-core=2` is possible, but Google warns it exposes MDS-vulnerable CPUs to side channels.)
 
 ## Packing
 
@@ -44,7 +45,7 @@ writes each service's size, the budget caps the sum). A sandbox that uses the wh
 **gVisor overhead.** Google gives no number for gVisor ("dynamic overhead with low base memory for the userspace
 kernel") and declares no pod overhead for it ([GKE Sandbox][sandbox]). Google doesn't say where the sentry's memory is
 charged; gVisor runs it in the pod's cgroup, so expect it to come out of the sandbox's own 4 GiB rather than the
-node's (*estimate*: tens of MB per sandbox). Agents that need the whole 4 GiB for themselves should get a larger
+node's (*estimate*: tens of MB per sandbox). Agents that need the whole 4 GiB should get a larger
 `resources.memory_gb`.
 
 **Disk is the next limit.** gVisor writes a sandbox's root filesystem (the workspace lives there) to a file in the
@@ -64,7 +65,7 @@ DiskPressure evictions, not as a scheduling wait. Keep `sandbox_disk_gb = 200` a
 | `sandbox_max_nodes` default (peak, plus a preempted Spot node's worth) | ~140 | **10** (was 4) |
 
 **Quotas** to request before applying (check *IAM & Admin → Quotas* for your region): `N2D_CPUS` ≥ 160 for the
-sandbox pool at its maximum (Spot VMs use preemptible CPU quota where the project has it), `CPUS_ALL_REGIONS` to
+sandbox pool at its maximum, `CPUS_ALL_REGIONS` to
 match, and `SSD_TOTAL_GB` ≥ 2,250: 10 sandbox nodes with 200 GB pd-balanced boot disks, the system pool at its
 2 nodes of 100 GB, and the 20 GiB `hangar-data` volume (the default quota is 500 GB; pd-balanced counts against it,
 [quotas][quotas]). Don't halve it with `sandbox_disk_gb = 100` at 14 sandboxes a node (see *Disk* above). Spot VMs
@@ -75,7 +76,7 @@ error name the quota when a scale-up is refused for one.
 
 Measured on the fake provider at 60 sessions and 12–24 jobs: ~0.13–0.2 of a core on average (the event loop is one
 thread), and 260–280 MB RSS (220 MB with six months of history: finished jobs and sessions stay in the store). Forks and snapshots add up to `HANGAR_WORKSPACE_TRANSFER_MB`
-(1 GiB) of archives in flight, or one oversized archive at 2–3× its size. `deploy/k8s/deployment.yaml` now requests
+(1 GiB) of archives in flight, or one oversized archive at 2–3× its size. `deploy/k8s/deployment.yaml` requests
 `500m` / `1Gi` with a `3Gi` memory limit (was `250m` / `512Mi` / `2Gi`), which fits the `e2-standard-2` system node
 (~6.1 GiB allocatable by the same formulas). Still one replica: state is one SQLite file.
 

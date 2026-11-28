@@ -1,6 +1,7 @@
 # What 60 sessions cost on GKE
 
-This page is part of [Team scale](../team-scale.md).
+The monthly cost of the sandbox nodes, the always-on control plane and each infra state, for whoever approves the
+bill. Sizing: [Team scale](../team-scale.md).
 
 us-central1, **Spot** sandbox nodes (`sandbox_spot = true`, the default). The power schedule keeps the sandbox nodes up
 10:00–01:00 ET, about 456 h a month (461 h since the power-up moved to 09:50 for the warm start). All prices checked
@@ -22,10 +23,10 @@ us-central1, **Spot** sandbox nodes (`sandbox_spot = true`, the default). The po
 Not included: the load balancer, Artifact Registry, the session bucket, Cloud Build and egress. Spot prices can change
 daily ([Spot VM pricing][spot]); committed-use discounts don't apply to Spot.
 
-**The always-on control plane and the warm floor.** Only the sandbox pools power down now: hangar and the `system`
+**The always-on control plane and the warm floor.** Only the sandbox pools power down: hangar and the `system`
 pool run around the clock (730 h a month), so the URL answers and GitHub, Slack and Jira events are queued overnight
-([gke.md](../gke/power.md)). And the gVisor pool keeps a warm floor of
-`sandbox_warm_nodes` (1) while it's on, so the first create of the day doesn't wait for a node.
+([gke.md](../gke/power.md)). The gVisor pool keeps a warm floor of
+`sandbox_warm_nodes` (1) while it's on, so the day's first create doesn't wait for a node.
 
 | Item (*estimate* from the prices above) | Hours / month | Per month |
 | --- | --- | --- |
@@ -46,10 +47,9 @@ pool may have used in full). E2 lands on Intel or AMD, and GKE Sandbox turns SMT
 overnight repos' intake jobs and evals. The plan turns it on only once agent PR yield ([weekly metrics](../metrics.md)) is at least 60%
 (`hangar power overnight on` refuses below that without `--force`).
 
-The floor costs nothing extra in hours when sandboxes run anyway; it is the price of idle evenings and weekends with a
-node up. `sandbox_warm_nodes = 0` gives it back (and the first create of the day waits for a node again: 1–2 min, plus
+The floor costs nothing extra when sandboxes run anyway; it is the price of idle evenings and weekends. `sandbox_warm_nodes = 0` gives it back (the first create then waits for a node: 1–2 min, plus
 image pulls), as does a weekday-only `power_up_cron = "50 9 * * 1-5"` (then weekends stay off until someone runs
-`hangar power up`). The prepull pulls from Artifact Registry in the same region, which costs no egress.
+`hangar power up`). The prepull pulls from Artifact Registry in the same region: no egress.
 
 **A week in each infra state** (--- infra-state; [gke.md](../gke/infra-states.md)). All *estimates*, from the prices
 above and these, checked 2026-10-15: a global forwarding rule, $0.025 / h for the first five ([load balancing

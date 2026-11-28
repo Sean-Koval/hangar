@@ -1,8 +1,8 @@
 # Build caches
 
-A new sandbox used to install every dependency and compile everything from nothing. On a big repo that is minutes
-of every job and every session before the agent does anything useful, and an agent short on time skips the build
-and the tests instead. hangar now keeps two kinds of cache across sandboxes, per repo:
+hangar keeps two kinds of cache across sandboxes, per repo, so a new sandbox doesn't install and compile everything
+from nothing. For the admin who turns them on and operates them. Without caches, a big repo costs minutes of every
+job and session, and an agent short on time skips the build and the tests. The two kinds:
 
 - **Dependency caches**: the package managers' caches and the directories they install into (`~/.npm`,
   `node_modules`, `~/.cache/uv`, `.venv`, `~/.cargo`, `target`, the Go module and build caches, Maven, Gradle).
@@ -17,7 +17,7 @@ Both sit on top of [repo builds](environments.md) (#93). A build is an image of 
 whatever lives in `$HOME`, a branch whose lockfile has moved on, a harness variant or provider that runs without
 builds, and compile output.
 
-Who may write what is the part that matters most. Members, branches and untrusted repos share this infrastructure,
+Who may write what matters most. Members, branches and untrusted repos share this infrastructure,
 so a cache written from one sandbox must never feed another person's build. The rules are below, and the threat model
 is in [security/build-caches.md](security/build-caches.md).
 

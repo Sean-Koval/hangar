@@ -1,8 +1,8 @@
 # Harnesses: versions, the contract, the canary and models
 
-hangar runs four agent CLIs (Claude Code, Codex, pi and Antigravity) and drives two of them over undocumented, fast-moving
-protocols. This page covers how their versions are pinned and moved forward, what CI checks before a version reaches
-anyone, and how each one gets "the latest strong model" without a stale default.
+hangar pins the versions of the four agent CLIs it runs (Claude Code, Codex, pi and Antigravity), and CI checks a new
+version before it reaches anyone. For whoever maintains them: how a version moves forward, and how each CLI gets "the
+latest strong model" without a stale default. hangar drives two of them over undocumented, fast-moving protocols.
 
 | | Where | When |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ anyone, and how each one gets "the latest strong model" without a stale default.
 
 None of these talk to the cluster, so they all work while it is powered down.
 
-This page is about the agent CLIs themselves. A *harness* in the sense of what an agent runs with (its instructions, skills,
+A *harness* in the sense of what an agent runs with (its instructions, skills,
 config fragments, MCP servers and hooks, pinned by digest) is a harness directory with a `harness.lock`: see
 [Harness locks](harness-lock.md). Its `runtime.version` is the CLI version locked here.
 
