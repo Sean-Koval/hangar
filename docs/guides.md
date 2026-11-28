@@ -9,7 +9,8 @@ Each guide answers one question about working with cloud agents: how to hand wor
 it. Pick the task; every card opens the page that does it. New to the words? Read [concepts](concepts.md) first.
 
 <figure class="af-figure af-figure--lead">
-<a href="assets/front/ui-review.png"><img src="assets/front/ui-review.png" alt="A job's Changes in the console: two files changed against the base commit, the diff of checkout/refunds.py in greyscale, and the owner's comment on line 13 with a reply box that says it is sent to the agent with the next message"></a>
+<a href="assets/front/ui-review.png"><img src="assets/front/ui-review.png#only-dark" alt="A job's Changes in the console: two files changed against the base commit, the diff of checkout/refunds.py in greyscale, and the owner's comment on line 13 with a reply box that says it is sent to the agent with the next message"></a>
+<a href="assets/front/ui-review-light.png"><img src="assets/front/ui-review-light.png#only-light" alt="A job's Changes in the console: two files changed against the base commit, the diff of checkout/refunds.py in greyscale, and the owner's comment on line 13 with a reply box that says it is sent to the agent with the next message"></a>
 <figcaption>Reviewing a job in the console: the diff against the base, and a comment on a line that goes to the agent with your next message.</figcaption>
 </figure>
 

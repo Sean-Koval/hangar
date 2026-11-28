@@ -7,7 +7,7 @@ message its agent. The rest of the console is on [the web console](../console.md
 
 <figure class="af-figure af-figure--lead">
 <a href="../assets/front/ui-jobs.png"><img src="../assets/front/ui-hero.png#only-dark" alt="A job opened: issue #42 succeeded, its check passed, draft PR #43, its sandbox and session, and the agent's summary"></a>
-<a href="../assets/front/ui-jobs.png"><img src="../assets/front/ui-hero-light.png#only-light" alt="A job opened: issue #42 succeeded, its check passed, draft PR #43, its sandbox and session, and the agent's summary"></a>
+<a href="../assets/front/ui-jobs-light.png"><img src="../assets/front/ui-hero-light.png#only-light" alt="A job opened: issue #42 succeeded, its check passed, draft PR #43, its sandbox and session, and the agent's summary"></a>
 <figcaption>Issue #42's job, opened: who asked, where it ran, the branch, draft PR #43, the check that passed and the agent's summary.</figcaption>
 </figure>
 
@@ -47,7 +47,8 @@ branch. See [jobs](../jobs/README.md) and [steering](../steering.md).
 ## Sessions
 
 <figure class="af-figure af-figure--lead">
-<a href="../assets/front/ui-sessions.png"><img src="../assets/front/ui-sessions.png" alt="The sessions view: a resumable session with its saved conversation and checkpoint"></a>
+<a href="../assets/front/ui-sessions.png"><img src="../assets/front/ui-sessions.png#only-dark" alt="The sessions view: a resumable session with its saved conversation and checkpoint"></a>
+<a href="../assets/front/ui-sessions-light.png"><img src="../assets/front/ui-sessions-light.png#only-light" alt="The sessions view: a resumable session with its saved conversation and checkpoint"></a>
 <figcaption>A session, opened: its sandbox, its saved conversation and the checkpoint it resumes from.</figcaption>
 </figure>
 
