@@ -12,7 +12,7 @@ a compromised sandbox gets, mechanism by mechanism, and names the test that prov
 
 Other tools read these without asking hangar anything. The schema name is in each payload.
 
-<div class="hg-stack" markdown>
+<div class="af-table--stack" markdown>
 
 | Contract | Schema | Who reads it |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Other tools read these without asking hangar anything. The schema name is in eac
 
 ## APIs
 
-<div class="af-tools hg-tools--3">
+<div class="af-tools af-tools--3">
   <a class="af-tool" href="api/fleet/"><small>GET /api/fleet</small><b>The Fleet API</b><span>One joined view of every agent, what each is doing now and the caller's inbox, with a stream of the same.</span></a>
   <a class="af-tool" href="envd/"><small>In every sandbox</small><b>hangar-envd</b><span>The daemon that runs commands, file transfers and terminals in a sandbox.</span></a>
   <a class="af-tool" href="api/governance-events/"><small>POST /api/governance/events</small><b>Tower's events</b><span>The one route Tower pushes approval events and run stops to.</span></a>
@@ -40,7 +40,7 @@ Other tools read these without asking hangar anything. The schema name is in eac
 hangar assumes the agent inside a sandbox can take it over completely. Start with the map, then the page for your
 question.
 
-<div class="af-tools hg-tools--3">
+<div class="af-tools af-tools--3">
   <a class="af-tool" href="security/"><small>The map</small><b>Security model</b><span>The five boundaries, who may do what, and a row for every mechanism's own page.</span></a>
   <a class="af-tool" href="security/compromised-sandbox/"><small>The short answer</small><b>What a compromised sandbox does not get</b><span>The six things that stay out of an attacker's reach.</span></a>
   <a class="af-tool" href="security/threat-model/"><small>Goal by goal</small><b>The threat model</b><span>What one compromised sandbox should not get, what stops it and which test proves it.</span></a>

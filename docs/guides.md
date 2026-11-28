@@ -15,7 +15,7 @@ it. Pick the task; every card opens the page that does it. New to the words? Rea
 
 ## Hand work to an agent
 
-<div class="af-tools hg-tools--3">
+<div class="af-tools af-tools--3">
   <a class="af-tool" href="jobs/"><small>A task in, a draft PR out</small><b>Jobs</b><span>Submit work from a service, the CLI, an MCP client or a ticket. hangar runs it, checks it with the repo's own command and opens a draft PR.</span></a>
   <a class="af-tool" href="sessions/"><small>Work you come back to</small><b>Sessions</b><span>The agent's conversation and the repo state are kept; the sandbox is not. Resume days later, or fork.</span></a>
   <a class="af-tool" href="steering/"><small>While it runs</small><b>Steering</b><span>Message a running Claude Code or Codex turn, interrupt it, and approve or deny its tool calls.</span></a>
@@ -35,7 +35,7 @@ it. Pick the task; every card opens the page that does it. New to the words? Rea
 
 ## Bring work in
 
-<div class="af-tools hg-tools--3">
+<div class="af-tools af-tools--3">
   <a class="af-tool" href="repo-policy/"><small>One record per repo</small><b>Repo policy</b><span>The defaults a repository's jobs get, whichever door they came through.</span></a>
   <a class="af-tool" href="intake/"><small>Where the team tracks work</small><b>Intake from Jira</b><span>A ticket moved to "Ready for agent" starts a job, and hangar keeps the ticket in step as the job runs.</span></a>
   <a class="af-tool" href="jobs/from-github-slack-jira/"><small>From an issue or a PR</small><b>GitHub</b><span>The <code>hangar</code> label on an issue, or a <code>/hangar</code> comment, starts a job.</span></a>
@@ -46,7 +46,7 @@ it. Pick the task; every card opens the page that does it. New to the words? Rea
 
 ## Prepare the computer and the agent
 
-<div class="af-tools hg-tools--3">
+<div class="af-tools af-tools--3">
   <a class="af-tool" href="environments/"><small>The computer</small><b>Environments</b><span>The image a sandbox boots from: dependencies, services, ports and the check that proves a change works.</span></a>
   <a class="af-tool" href="environments/repo-file/"><small>In the repo</small><b>The repo's own file</b><span><code>.hangar/environment.yaml</code>, committed next to the code: install, start, keep up, verify.</span></a>
   <a class="af-tool" href="harnesses/"><small>The agent</small><b>Harnesses</b><span>Claude Code, Codex, pi and Antigravity: how their versions are pinned and moved forward, and which model each runs.</span></a>

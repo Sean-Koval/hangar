@@ -28,7 +28,7 @@ from the runbooks, and upgrade one release at a time.
 
 ## Prove
 
-<div class="af-tools hg-tools--3">
+<div class="af-tools af-tools--3">
   <a class="af-tool" href="acceptance/"><small>On the real cluster</small><b>Acceptance</b><span>A script that talks to hangar as its users do, over REST and MCP, and proves the release does what it says.</span></a>
   <a class="af-tool" href="troubleshooting/"><small>From the symptom</small><b>Troubleshooting</b><span>Start with <code>hangar doctor</code>; each failing line says how to fix it.</span></a>
   <a class="af-tool" href="doctor/"><small>Every night</small><b>The Cloud Doctor</b><span>Reads the flight records of failed, timed-out and slow runs and finds the causes a retry won't fix.</span></a>
@@ -45,7 +45,7 @@ from the runbooks, and upgrade one release at a time.
 
 ## Upgrade
 
-<div class="af-tools hg-tools--3">
+<div class="af-tools af-tools--3">
   <a class="af-tool" href="upgrading/"><small>The same every time</small><b>Upgrading</b><span>Back up, prebuild images, deploy in the right window, run <code>hangar doctor</code>.</span></a>
   <a class="af-tool" href="releases/"><small>Newest first</small><b>Release notes</b><span>Per release: which defaults change, what you configure, the ordered steps and how to roll back.</span></a>
   <a class="af-tool" href="runbooks/drills/"><small>Before each release</small><b>Recovery drills</b><span>Prove that hangar's database can be restored, upgraded and rolled back.</span></a>
