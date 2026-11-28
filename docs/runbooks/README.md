@@ -7,7 +7,7 @@ says what to do, in order, and what to check after. Find yours by the moment you
 
 Each incident runbook names the alerts it answers. Start with [on call](on-call.md) if you don't know who responds.
 
-<div class="hg-stack" markdown>
+<div class="af-table--stack" markdown>
 
 | Incident | When | Who |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Each incident runbook names the alerts it answers. Start with [on call](on-call.
 
 ## Putting a team on hangar
 
-<div class="hg-stack" markdown>
+<div class="af-table--stack" markdown>
 
 | Runbook | When | Who |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Each incident runbook names the alerts it answers. Start with [on call](on-call.
 
 ## Every week, and before a release
 
-<div class="hg-stack" markdown>
+<div class="af-table--stack" markdown>
 
 | Routine | When | Who |
 | --- | --- | --- |

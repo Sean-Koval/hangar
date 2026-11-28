@@ -8,21 +8,13 @@
   .md-typeset figure.af-figure--stacked { display: block; max-width: 22rem; }
 }
 
-/* A screenshot, framed as agent-factory frames its captures (theme/suite.css there, .af-figure--lead): the card radius,
-   a 1px line, and a caption that says what is on the screen. The image links to the full capture. */
-.md-typeset figure.af-figure--lead { margin: 1.2em 0 1.6em; }
-.md-typeset figure.af-figure--lead > a > img { display: block; width: 100%; height: auto; border-radius: var(--af-radius-card); box-shadow: 0 0 0 1px var(--af-line); }
-/* the Night or Day twin only, as Material does for a Markdown image (the display: block above would show both) */
-[data-md-color-scheme="default"] .md-typeset figure img[src$="#only-dark"],
-[data-md-color-scheme="slate"] .md-typeset figure img[src$="#only-light"] { display: none; }
-.md-typeset figure.af-figure--lead figcaption { font-family: inherit; font-size: .72rem; letter-spacing: 0; text-transform: none; color: var(--af-fg-muted); text-align: left; max-width: none; margin-top: .7em; }
-
 /* The docs home's hero: a still of a delivered job that links to the recording, in the page's theme */
 .md-typeset .af-hero__visual figcaption a { color: var(--af-fg-muted); }
 
 /* The docs home's features table on phones: each row stacks into a block (the feature, its status, then what it gives),
    so the description gets the full width instead of a 100 px column. The header row goes; the status reads as a note. */
 @media (max-width: 599px) {
+  .md-typeset .hg-features table:not([class]) { min-width: 0 !important; }  /* theme-v17 gives a 3-column table 26rem and a scroll */
   .md-typeset .hg-features table:not([class]), .md-typeset .hg-features tbody,
   .md-typeset .hg-features tr, .md-typeset .hg-features table:not([class]) td { display: block; width: auto; }
   .md-typeset .hg-features thead { display: none; }
@@ -39,27 +31,10 @@
    that needs. On a phone the name may still break, so the other columns stay on the screen. */
 @media (min-width: 600px) { .md-typeset table:not([class]) td:first-child code { word-break: normal; overflow-wrap: normal; } }
 
-/* An index table on phones (a section's landing page, the runbooks, the release notes): wrap it in <div class="hg-stack"
-   markdown>. Three columns at 390 px leave one word to a line, so each row stacks: the first cell is the row's name,
-   the cells after it read as its notes. The header row goes, so the first column must name the thing. */
-@media (max-width: 599px) {
-  .md-typeset .hg-stack table:not([class]), .md-typeset .hg-stack tbody,
-  .md-typeset .hg-stack tr, .md-typeset .hg-stack table:not([class]) td { display: block; width: auto; }
-  .md-typeset .hg-stack thead { display: none; }
-  .md-typeset .hg-stack table:not([class]) tr { padding: .7rem 0; border-top: 1px solid var(--af-line-subtle); }
-  .md-typeset .hg-stack table:not([class]) tr:hover { background: transparent; }
-  .md-typeset .hg-stack table:not([class]) td { border: 0; padding: 0; min-width: 0; }
-  .md-typeset .hg-stack table:not([class]) td:first-child { font-weight: 600; }
-  .md-typeset .hg-stack table:not([class]) td + td { margin-top: .3rem; color: var(--af-fg-muted); }
-}
-
 /* A section's landing page (start-here.md, guides.md, reference.md, operations.md): the card grid sits closer to the
    heading that names it, and a page's closing "Next" grid is set off by the section rule above it. */
 .md-typeset h2 + .af-tools { margin-top: .9em; }
-/* three or six cards fill their rows as threes, where Airframe's auto-fill grid would leave a gap after four */
-@media (min-width: 760px) { .md-typeset .af-tools.hg-tools--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 @media (forced-colors: active) {
-  .md-typeset .hg-features table:not([class]) tr, .md-typeset .hg-stack table:not([class]) tr { border-color: CanvasText; }
-  .md-typeset figure.af-figure--lead > a > img { box-shadow: none; outline: 1px solid CanvasText; }
+  .md-typeset .hg-features table:not([class]) tr { border-color: CanvasText; }
 }

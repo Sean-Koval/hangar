@@ -28,7 +28,7 @@ then pick the track that matches your job.
 
 ## Then, by what you do
 
-<div class="af-tools hg-tools--3">
+<div class="af-tools af-tools--3">
   <a class="af-tool" href="guide/after-the-first-task/"><small>You write code</small><b>After the first task</b><span>Delegate from your own agent, run attempts in parallel, take work from GitHub and write an environment for your repo.</span></a>
   <a class="af-tool" href="clients/"><small>You use an MCP client</small><b>Connecting clients</b><span><code>hangar connect</code> for Claude Code, Codex, Cursor and others; OAuth for clients that can't send a token.</span></a>
   <a class="af-tool" href="mcp/"><small>You build on MCP</small><b>Using MCP</b><span>The two servers, waiting without polling, answering an agent's question, tasks and typed results.</span></a>

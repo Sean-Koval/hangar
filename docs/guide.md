@@ -99,7 +99,7 @@ Open the sandbox in the console to follow the work in its live terminal. When yo
 
 ## Next steps
 
-<div class="hg-stack" markdown>
+<div class="af-table--stack" markdown>
 
 | To | Read |
 | --- | --- |
@@ -125,7 +125,7 @@ Newest first, up to `main` today. Each release's page says what changes for a ru
 ([release notes](releases/README.md)); the
 [changelog](https://github.com/Sean-Koval/hangar/blob/main/CHANGELOG.md) lists every PR.
 
-<div class="hg-stack" markdown>
+<div class="af-table--stack" markdown>
 
 | Release | What it brings |
 | --- | --- |

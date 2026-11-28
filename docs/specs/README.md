@@ -15,7 +15,7 @@ sandbox.
 
 Status (2026-10-17): **built** means its milestones shipped (the PR numbers are where); **partly built** means some of it shipped, sometimes in another shape; **superseded** means other work replaced it; **deferred** means it isn't scheduled. Each spec's own `Status:` line says the same. The PR column is the PR that added the spec.
 
-<div class="hg-stack" markdown>
+<div class="af-table--stack" markdown>
 
 | Spec | Status | Owns | PR |
 | --- | --- | --- | --- |
