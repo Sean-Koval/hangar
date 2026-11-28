@@ -53,7 +53,7 @@ Do these on the running v0.2.0, in order.
     ```
 
 3. **Turn on the git gateway and the egress proxy** where `HANGAR_INTAKE_POSTURE=warn` is set
-   ([turning it on](../security/git-gateway.md#turning-it-on)). On GKE, `deploy/k8s/config.yaml` sets both.
+   ([turning it on](../security/git-gateway/setup.md#turning-it-on)). On GKE, `deploy/k8s/config.yaml` sets both.
 4. **Remove the switches** wherever step 1 found them.
 
     ```sh

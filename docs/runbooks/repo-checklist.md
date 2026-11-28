@@ -10,7 +10,7 @@ Each repo ends with `hangar repo check` green and its engineer-hours recorded.
 - **The GitHub App installed on this repo only** (Contents and Pull requests: Read and write, nothing else), and
   `HANGAR_GITHUB_APP_CREDENTIAL` set ([the GitHub App](../landing.md#1-the-github-app)). Not on any bypass list.
 - **`credential_mode: gateway`** on the repo's environment, with `HANGAR_GATEWAY_URL` set
-  ([the git gateway, turning it on](../security/git-gateway.md#turning-it-on)).
+  ([the git gateway, turning it on](../security/git-gateway/setup.md#turning-it-on)).
 - **Branch protection** on the default branch ([the branch protection](../landing.md#3-the-branch-protection-to-enable)):
   a pull request with at least 1 approval, and dismiss stale approvals on a push. Also approval of the most recent
   push, required status checks, and *Allow auto-merge* in Settings → General.

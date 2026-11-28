@@ -232,7 +232,11 @@ nav:
               - Open findings and accepted risks: security/review/risks.md
           - Credentials and git:
               - Credentials in sandboxes: security/credentials.md
-              - The git credential gateway: security/git-gateway.md
+              - The git credential gateway:
+                  - security/git-gateway.md
+                  - Turning the git gateway on: security/git-gateway/setup.md
+                  - Jobs only fetch; hangar delivers: security/git-gateway/delivery.md
+                  - What the git gateway covers: security/git-gateway/coverage.md
               - Who may continue a custom session branch: security/branch-creators.md
               - The vault key ring: security/vault-key.md
           - Network:
