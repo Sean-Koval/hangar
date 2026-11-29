@@ -31,11 +31,3 @@
 @media (forced-colors: active) {
   .md-typeset .hg-features table:not([class]) tr { border-color: CanvasText; }
 }
-
-/* Phones: a table of four or more columns scrolls in its frame, so a code name in its first column stays whole
-   there too, as it does from 600 px up. theme-v20 lets a bare table's name break mid-word on phones so a two- or
-   three-column table fits; a table that scrolls anyway has no need to. Tables of two or three columns with code
-   names take af-table--names instead. Delete this when the theme keeps names whole in scrolling tables. */
-@media (max-width: 599px) {
-  .md-typeset table:not([class]):has(th:nth-child(4)) td:first-child code { word-break: normal; overflow-wrap: normal; }
-}
