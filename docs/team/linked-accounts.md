@@ -57,6 +57,8 @@ hangar person set alice --digest-weekends       # the digest on Saturdays and Su
 hangar person set alice --quiet 20:00-08:00     # hold DMs in this window of her day; --quiet "" clears it
 ```
 
+<div class="af-table--names" markdown>
+
 | Setting | Default | |
 | --- | --- | --- |
 | `--dm` | `questions` | `off`, `questions` (their own work), or `all` (admins: also the work nobody in particular owns, so not every admin is paged for every team question) |
@@ -64,5 +66,7 @@ hangar person set alice --quiet 20:00-08:00     # hold DMs in this window of her
 | `--digest` | `10:15,16:00` | Local digest times (up to 6); empty for none |
 | `--digest-weekends` | off | Weekends are skipped unless set |
 | `--quiet` | none | `HH:MM-HH:MM` in their time zone. DMs wait until it ends, except an approval that would expire first |
+
+</div>
 
 Anyone may change their own settings; admins anyone's (`PUT /api/people/{id}/delivery`).

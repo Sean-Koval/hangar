@@ -111,6 +111,8 @@ migrate-merge --dry-run` lists which environments resolve differently
 
 ## Settings
 
+<div class="af-table--names" markdown>
+
 | Setting | Default | |
 | --- | --- | --- |
 | `HANGAR_ENV_BUILDS` | `true` | Off: repo files are ignored and sandboxes start from the environment's image, as before |
@@ -137,7 +139,11 @@ migrate-merge --dry-run` lists which environments resolve differently
 | `HANGAR_HEAVY_MIRROR_UPSTREAM` | `https://registry-1.docker.io` | Its upstream: Docker Hub, or an Artifact Registry remote repository for it |
 | `HANGAR_HEAVY_DOCKER_PRIVILEGED` | `false` | Docker provider: heavy sandboxes as privileged runc containers (root on the host) |
 
+</div>
+
 ## REST
+
+<div class="af-table--names" markdown>
 
 | Route | Who | |
 | --- | --- | --- |
@@ -150,6 +156,8 @@ migrate-merge --dry-run` lists which environments resolve differently
 | `POST /api/envbuilds/validate {content, repo?, environment?}` | member | Check a file; nothing is saved |
 | `POST /api/env/setup {repo, environment?, harness?, model?, notes?, mode?, job_budget?}` | admin, `jobs` token | Agent-led setup: an env-setup job (as `POST /api/jobs` returns it) |
 | `GET /api/sandboxes/{ref}/previews` | owner, admin | Two-minute links to its preview ports |
+
+</div>
 
 The environment, when not named, is the one a job for the repo would get.
 

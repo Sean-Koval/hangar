@@ -40,12 +40,16 @@ PLUGIN = AcmeBump()
 
 `register` runs once, when the app is built. It adds through the host:
 
+<div class="af-table--names" markdown>
+
 | Call | Adds | Interface |
 | --- | --- | --- |
 | `host.add_door(d)` | Routes, from `d.mount(app)`; checks for `hangar doctor`, from `d.doctor()`; and, with `d.reply`, replies in threads whose ref starts with `d.name:` | `hangar.ext.doors.Door` |
 | `host.add_tracker(scheme, fn)` | Ticket write-back for jobs whose `intake.tracker` label starts with `scheme:` ([intake.md](intake.md)) | `hangar.ext.trackers.Tracker` |
 | `host.add_notifier(n)` | Events out: `n.wants(person, event)` and `n.send(event, person)` | `hangar.ext.notify.Notifier` |
 | `host.add_deliverer(d)` | A post-merge action, keyed by `d.kind` (change sets) | `hangar.ext.deliverers.Deliverer` |
+
+</div>
 
 The host also gives read access to `host.jobs`, `host.store`, `host.broker` and `host.settings`, as the built-ins have. Two plugins can't claim the same door name, tracker scheme, notifier name or deliverer kind. The `github` reply scheme is hangar's own.
 
@@ -88,6 +92,8 @@ A company image adds plugins on top of a released hangar image: `FROM` the image
 
 hangar derives events from its own records, so jobs.py doesn't call notifiers. Each write of a job or a session is read as the facts true of it now. Each fact has a stable `id`, and each notifier gets it once. What was sent is kept a week in kv (`events:sent:<notifier>:<id>`), so a restart doesn't repeat it and a burst of writes is one event. A notifier hears facts from when it was first enabled, not the store's history. A notifier that answers `False` gets the event again on a later pass, up to ten times. After that, the job's timeline says it was dropped.
 
+<div class="af-table--names" markdown>
+
 | `type` | When | `id` |
 | --- | --- | --- |
 | `job.awaiting_approval` | An untrusted sender's job waits for a person; `actions`: `approve_job`, `reject_job` | `<job>:job.awaiting_approval` |
@@ -102,6 +108,8 @@ hangar derives events from its own records, so jobs.py doesn't call notifiers. E
 | `pr.landed` | Merged; `data.merge_sha` | `<job>:pr.landed:<n>` |
 | `pr.closed` | Closed without merging | `<job>:pr.closed:<n>` |
 | `job.failed`, `job.finished` | The turn ended (`finished` for every outcome, in `data.outcome`) | `<job>:job.finished:<turn>` |
+
+</div>
 
 Other producers add types under their own prefix. Change sets, for example, emit `changeset.*` events through `events_out.of(jobs).emit(event)`. Each event is a JSON object:
 
@@ -141,6 +149,8 @@ def verify(key: bytes, body: bytes, headers) -> bool:
 
 ## The built-ins
 
+<div class="af-table--names" markdown>
+
 | Plugin | Adds | Configured by |
 | --- | --- | --- |
 | `github` | Door `/api/hooks/github` (issues, comments, landing, checks, Projects items) | `HANGAR_GITHUB_WEBHOOK_SECRET_CREDENTIAL` ([jobs/README.md](jobs/README.md)) |
@@ -148,5 +158,7 @@ def verify(key: bytes, body: bytes, headers) -> bool:
 | `jira` | Door `/api/hooks/jira`, comments on `jira:` issues, tracker `jira` | `HANGAR_JIRA` ([intake.md](intake.md)) |
 | `webhook` | Notifier `webhook` | `HANGAR_PLUGINS.notifiers.webhook` ([above](#the-webhook)) |
 | `command`, `image-ready` | Deliverers for a [change set's deploy step](changesets.md#deliverers) | Always on; a profile's `deploy` names them |
+
+</div>
 
 The Slack inbox DMs and digests ([team.md](team/linked-accounts.md#inbox-delivery-dms-and-the-digest)) stay as they were.

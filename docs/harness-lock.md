@@ -73,6 +73,8 @@ remote: []                      # vendor-loop agents: [{id, version}]
 [spec 0014 §2](specs/0014-sister-tool-interfaces.md#2-the-effective-harness-manifest-hangarmanifestv1)'s canonical
 form (`harness_lock.identity`, `manifest.section_digest`):
 
+<div class="af-table--names" markdown>
+
 | Manifest section | From the lock |
 | --- | --- |
 | `harness.name`, `harness.locked` | `runtime.harness`, `runtime.version` |
@@ -83,6 +85,8 @@ form (`harness_lock.identity`, `manifest.section_digest`):
 | `mcp_servers[*].{name,transport,url,headers,env,command,args}` | `binding.mcp` (`endpoint`, `header_names`, `env_names`) |
 | `hooks[*].{event,source,digest}` | `binding.hooks` |
 | `permissions.approvals` | `binding.permissions.approvals` |
+
+</div>
 
 So a lock frozen from a turn has that turn's `harness_digest`, and a turn that runs from the lock reports it again.
 The name, revision, paths, provenance (`source`, `pack`) and the model policy are not identity. Native files count

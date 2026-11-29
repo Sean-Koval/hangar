@@ -47,6 +47,8 @@ server's old 24,700-byte cap is gone.
 
 ## The tools
 
+<div class="af-table--names" markdown>
+
 | Server | Area | Tools |
 | --- | --- | --- |
 | `hangar` | Discover | `fleet_overview`, `list_environments`, `describe_environment`, `list_credentials` |
@@ -58,6 +60,8 @@ server's old 24,700-byte cap is gone.
 | `hangar-sandbox` | Terminals | `terminal_open`, `terminal_send` (supports `wait_for` regex), `terminal_read`, `terminal_list`, `terminal_close` |
 | `hangar-sandbox` | Agents | `run_agent`, `agent_status`, `open_session` (a session's sandbox, to work in by hand) |
 | `hangar-sandbox` | Clone and build | `snapshot_sandbox`, `list_snapshots`, `fork_sandbox`, `create_environment` (`dry_run` validates; `extends` clones), `build_environment` |
+
+</div>
 
 Every tool accepts a sandbox id or name. Relative paths resolve against the sandbox's repo checkout, falling back to
 `/workspace`. Tools carry read-only/destructive hints and typed results. Long work can run as MCP tasks, agents'
@@ -95,11 +99,15 @@ What the major clients support today, from their own sources (October 2026):
 
 ## Prompts
 
+<div class="af-table--names" markdown>
+
 | Prompt | Arguments | What it does |
 | --- | --- | --- |
 | `hand_off_to_cloud` | `task`, `name` | Continue this checkout's unpushed commits and uncommitted changes in a cloud session, follow it, bring the code back |
 | `best_of_n` | `issue`, `repo`, `n`, `verify` | Run N attempts on an issue and report the one delivered and why |
 | `pick_up_session` | `session` | Recap a session's last turns and open question, then continue it |
+
+</div>
 
 Claude Code and VS Code show them as slash commands.
 

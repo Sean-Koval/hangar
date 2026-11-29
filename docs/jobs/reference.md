@@ -23,12 +23,16 @@ job event in the outbox for flightdeck, and a labelled job's runs are kept until
 Every agent turn, best-of-N attempt, experiment trial and job (`result.outcome_class`, set as it ends) carries an
 `outcome_class` beside its outcome, so infrastructure trouble and agent failure no longer look alike:
 
+<div class="af-table--names" markdown>
+
 | Class | Means | Counted |
 | --- | --- | --- |
 | `agent` | the agent's own result, success or failure (an agent that exits 1 after editing files; one that crashed its own sandbox) | yes |
 | `infra_error` | infrastructure ended it; `infra_reason` says what: `preempted`, `power_down`, `rate_limited`, `provider_5xx`, `sandbox_create`, `checkpoint` (a restore failed), `control_plane_restart`, `drift` (a trial's turn 1 didn't run its pin set, #178), `no_login` (the turn's harness had no login, so hangar refused the turn before starting it, #293), `login_rejected` (the vendor refused the turn's login, KAN-178) | no: trials are retried ([experiments](experiments.md#infrastructure-errors-are-retried-and-left-out)); weekly yield leaves such jobs out |
 | `cancelled` | someone (or an experiment) stopped it | no |
 | `human` | a person stepped in: an interrupt, or the agent asked a question | no (a job that then finishes is `agent`) |
+
+</div>
 
 Records from before this have no class: unknown, never `agent`. hangar errs towards `agent`: a turn is `infra_error`
 only on a recorded node event (the reconciler's `pod_replaced`: node repair, scale-down, preemption), the power-down,
@@ -39,6 +43,8 @@ counts, and a sandbox that died with no such record (a fork bomb, the agent's pr
 as `hangar.outcome.class` and `hangar.outcome.infra_reason` ([traces.md](../api/traces.md#turn)).
 
 ## Settings
+
+<div class="af-table--names" markdown>
 
 | Variable | Default | |
 | --- | --- | --- |
@@ -75,6 +81,8 @@ as `hangar.outcome.class` and `hangar.outcome.infra_reason` ([traces.md](../api/
 | `HANGAR_JIRA` | `{}` | See [intake.md](../intake.md) |
 | `HANGAR_HARNESS_REPO`, `HANGAR_HARNESS_DRIFT` | unset, `warn` | The harness registry `harness_lock` resolves against, and what turn 1's drift from the lock does (`warn` or `fail`); see [harness-lock.md](../harness-lock/thaw.md) |
 | `HANGAR_SUBSCRIPTION_LOGINS` | `interactive` | Jobs never use a subscription login (`oauth_token`, `auth_file`): they need an API key. `interactive` is the only value: `any` was [removed](../upgrading.md#removed-switches) after v0.2.0. See [team.md](../team/subscription-logins.md) |
+
+</div>
 
 ## Tainted jobs
 

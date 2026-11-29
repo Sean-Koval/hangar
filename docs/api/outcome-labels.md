@@ -15,6 +15,8 @@ hours the event goes out with `outcome_error` instead of the labels. With no Git
 
 The fields were added within `hangar.job_event/v1`: a reader that ignores them is unchanged.
 
+<div class="af-table--names" markdown>
+
 | Field | What it is |
 | --- | --- |
 | `agent_head_sha` | the head hangar last pushed: the agent's diff is base to here |
@@ -28,6 +30,8 @@ The fields were added within `hangar.job_event/v1`: a reader that ignores them i
 | `review_rounds` | head commits that got a human review |
 | `outcome_truncated` | each list that hit GitHub's cap (`agent_files`, `agent_commits`, `merged_files`, `merged_commits`); its counts are a floor |
 | `outcome_error` | why the labels are missing; then none of the above is set |
+
+</div>
 
 ## How lines and commits are matched
 

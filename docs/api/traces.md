@@ -117,6 +117,8 @@ exported in that order. Order across sessions (best-of-N attempts) is by time on
 
 ### Events
 
+<div class="af-table--names" markdown>
+
 | Name (= kind) | On | Attributes |
 | --- | --- | --- |
 | `message` | `turn` | `hangar.text` (the assistant's text, clipped) |
@@ -135,6 +137,8 @@ exported in that order. Order across sessions (best-of-N attempts) is by time on
 | `ci.check` | `job` | `hangar.ci.name`, `hangar.ci.conclusion`, `vcs.ref.head.revision` |
 | `pr.merge` | `job` | `hangar.pr.number`, `hangar.pr.merged_by` |
 | `job.state` | `job` | `hangar.job.state`, `hangar.text`: each entry of the job's timeline |
+
+</div>
 
 ### Test results
 

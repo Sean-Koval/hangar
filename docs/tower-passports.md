@@ -6,11 +6,15 @@ How does an agent holding a Tower passport call hangar's job API as the person i
 
 `HANGAR_JOB_PASSPORTS=on` makes `/api/jobs` and every route under it accept a passport as the bearer. It is `off` by default, and hangar's own tokens work as before either way.
 
+<div class="af-table--names" markdown>
+
 | Setting | Default | What it is |
 | --- | --- | --- |
 | `HANGAR_JOB_PASSPORT_ISSUER` | `HANGAR_GOVERNANCE_URL` | Tower's URL: the passport's issuer, and where its keys are published |
 | `HANGAR_JOB_PASSPORT_AUDIENCE` | `<issuer>/mcp` and `<issuer>` | The audiences accepted, comma-separated |
 | `HANGAR_JOB_PASSPORT_AGENTS` | empty | Agents that may act as themselves, as `agent=person,...` |
+
+</div>
 
 With no issuer set, hangar accepts no passport and says so in its log.
 

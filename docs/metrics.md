@@ -30,6 +30,8 @@ hangar computes no intervals and no trends. Flightdeck does that over the outbox
 
 On `job.landing` ([landing.md](landing/how-a-pr-lands.md#what-hangar-records)):
 
+<div class="af-table--names" markdown>
+
 | Field | Meaning |
 | --- | --- |
 | `opened_at` | When hangar opened (or found) the PR. |
@@ -40,6 +42,8 @@ On `job.landing` ([landing.md](landing/how-a-pr-lands.md#what-hangar-records)):
 | `reverted_at`, `revert_sha` | A commit on the default branch reverts `merge_commit_sha`: `Revert "…"` / `This reverts commit <sha>`. |
 | `fix_forward_pr`, `fix_forward_at` | A later merged PR whose body says `Fixes-forward: #N`. |
 | `review_activity` | The merged PR's author, commit authors, reviews and review comments, read once by the nightly pass. |
+
+</div>
 
 **Abandon reasons.** A trusted person comments `/hangar abandon <reason>` on the agent PR, or adds the label `agent-abandon:<reason>`. hangar refuses an unknown reason and replies with the list. The inbox lists agent PRs closed without a reason in the last week (kind `abandon`), and so does the digest (#158). Each reason is audited (`landing.abandon_reason`).
 

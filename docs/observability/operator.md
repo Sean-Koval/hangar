@@ -29,6 +29,8 @@ credentials: 5 ok, 1 warn
 cloud doctor: 2 open finding(s); last run 9h ago (done)
 ```
 
+<div class="af-table--names" markdown>
+
 | Section | What it holds | Source |
 | --- | --- | --- |
 | `power`, `last_deploy` | the sandbox pools' state and when they're back; the last deploy.yml result | [power.py](https://github.com/Sean-Koval/hangar/blob/main/src/hangar/power.py) |
@@ -45,6 +47,8 @@ cloud doctor: 2 open finding(s); last run 9h ago (done)
 | `deploy_lag` | how far production is behind main ([a deploy waiting too long](../runbooks/deploy.md)) | GitHub, with hangar's token |
 | `tests`, `caches` | test runs' results and flaky tests; the build caches | [test results](../jobs/test-results.md), [caches](../caches.md) |
 | `log` | the last 50 warnings and errors hangar logged | in memory |
+
+</div>
 
 `?section=slo,failures` (or `--section`) returns only those. `--check-credentials` checks every credential now; otherwise status rechecks only results older than an hour, spending at most 15 s.
 
@@ -68,6 +72,8 @@ These are the observability review's targets for GKE; forks aren't creates here.
 
 A record is written for each job that fails or times out, each session turn outside a job that fails or times out, and each job or turn that ran slow against its environment's norm: more than 3× the median of its environment's last 50 clean runs, and at least 2 minutes over it, once there are 8 to compare with. Cancelled jobs and jobs waiting for an answer get none.
 
+<div class="af-table--names" markdown>
+
 | Field | What |
 | --- | --- |
 | `cause`, `detail`, `transient` | decided without a model, most specific first: `power_down`, `pod_replaced`, `restart`, `model_api` (a 429/5xx/529 or "overloaded" from the model API), `provision` / `image_build`, `install` (setup failures, or a repo build that fell back to the base image), `missing_tool` (`command not found`, `No module named`, `Cannot find module`…; `detail` names it), `egress` (`detail`: the most denied host), `secret`, `blocked` (a request nobody answered), then the job's reason (`verify_failed`, `timed_out`, `over_budget`, `agent_failed`, `push_failed`…), `slow`. Transient: `model_api`, `power_down`, `restart`, `pod_replaced`, `sandbox_gone`, `network`. |
@@ -80,6 +86,8 @@ A record is written for each job that fails or times out, each session turn outs
 | `cost_usd`, `tokens`, `seconds`, `norm` | what it used, how long it took, and the environment's median |
 | `verify`, `events`, `summary` | the check's command, exit code and tail; the job's last 20 events |
 | `log` | where the end of the run log is stored, its size and SHA-256 |
+
+</div>
 
 **The run log** is the last 256 KB of the turn's log. It is read when the session goes idle (a job's waits in memory, at most 64 of them and an hour, until the job is reported), then on a task of its own it is masked (stored credential values and their encodings, and the token formats secret scanning knows), gzipped, encrypted with the vault key like a checkpoint part, and stored in the session store under `records/<id>/`. Every free-form field of the record goes through the same masking. Records and logs are deleted after 14 days, hourly. Nothing about a record is ever on the turn's or the job's path: a failure to write one is logged and nothing else.
 

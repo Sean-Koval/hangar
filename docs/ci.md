@@ -60,6 +60,8 @@ There are no reruns before the merge: a test that fails, fails the PR.
 
 What it chose for some sample diffs:
 
+<div class="af-table--names" markdown>
+
 | Change | Selected | Share of the suite's time |
 | --- | --- | --- |
 | `src/hangar/slack.py` | 6 files: slack, front door security, interactions, autofix, setup wizards, sweep caps | 22% |
@@ -72,6 +74,8 @@ What it chose for some sample diffs:
 | `envd/src/main.rs` | 7 files and 6 e2e suites, plus the `rust` job | 15% |
 | `docs/…`, `README.md`, `deploy/terraform/…` | nothing (terraform has its own job) | 0 |
 | `src/hangar/fleet.py`, `tiers.py` (no test reaches it), `tests/conftest.py`, `uv.lock` | everything | 100% |
+
+</div>
 
 On CI, the slack.py change took 41 s from push to a green `test` check. A change that selects everything took 50 s.
 

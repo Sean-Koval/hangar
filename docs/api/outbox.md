@@ -12,11 +12,15 @@ renamed is `v2`, under a new top-level prefix.
 
 ## Turning it on
 
+<div class="af-table--names" markdown>
+
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `HANGAR_OUTBOX_URL` | unset (off) | `gs://bucket[/prefix]`, or a local directory (dev, tests: `file:///path` or a plain path) |
 | `HANGAR_OUTBOX_SESSIONS` | `all` | `jobs_only` leaves out sessions not attached to a job (interactive personal sessions) |
 | `HANGAR_EXPORT_GRACE_DAYS` | `30` | How long a deleted session's files wait for their export (below) |
+
+</div>
 
 On GKE, terraform creates the bucket (`terraform output run_bucket`, [gke.md](../gke.md#run-capture-bucket)). A
 local directory gets the same layout and the same bytes a GCS reader gets (objects are stored gzipped in GCS with
@@ -66,6 +70,8 @@ same run again uploads nothing: every object is write-once.
 
 Schema: [run.schema.json](run.schema.json) (validated in CI against real runs). The fields a reader most needs:
 
+<div class="af-table--names" markdown>
+
 | Field | Meaning |
 | --- | --- |
 | `source` | `job`, `session`, `experiment` (`shadow` with #183) |
@@ -93,6 +99,8 @@ Schema: [run.schema.json](run.schema.json) (validated in CI against real runs). 
 | `patch` | `{base, bytes, truncated}`: `patch.diff` stops at `HANGAR_EXCHANGE_MAX_PATCH_MB` |
 | `truncated` | the trace hit the export's 20,000-item cap ([traces.md](traces.md#limits)) |
 | `objects`, `withheld`, `expects` | above |
+
+</div>
 
 PR review data is not in `run.json`. Flightdeck reads the share of agent-authored PRs from GitHub into its own `prs`
 table (Sean-Koval/flightdeck#6). The lifecycle facts hangar knows are job events: the PR ready for review, its first
@@ -150,6 +158,8 @@ Facts about a job that arrive after its runs, each its own immutable object, nev
 Schema: `$defs.job_event`. Every event has `kind`, `ts`, `job_id`, `job_source`, `source`, `repo`, `person`,
 `environment`, `session_id`, `run_ids`, `pr`, `untrusted` and a `data` object:
 
+<div class="af-table--names" markdown>
+
 | `kind` | When | `data` |
 | --- | --- | --- |
 | `pr.open` | the job's PR exists | `{draft, title, head_ref, tracker_line, ticket}` |
@@ -160,6 +170,8 @@ Schema: `$defs.job_event`. Every event has `kind`, `ts`, `job_id`, `job_source`,
 | `pr.ready` | the PR was opened non-draft or marked ready (#168): review wait starts here | `{}` |
 | `revert` | the nightly pass found a commit on the default branch reverting the PR's merge commit (#168, [metrics.md](../metrics.md)) | `{sha}` |
 | `label` | a failure label from the Friday harness review, and each relabel (#169, [runbook](../runbooks/harness-review.md)) | the `FailureLabel` (`id, job_id, session_id, turn, seq, category, fix, note, candidate_task, labelled_by, at`) and `base_sha, head_sha, repo, ticket_ref, title, ticket` (redacted, at most 4,000 characters), `ticket_untrusted, verify, pr_state, abandon_reason` |
+
+</div>
 
 hangar scans jobs changed in the last minute for new facts and writes each once.
 

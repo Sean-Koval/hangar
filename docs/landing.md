@@ -60,6 +60,8 @@ hangar repo set acme/app --land auto_after_approval --approver alice --approver 
   --risk-path 'infra/**' --risk-path '**/migrations/**'
 ```
 
+<div class="af-table--names" markdown>
+
 | Field | |
 | --- | --- |
 | `land` | `auto_after_approval` lands on approval; `manual` (or unset) never arms anything, and the inbox tells the approver to merge |
@@ -70,6 +72,8 @@ hangar repo set acme/app --land auto_after_approval --approver alice --approver 
 | `self_approval` | whether the job's own person may be its PR's only approver: `never`, `low_risk_with_ai_review` (the default) or `any` (the old behaviour). See [section 4](landing/how-a-pr-lands.md#self-approval-who-may-be-the-only-approver) |
 | `ai_review`, `ai_review_harness`, `ai_review_model`, `ai_review_budget_usd`, `ai_review_inline_max` | the [AI first-pass review](ai-review.md): `hangar`, `check:<name>` or `off` (unset). Then the reviewing harness, its model, what one review may spend, and its most inline comments |
 | `max_open_agent_prs` | [review capacity](team-scale.md#review-capacity): open agent PRs awaiting a person before their new jobs here wait |
+
+</div>
 
 **Who may approve.** A login in `approvers`, or a **code owner of every path the PR touches** (a rename's old path included). A file no line owns needs an approver from the policy, so owning one docs file doesn't land changes elsewhere; a PR with more than 300 files needs a policy approver too. CODEOWNERS is read from the base branch (`.github/CODEOWNERS`, then `CODEOWNERS`, then `docs/CODEOWNERS`, as GitHub does). The last matching line wins, and a line with no owners leaves a file unowned. A team entry (`@org/team`) counts when the control token can see the person's active membership, which needs the org's Members: read. Anyone else's approval is recorded in the job's events and lands nothing. GitHub's own rules still apply on top: with "require review from code owners" on, GitHub waits for a code owner even after an approver's approval.
 

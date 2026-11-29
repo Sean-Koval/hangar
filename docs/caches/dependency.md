@@ -4,6 +4,8 @@ What hangar's [build caches](../caches.md) keep for each package manager, and ho
 
 ## What is cached
 
+<div class="af-table--names" markdown>
+
 | Kind | What | Keyed by |
 |---|---|---|
 | `npm` | `~/.npm` | `package-lock.json`, `npm-shrinkwrap.json` |
@@ -19,6 +21,8 @@ What hangar's [build caches](../caches.md) keep for each package manager, and ho
 | `go-build` | `~/.cache/go-build` (`GOCACHE`) | `go.sum`, and `go version` |
 | `maven` | `~/.m2/repository` | `pom.xml` |
 | `gradle` | `~/.gradle/caches`, `~/.gradle/wrapper` | the Gradle wrapper properties, lockfile and build scripts |
+
+</div>
 
 ## Keys
 

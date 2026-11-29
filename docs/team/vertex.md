@@ -49,12 +49,16 @@ hangar cred check claude-vertex
 
 A sandbox that gets it runs Claude Code with these set:
 
+<div class="af-table--names" markdown>
+
 | Variable | Value |
 |---|---|
 | `CLAUDE_CODE_USE_VERTEX` | `1` |
 | `ANTHROPIC_VERTEX_PROJECT_ID` | the key's project, unless the environment sets it |
 | `CLOUD_ML_REGION` | `global`, unless the environment sets it |
 | `GOOGLE_APPLICATION_CREDENTIALS` | the key file, readable by the sandbox user only |
+
+</div>
 
 To bill another project than the key's, set `ANTHROPIC_VERTEX_PROJECT_ID` in the environment's `env:`. To use a
 region, set `CLOUD_ML_REGION` there, for example `us-east5`.

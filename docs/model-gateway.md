@@ -25,10 +25,14 @@ sandbox that holds one.
 
 A sandbox of that environment then gets:
 
+<div class="af-table--names" markdown>
+
 | Harness | Provider | In the sandbox |
 | --- | --- | --- |
 | `claude-code` | `anthropic` | `ANTHROPIC_BASE_URL=<gateway>/model/anthropic`, `ANTHROPIC_API_KEY=hgm_…` |
 | `codex` | `openai` | `OPENAI_BASE_URL=<gateway>/model/openai/v1`, `CODEX_API_KEY=hgm_…` |
+
+</div>
 
 `hgm_…` is a per-sandbox bearer, minted like the git gateway's grants: stored hashed, compared in constant time, good
 only for that provider, only while the sandbox runs, and revoked with the sandbox. The real API key never enters the
@@ -36,10 +40,14 @@ sandbox. Other harnesses (pi, Antigravity, vendor-loop agents) have no gateway p
 sandbox carries a warning saying so. Codex's path is wired but not yet qualified against the real CLI; Claude Code's
 is (`tests/test_modelgw.py`).
 
+<div class="af-table--names" markdown>
+
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `HANGAR_MODEL_GATEWAY_UPSTREAMS` | unset | Where each provider's calls go, `{"anthropic": "https://api.anthropic.com"}` (unset: the provider's own API) |
 | `HANGAR_MODEL_TAPE_DAYS` | 30 | How long tapes stay in `<data>/tapes/` (the bucket's lifecycle rule does the same in GCS) |
+
+</div>
 
 ## What the gateway forwards
 

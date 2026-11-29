@@ -88,12 +88,16 @@ hangar's signed `taint` command mid-turn, or from a web tool it sees in the stre
 
 A steer is not always the agent's fault. The person may have changed the task, or remembered something the ticket never said. So that a harness is judged only on the interventions it made necessary, each steer, interrupt and job follow-up carries a class (#162):
 
+<div class="af-table--names" markdown>
+
 | Class | Meaning |
 | --- | --- |
 | `correction` | the agent got it wrong |
 | `redirect` | the person changed the scope or the approach |
 | `new_info` | the person added something the task didn't say. An answer to the agent's own question (`needs_input`) is this by default: the agent asked |
 | `unclassified` | nobody said (the default for everything else, including steers and interrupts sent over REST or MCP) |
+
+</div>
 
 Say which:
 
@@ -106,6 +110,8 @@ The class, `classified_by` and `classified_at` are on the turn or steer record. 
 
 ## REST
 
+<div class="af-table--names" markdown>
+
 | Route | Body |
 | --- | --- |
 | `POST /api/sessions/{ref}/steer` | `{"message": "..."}` |
@@ -113,6 +119,8 @@ The class, `classified_by` and `classified_at` are on the turn or steer record. 
 | `POST /api/sessions/{ref}/interrupt` | optional `{"message": "..."}` |
 | `GET /api/sessions/{ref}/approvals` | the running turn's policy, pending and recent approvals |
 | `POST /api/sessions/{ref}/approvals/{id}` | `{"decision": "allow" \| "deny" \| "allow_always", "message": "..."}` |
+
+</div>
 
 The same four routes exist under `/api/jobs/{job_id}/…` for the job's submitter (a `jobs`-scoped token) and for admins. The session routes are admin only. Classifying: `POST /api/sessions/{ref}/steers/{id}/class` and `POST /api/jobs/{job_id}/turns/{n}/class` with `{"class": "correction" | "redirect" | "new_info"}` ([above](#classifying-steers)).
 

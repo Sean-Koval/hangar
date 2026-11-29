@@ -23,12 +23,16 @@ CHANGELOG for what has shipped before you rely on a step.
 
 In `enforce`, hangar fails closed, kind by kind (spec 0015 §6):
 
+<div class="af-table--names" markdown>
+
 | Kind | What people see |
 | --- | --- |
 | `job.release` | The job stays `awaiting_approval`; its issue or ticket says "approval service unavailable" once per outage |
 | `landing.approve` | The PR isn't armed; `landing.note` says "approval service unavailable" |
 | `tool.call` | The call is denied with "approval service unavailable", and asked again while the driver's deadline allows |
 | `egress.request`, `secret.request` | The request stays pending; its owner is told once |
+
+</div>
 
 A `5xx` from Tower, whatever its body (including a `503` that says `deny`), counts as *unavailable*. So do a `429` and
 an open circuit: never a policy decision. Pending things are polled again every 60 s and settle by themselves when

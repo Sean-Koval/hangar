@@ -113,6 +113,8 @@ thawed session can't switch harness; start another session for another lock.
 
 ## Settings
 
+<div class="af-table--names" markdown>
+
 | Variable | Default | |
 | --- | --- | --- |
 | `HANGAR_FORK_MAX` | 8 | Most forks per `fork_session` call |
@@ -125,6 +127,8 @@ thawed session can't switch harness; start another session for another lock.
 | `HANGAR_SESSION_TURN_TIMEOUT_MINUTES` | 120 | |
 | `HANGAR_HARNESS_REPO`, `HANGAR_HARNESS_DRIFT` | unset, `warn` | Sessions thawed from a harness lock (below) |
 | `HANGAR_SESSION_STORE` | data volume | `gs://bucket[/prefix]` for durable checkpoints on GKE (terraform output `session_bucket`) |
+
+</div>
 
 ## Cost and speed
 

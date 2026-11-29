@@ -33,12 +33,16 @@ a sandbox. Capped, it runs about 1,300 tests in under 3 minutes. The rest run on
 
 Some tests need what a sandbox lacks. They say so with a marker, and `tests/conftest.py` checks the machine once:
 
+<div class="af-table--names" markdown>
+
 | Marker | Present when | Gates |
 | --- | --- | --- |
 | `needs("docker")` | a Docker daemon answers on `DOCKER_HOST` | the Docker e2e suites, which also need `HANGAR_E2E=1` |
 | `needs("kvm")` | `/dev/kvm` is usable | `test_e2e_kata.py`, which also needs `HANGAR_E2E_KATA=1` |
 | `needs("uid_split")` | not root, or root with `setpriv` and a scratch root other users can reach | `test_driver`'s run-key test |
 | `needs("quiet_cpu")` | not an xdist worker | `test_modelgw`'s latency bench |
+
+</div>
 
 A missing capability skips the test, with a reason that starts `capability:`. CI sets `HANGAR_REQUIRE_CAPS=1`, which
 fails the test instead. So a test CI should run can't quietly start skipping there.

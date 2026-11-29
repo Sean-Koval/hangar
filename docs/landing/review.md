@@ -35,6 +35,8 @@ Each non-draft agent PR on a repo with `ai_review` set gets an advisory first-pa
 
 One list per person, newest first, from the records hangar keeps:
 
+<div class="af-table--names" markdown>
+
 | Kind | When | What to do |
 | --- | --- | --- |
 | `review` | your agent's PR is open and its job is done; or it is approved but can't land (`land: manual`, a draft, a failed check) | review and approve it, or merge it |
@@ -47,6 +49,8 @@ One list per person, newest first, from the records hangar keeps:
 | `credential` | a credential failed its check or expires soon: yours, or for admins the team's ([observability.md](../observability.md)) | renew it, then `hangar cred check NAME` |
 | `report` | admins only: a [Cloud Doctor](../doctor.md) finding it didn't fix | `hangar admin doctor show ID`, or `dismiss ID` |
 | `alert` | admins only: a front door saw use that a real sender wouldn't make, such as a Jira Automation token used for an issue nobody just moved ([intake.md](../intake/jira.md#fallback-an-automation-rule)); kept 7 days | check the rule, rotate the token if it doesn't explain it |
+
+</div>
 
 It is per person, like everything since [people](../security/people.md#people): a member sees their own jobs and sessions. An admin sees their own, plus work nobody in particular owns (jobs from GitHub issues, Slack and inbound webhooks). Read it:
 

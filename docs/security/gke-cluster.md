@@ -8,6 +8,8 @@ to a cluster that already exists. It is part of the [security model](README.md).
 
 The variables live in `deploy/terraform/gke/hardening.tf`. A new cluster gets the secure value of each.
 
+<div class="af-table--names" markdown>
+
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `deletion_protection` | `true` | Terraform refuses to destroy the cluster. Set it to `false` and apply before a deliberate `terraform destroy`. |
@@ -19,6 +21,8 @@ The variables live in `deploy/terraform/gke/hardening.tf`. A new cluster gets th
 | `image_vulnerability_scanning` | `true` | Artifact Analysis scans every image pushed to the registry for OS and package CVEs. |
 | `private_nodes` | `false` | Nodes get internal addresses only, and Cloud NAT carries their egress. |
 | `master_authorized_networks` | empty | Only these ranges reach the control plane's public endpoint. |
+
+</div>
 
 Integrity monitoring and the GKE metadata server are on for every pool whatever the variables say. A test,
 `tests/test_up_gke.py`, holds the defaults and checks each pool.

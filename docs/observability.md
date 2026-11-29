@@ -17,6 +17,8 @@ This builds on the events, usage and budgets in [activity.md](activity.md), and 
 - **Who can read it.** An admin token, or a token that can read metrics and nothing else: `hangar token create prometheus --scope metrics`.
 - **Turning it off.** `HANGAR_METRICS_ENABLED=false` turns `/metrics` off (404). hangar then never imports `prometheus_client`.
 
+<div class="af-table--names" markdown>
+
 | Metric | Type | Labels |
 | --- | --- | --- |
 | `hangar_sandboxes` | gauge | `state`, `provider` |
@@ -54,6 +56,8 @@ This builds on the events, usage and budgets in [activity.md](activity.md), and 
 | `hangar_outbox_pending` | gauge | Run capture objects not uploaded yet ([run capture](observability/operator.md#run-capture)) |
 | `hangar_io_pool_queue_depth`, `hangar_io_pool_threads`, `hangar_io_pool_max_threads` | gauge | Blocking provider calls waiting for a worker thread (`HANGAR_IO_THREADS`, see `runtime.py`) |
 | `hangar_streams_open`, `hangar_streams_total`, `hangar_stream_bytes_total`, `hangar_stream_first_output_seconds` | gauge, counter, counter, histogram | `kind` (`exec`, `process_attach`, `events`, `watch`, `process`, `turn_log`, ...); the counter also `reason` (`done`, `client`, `shutdown`, `destroyed`, `paused`, `revoked`, `lifetime`, `error`). Streams to clients and the logs and processes hangar follows ([streaming.md](streaming.md)). |
+
+</div>
 
 Labels never carry a job, session, sandbox or run id.
 
@@ -173,6 +177,8 @@ The endpoint, scopes, collector install and roles were checked against Google's 
 
 ## Settings
 
+<div class="af-table--names" markdown>
+
 | Variable | Default | |
 | --- | --- | --- |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` / `_TRACES_ENDPOINT` / `OTEL_TRACES_EXPORTER` | unset | Turn tracing on (see above). Every other standard `OTEL_*` variable applies. |
@@ -188,6 +194,8 @@ The endpoint, scopes, collector install and roles were checked against Google's 
 | `HANGAR_DETERMINISM_RUNS_PER_REPO` | `50` | Previous-day turns replayed per repo (at most 200) |
 | `HANGAR_DETERMINISM_MAX_REPOS` | `10` | Repos replayed per night, the busiest first |
 | `HANGAR_DETERMINISM_REPLAY_BUDGET_USD` | `1` | Each replay's job budget (sandbox time only) |
+
+</div>
 
 ## Moved from this page
 

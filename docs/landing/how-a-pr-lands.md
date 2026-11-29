@@ -67,6 +67,8 @@ Everything that needs GitHub runs in the background, under a per-job lock, so a 
 
 `job.landing` (in `GET /api/jobs/<id>`, `get_job` and `hangar://jobs/<id>`):
 
+<div class="af-table--names" markdown>
+
 | Field | |
 | --- | --- |
 | `pr_state` | `open`, `approved`, `merged` or `closed` |
@@ -85,6 +87,8 @@ Everything that needs GitHub runs in the background, under a per-job lock, so a 
 | `merge_commit_sha` | what the merge put on the base branch: reverts of a squash merge are matched against it (#168) |
 | `abandon_reason`, `abandon_by`, `abandon_at` | why a PR closed unmerged was abandoned (below) |
 | `reverted_at`, `revert_sha`, `fix_forward_pr`, `fix_forward_at` | a revert of it on the default branch, or a PR that fixed it forward, found by the nightly pass ([metrics.md](../metrics.md)) |
+
+</div>
 
 **Abandon reasons** (#168). When you close an agent PR without merging it, say why: comment `/hangar abandon <reason>` on it (a trusted person), or add the label `agent-abandon:<reason>`. The reason is one of `wrong_approach`, `bad_ticket`, `flaky_env`, `too_big`, `superseded` or `other`; anything else is refused with the list. The inbox lists closed agent PRs without one. The weekly abandon rate counts them by reason ([metrics.md](../metrics.md)).
 

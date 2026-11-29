@@ -11,6 +11,8 @@ Every job and session has an event stream. Each event looks like this:
  "text": "uv run pytest -q", "data": {"id": "toolu_01…", "tool": "Bash"}}
 ```
 
+<div class="af-table--names" markdown>
+
 | `kind` | What it is |
 | --- | --- |
 | `message` | Something the agent said (assistant text, up to 2,000 characters) |
@@ -21,6 +23,8 @@ Every job and session has an event stream. Each event looks like this:
 | `error` | A model or harness error, or a turn over budget (`stopped: over budget (…)` or `finished over budget (…)`) |
 | `usage` | Tokens and cost so far for the turn; `data.final` once the harness reports its own totals |
 | `progress` | The agent started, or reported progress (workstream E feeds `$HANGAR_IO/out/progress.jsonl` here) |
+
+</div>
 
 Event text is redacted (`broker.redact`) and kept short. `data` holds only small scalar fields.
 
@@ -75,11 +79,15 @@ The `tokens` total that budgets use leaves out cache reads. Every model call re-
 
 Usage also says how well the provider's prompt cache worked. [Sessions](sessions/prompt-caching.md) explains how hangar chooses each turn's cache TTL.
 
+<div class="af-table--names" markdown>
+
 | Field | |
 | --- | --- |
 | `cache_write_1h_tokens` | The part of `cache_write_tokens` written with a 1-hour TTL. Claude Code reports it in `usage.cache_creation.ephemeral_1h_input_tokens` and pi as `cacheWrite1h`. These tokens are priced at 2x input, not 1.25x. |
 | `cache_hit_ratio` | `cache_read_tokens / (input_tokens + cache_read_tokens + cache_write_tokens)`: the share of prompt tokens read from the cache. A multi-turn session should stay above 0.85. |
 | `saved_usd` | What caching saved compared with sending the same tokens as plain input: `reads × (input − read price) − 5m writes × (5m write − input) − 1h writes × (1h write − input)`. It comes from the price table even when the harness reports its own cost. It goes negative when a turn writes cache entries that nothing reads back. It is `null` when the model has no price. |
+
+</div>
 
 Turns, sessions and jobs (`get_session`, `get_job`) carry these fields, as do the `usage` events and `/api/usage` rows. Each turn also records `cache_ttl`, the TTL it asked for, and `cache_wait_seconds`, how long it waited for a best-of-N or fork sibling.
 
@@ -129,6 +137,8 @@ How far a turn overshoots depends on when the harness reports usage:
 
 ## Settings
 
+<div class="af-table--names" markdown>
+
 | Variable | Default | |
 | --- | --- | --- |
 | `HANGAR_MODEL_PRICES` | `{}` | JSON, USD per million tokens; merged over the built-in table |
@@ -136,3 +146,5 @@ How far a turn overshoots depends on when the harness reports usage:
 | `HANGAR_EVENTS_MAX_MB` | 20 | Event log size per session before it rotates |
 | `HANGAR_CACHE` | `auto` | Prompt-cache TTL when neither the session nor its environment sets one ([sessions.md](sessions/prompt-caching.md)) |
 | `HANGAR_CACHE_STAGGER_SECONDS` | 15 | How long best-of-N attempts and forks hold back for the first one to answer (0 = no wait) |
+
+</div>

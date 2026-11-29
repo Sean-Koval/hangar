@@ -143,11 +143,15 @@ look for a file). A sandbox where the agent has `sudo` (the environment's defaul
 
 **Trust.** Each grade, and each trial in the index, says how far it can be trusted:
 
+<div class="af-table--names" markdown>
+
 | `trust` | When |
 | --- | --- |
 | `isolated` | The uid split, the pristine copy and `hangar-grade` |
 | `best_effort` | No uid split (GKE today, or an environment with `sudo`): the trial's code could write `$HANGAR_GRADE_OUT` |
 | `low` | `files_mode: in_repo`, or a command that isn't `hangar-grade` itself |
+
+</div>
 
 Code under test runs inside the test runner's process, so it can still bend the runner while it runs (patch pytest's
 reporting from the module under test). Isolation stops writes to the grade, not lies through the runner. These catch

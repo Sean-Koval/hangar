@@ -34,6 +34,8 @@ Caches are on by default (`HANGAR_BUILD_CACHES=true`), and they need the git gat
 A sandbox without a grant gets no caches: that is a direct-mode sandbox, or one whose repo isn't on a host the gateway
 serves. Jobs and sessions always have a grant when the gateway is configured.
 
+<div class="af-table--names" markdown>
+
 | Setting | Default | |
 |---|---|---|
 | `HANGAR_BUILD_CACHES` | `true` | Off: no `/cache` routes, nothing restored, no variables set. |
@@ -46,6 +48,8 @@ serves. Jobs and sessions always have a grant when the gateway is configured.
 | `HANGAR_BUILD_CACHE_OBJECT_MAX_MB` | 4096 | The largest single object (a dependency archive, a compile output). |
 | `HANGAR_BUILD_CACHE_TRANSFER_MB` | 256 | Cache bytes held in the control plane's memory at once ([what counts](caches/operating.md#the-transfer-budget)). |
 | `HANGAR_BUILD_CACHE_WAIT_MINUTES` | 10 | How long a repo build waits for its restore before `install`. |
+
+</div>
 
 On GKE caches go to the session bucket, which hangar's service account can already write. On Docker,
 size the data volume for `HANGAR_BUILD_CACHE_MAX_GB`.

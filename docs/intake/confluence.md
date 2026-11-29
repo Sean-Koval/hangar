@@ -32,12 +32,16 @@ The files are marked untrusted, as `jira-<key>.md` is: anyone who can edit a pag
 
 ## Limits
 
+<div class="af-table--names" markdown>
+
 | `confluence` field | Meaning |
 | --- | --- |
 | `pages` | The most pages a job reads (5, at most 20). `0` reads none and only lists the links |
 | `page_max_bytes` | Where a page's text is cut, with a note saying so (50,000; 2,000 to 500,000) |
 | `search_spaces` | Space keys to search for the ticket's summary. Empty, the default, means no search |
 | `search_results` | How many search results to read (3), within `pages` |
+
+</div>
 
 The fields go under `confluence` in `HANGAR_JIRA`. Links come first; search results fill what is left of `pages`, and their files say they were found by search.
 

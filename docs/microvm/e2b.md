@@ -47,6 +47,8 @@ None of this ran here: no Cube cluster was available. The request body is taken 
 
 ### Settings
 
+<div class="af-table--names" markdown>
+
 | Setting | Default | |
 | --- | --- | --- |
 | `HANGAR_E2B_FLAVOR` | `cloud` | `cloud`, `selfhosted` or `cube` |
@@ -62,6 +64,8 @@ None of this ran here: no Cube cluster was available. The request body is taken 
 | `HANGAR_TIER_COOLDOWN_SECONDS` | `60` | How long a full or unreachable provider is skipped |
 | `HANGAR_SESSION_HOT_RESUME_MINUTES` | `1440` | How long a suspended session's sandbox stays paused for hot resume; 0 turns it off |
 | `HANGAR_SESSION_HOT_RESUME_MAX` | `20` | Most sandboxes kept paused for hot resume at once |
+
+</div>
 
 ## Hot resume
 

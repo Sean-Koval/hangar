@@ -6,12 +6,16 @@ Tower, the Govern plane, runs on hangar's GKE cluster in its own namespace, `tow
 
 `deploy/k8s/config.yaml` points hangar at Tower:
 
+<div class="af-table--names" markdown>
+
 | Setting | Value | Why |
 | --- | --- | --- |
 | `HANGAR_GOVERNANCE_URL` | `http://tower.tower.svc.cluster.local` | The Service in the cluster. No load balancer or certificate sits on the fail-closed path |
 | `HANGAR_GOVERNANCE` | `shadow` | hangar's rules decide. Tower answers a dry run, and a different answer is audited `governance.disagree` |
 | `HANGAR_GOVERNANCE_CREDENTIAL` | `tower` | The vault credential holding Tower's service key |
 | `HANGAR_GOVERNANCE_WEBHOOK_SECRET` | `tower-webhook` | The vault credential holding the secret Tower signs its events with |
+
+</div>
 
 [Tower's events](../api/governance-events.md) use these settings, and so do [governed approvals](../governed-approvals.md) and [job release and landing](../tower-release-landing.md). `HANGAR_GOVERNANCE_AUTH=passport` replaces the service key with a passport once Tower takes one.
 

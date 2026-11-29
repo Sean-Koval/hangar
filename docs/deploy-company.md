@@ -58,6 +58,8 @@ module "hangar" {
 }
 ```
 
+<div class="af-table--names" markdown>
+
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `name` | `hangar` | Prefix for the service account, buckets and IP. Change it for a second install in one project |
@@ -70,6 +72,8 @@ module "hangar" {
 | `enable_apis` | `true` | Turn it off where the platform team manages project services |
 | `enable_audit_export` | `false` | The locked audit sink, as on the owner's cluster: a log bucket of its own (`audit_bucket_id`) kept `audit_retention_days` (400), locked with `audit_bucket_locked`. See [the audit log](security/audit.md) |
 | `power_schedule` | `null` | Opt-in, below |
+
+</div>
 
 Its outputs are the values the overlay needs: `gcp_service_account`, `static_ip_name`, `static_ip`,
 `run_bucket_url`, `session_bucket_url`, `registry`, and `build_service_account` and `power_up_job` when those
@@ -106,6 +110,8 @@ The components take their values from a `hangar-deploy` ConfigMap that your over
 `config.kubernetes.io/local-config: "true"`. Kustomize reads it and never applies it. A component whose value is
 missing fails the build, so nothing ships with a placeholder.
 
+<div class="af-table--names" markdown>
+
 | Key | Component | Value |
 | --- | --- | --- |
 | `gcp_service_account` | `gke-workload-identity` | module output `gcp_service_account` |
@@ -113,6 +119,8 @@ missing fails the build, so nothing ships with a placeholder.
 | `static_ip_name` | `ingress-gce` | module output `static_ip_name` |
 | `secret_store` | `external-secrets` | your `ClusterSecretStore` |
 | `outbox_url` | `outbox` | module output `run_bucket_url` |
+
+</div>
 
 Your settings go in the `hangar-site` ConfigMap. The Deployment reads it after the base's `hangar` ConfigMap, so its
 keys win. At the least, set `HANGAR_PUBLIC_URL`, `HANGAR_REGISTRY` (module output `registry`, or your own) and

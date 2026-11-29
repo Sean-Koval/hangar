@@ -11,11 +11,15 @@ runs under the container runtime's default seccomp profile, and its root filesys
 
 hangar writes to three places, each a volume:
 
+<div class="af-table--names" markdown>
+
 | Path | Volume | What hangar writes there |
 | --- | --- | --- |
 | `/data` | the `hangar-data` PVC | The database, checkpoints, snapshots and the push scan's spool |
 | `/tmp` | `emptyDir`, 4 GiB | Build contexts, and fork and snapshot archives in flight |
 | `/home/hangar` | `emptyDir`, 256 MiB | gcloud's and docker's configuration for in-cluster image builds |
+
+</div>
 
 A local build of the image was started that way with Docker: read-only root, all capabilities dropped, `no-new-privileges`. It served
 `/healthz` and the API, and `gcloud`, `docker buildx` and `git` ran. Without a writable home, `docker buildx` fails.

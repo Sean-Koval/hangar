@@ -49,11 +49,15 @@ See [specs/0006-environments-and-harness-packs.md](../specs/0006-environments-an
 
 `.github/workflows/images.yml` runs on every push to `main` and on demand (`workflow_dispatch`). It signs in to Google Cloud with Workload Identity Federation (no service-account key), runs `hangar images build --provider kubernetes`, and pushes to Artifact Registry. Until the three secrets below exist, it skips with a notice and stays green; it also skips on refs other than `main` and `v*` tags, which Google Cloud doesn't trust. It never talks to the cluster, so it also works while the sandbox pools are powered down. `deploy.yml` calls it before every deploy ([upgrading.md](../upgrading.md#deploying-with-deployyml)).
 
+<div class="af-table--names" markdown>
+
 | Secret | Value |
 |---|---|
 | `GCP_WORKLOAD_IDENTITY_PROVIDER` | `projects/<project number>/locations/global/workloadIdentityPools/github/providers/hangar` |
 | `GCP_SERVICE_ACCOUNT` | `hangar-ci@<project>.iam.gserviceaccount.com`, with `roles/artifactregistry.writer` on the `hangar` repository |
 | `HANGAR_REGISTRY` | `terraform -chdir=deploy/terraform/gke output -raw registry`, e.g. `us-central1-docker.pkg.dev/<project>/hangar` |
+
+</div>
 
 One-time setup, as a project owner: `bash deploy/gke/setup-cicd.sh` does this, deploy.yml's setup too, and checks it
 ([cicd.md](../cicd.md)). By hand (replace `OWNER/REPO` with the repository, e.g. `Sean-Koval/hangar`), the same provider:

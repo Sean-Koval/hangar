@@ -49,6 +49,8 @@ bucket, site settings in the `hangar-site` config map, and `deploy/gke/up.sh` / 
 | `deploy/k8s/e2b.yaml` | Delete its Gateway and route; preview ports' NetworkPolicy is now `deploy/k8s/preview-network.yaml` |
 | Not removed: the `e2b` provider | It stays, as an [experimental tier outside 1.0](microvm.md) |
 
+<div class="af-table--names" markdown>
+
 | Removed setting | Surface |
 | --- | --- |
 | `HANGAR_A2A_ENABLED` | The A2A endpoint |
@@ -70,6 +72,8 @@ bucket, site settings in the `hangar-site` config map, and `deploy/gke/up.sh` / 
 | `HANGAR_E2B_CREATE_BURST` | The E2B-compatible API |
 | `HANGAR_E2B_MAX_STREAMS_PER_SANDBOX` | The E2B-compatible API; preview ports' cap is now `HANGAR_PREVIEW_MAX_STREAMS_PER_SANDBOX` (256) |
 | `HANGAR_GITHUB_PROJECTS` | The GitHub Projects door |
+
+</div>
 
 | Where a removed setting is set | What happens |
 | --- | --- |
@@ -107,6 +111,8 @@ scheduled power jobs honour holds:
 
 Until the repository secrets below exist (or on a fork) it skips with a notice and stays green. The deploy's own secrets are **`production` environment secrets**, which GitHub releases to a job only once the required reviewer approves it. As repository secrets, any workflow on any branch could read the admin token, and the approval would gate nothing.
 
+<div class="af-table--names" markdown>
+
 | Secret | Where | Value |
 | --- | --- | --- |
 | `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_SERVICE_ACCOUNT`, `HANGAR_REGISTRY` | repository | shared with `images.yml` ([gke.md](gke/images.md#images-and-packs-built-in-ci)); `GCP_SERVICE_ACCOUNT` pushes the control-plane image, and never deploys |
@@ -114,6 +120,8 @@ Until the repository secrets below exist (or on a fork) it skips with a notice a
 | `GKE_CLUSTER`, `GKE_LOCATION` | `production` | the cluster's name and zone (`hangar`, `us-central1-a`; `terraform output get_credentials`) |
 | `HANGAR_URL` | `production` | `https://<your hangar>` |
 | `HANGAR_DEPLOY_TOKEN` | `production` | an admin token for the acceptance checks and the deploy record: `hangar token create deploy --scope admin` |
+
+</div>
 
 `bash deploy/gke/setup-cicd.sh` sets up everything in this section, idempotently, and checks it ([cicd.md](cicd.md)); `--dry-run` prints each change first. By hand: in *Settings → Environments*, create `production`, add yourself under *Required reviewers*, and under *Deployment branches and tags* allow only `main` and `v*` tags. Required reviewers need a public repository, or GitHub Enterprise for a private one ([deployments and environments][envs]). Then, as a project owner, after the images setup in gke.md (same `PROJECT`, `NUM`, `REPO`):
 

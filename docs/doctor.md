@@ -34,11 +34,15 @@ A fix job is an ordinary hangar job (`deliver: pr`) on the repo, so it goes thro
 
 **What a fix may change.** Before anything is pushed, hangar checks the commits in the job's sandbox and refuses to push (the job fails as `push_failed`, the finding goes to the inbox) when they change anything else:
 
+<div class="af-table--names" markdown>
+
 | Fix | Files it may change |
 | --- | --- |
 | `skill` | skills (`.claude/skills/`, `.codex/skills/`, `.agents/skills/`, `.pi/agent/skills/`, `.gemini/skills/`, `skills/`, any `SKILL.md`) and the agents' instruction files (`CLAUDE.md`, `AGENTS.md`) |
 | `repo_environment` | `.hangar/environment.yaml`, which must still pass hangar's strict check |
 | `environment_spec` | `HANGAR_DOCTOR_SPECS_PATHS` (`envs/*.yaml`) in `HANGAR_DOCTOR_SPECS_REPO`; without a specs repo, spec fixes are reported |
+
+</div>
 
 An environment fix may change only the fields that say what to install and run: in a spec `description`, `tools`, `dependencies`, `install`, `start`, `terminals`, `services`, `ports` and `verify`, and only in the spec of the environment whose agents failed; in `.hangar/environment.yaml` `install`, `start`, `terminals`, `services`, `ports`, `verify` and `lockfiles`. Everything else (`extends`, `secrets`, `egress`, `cloud`, `runtime_class`, `env`, `files`, `sudo`, `tier`, `name`, ...) decides what an environment holds or reaches, and the doctor proposes hosts and secrets as requests instead. In any other YAML file it changes, `secrets`, `credentials`, `credential_mode`, `egress`, `build_secrets`, `cloud`, `image`, `base`, `runtime_class`, `mcp` and `extends` must stay as they were. YAML is compared as loaded, so anchors, aliases and merge keys count as what they expand to, and a rename counts as the file it removes too.
 
@@ -82,6 +86,8 @@ REST (admins): `POST /api/admin/doctor/run`, `GET /api/admin/doctor/plan` (the d
 
 ## Settings
 
+<div class="af-table--names" markdown>
+
 | Variable | Default | |
 | --- | --- | --- |
 | `HANGAR_DOCTOR_SCHEDULE` | `30 0 * * *` | When the nightly pass runs; `off` turns it (and the nightly credential checks) off |
@@ -96,3 +102,5 @@ REST (admins): `POST /api/admin/doctor/run`, `GET /api/admin/doctor/plan` (the d
 | `HANGAR_DOCTOR_TRANSIENT_ALARM` | `5` | Runs a transient failure may recur in before it is reported |
 | `HANGAR_DOCTOR_SPECS_REPO` | unset | The repo that holds environment specs as files, for spec fixes |
 | `HANGAR_DOCTOR_SPECS_PATHS` | `["envs/*.yaml", "envs/*.yml"]` | The spec files in it |
+
+</div>
