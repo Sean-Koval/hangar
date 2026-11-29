@@ -1,4 +1,4 @@
-/* Airframe theme-v20 for the docs sites. Generated from airframe/docs-site/airframe-docs.css by scripts/airframe.py; do not edit. Load after airframe.css. */
+/* Airframe theme-v21 for the docs sites. Generated from airframe/docs-site/airframe-docs.css by scripts/airframe.py; do not edit. Load after airframe.css. */
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=DM+Mono:wght@400;500&family=Red+Hat+Text:ital,wght@0,400..700;1,400..700&display=swap");
 
 /*
@@ -228,8 +228,11 @@ body { background: var(--af-canvas); }
    breaks only at a space or a hyphen, and the column takes the width that needs (theme-v19; it was in the sites'
    own stylesheets). From 600px up that holds for every table. On phones it holds inside af-table--names, where the
    name has a line of its own (see "name rows" under tables); in a bare table a whole name would push the other
-   columns off the screen, so there it may break, as before theme-v19 (theme-v20). */
+   columns off the screen, so there it may break, as before theme-v19 (theme-v20). A table of four or more columns
+   scrolls in its frame on phones anyway, so its names stay whole at every width too (theme-v21); af-table--stack
+   and af-cards-table lay such a table out their own way and are left alone. */
 .md-typeset .af-table--names table:not([class]) td:first-child code { word-break: normal; overflow-wrap: normal; }
+.md-typeset table:not([class]):has(th:nth-child(4)):not(:is(.af-table--stack, .af-cards-table) table) td:first-child code { word-break: normal; overflow-wrap: normal; }
 @media (min-width: 600px) { .md-typeset table:not([class]) td:first-child code { word-break: normal; overflow-wrap: normal; } }
 
 /* tables: full column width, open (no fill, no box), set flush with the text column: the first cell starts where the
