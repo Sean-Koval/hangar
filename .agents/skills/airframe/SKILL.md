@@ -110,16 +110,22 @@ examples: https://sean-koval.github.io/agent-factory/airframe/docs-sites/
 | `af-tools` > `af-tool` | Product tiles with the product hue on top (`style="--af-tool: var(--af-product-hangar)"`): `<a class="af-tool"><small>Label</small><b>Title</b><span>Sentence.</span></a>`; `af-tools--2\|3\|4` fix the columns. |
 | `af-tiles` > `af-tile` | A grid of link cards: `[<small>Label</small> **Title** One sentence. *Foot*](page.md){ .af-tile }` inside `<div class="af-tiles" markdown>`; a leading image is the tile's picture (`a.png#only-dark` + `a-day.png#only-light` for both themes); `af-tiles--2\|3\|4` fix the columns. |
 | `af-steps` | `<div class="af-steps" markdown>` around an ordered list: a numbered procedure on a rail; start a step with `**Verb.**`. |
-| `af-phases` > `af-phase` | A sequence grouped into phases: each `<div class="af-phase">` holds `<b>Name</b>`, an optional `<small>` note and an `<ol>` of steps (`start="4"` continues the count). |
+| `af-phases` > `af-phase` | A sequence grouped into phases: each `<div class="af-phase">` holds `<b>Name</b>`, an optional `<small>` note and an `<ol>` of steps (`start="4"` continues the count). On phones the phases stack. |
 | `af-next` | `<div class="af-next" markdown>` around a list of `- [Page](page.md) One sentence.`: the page's way onward. |
 | `af-figure` | A full-width `<figure>` with a sentence `<figcaption>`. A Night / Day pair is `shot.png#only-dark` + `shot-day.png#only-light`. |
 | `af-figure--lead` | The screenshot a page leads with: `<a href=full><img></a>` (a pair allowed), card radius and a hairline. |
 | `af-figure--frame` | A hairline around any other capture. |
 | `af-figure--tile` | A poster in a row of figures (a clip's first frame): a 4:3 window on the top of the capture. |
+| `af-figure--scroll` | A wide drawing or a terminal still: on phones the picture keeps 28rem (`--af-figure-min`) and the figure scrolls sideways under the scroll hint; the caption stays. One picture (or one Night / Day pair) per figure. |
 | `af-figure--bleed` | On a page with `hide: toc`, a wide drawing runs 4rem into the margin from 1400px up. |
 | `af-only-wide`, `af-only-narrow` | Show an element from 960px up, or only below it (a wide drawing and its stacked twin). |
 | `af-table--compact` | A wrapper `<div markdown>` for a long reference table: tighter rows. |
-| `af-table--stack` | A wrapper `<div markdown>` for an index table: on phones each row stacks, the first cell as its name. Without it a table of three or more columns scrolls sideways on phones. |
+| `af-table--stack` | A wrapper `<div markdown>` for an index table: on phones each row stacks, the first cell as its name. |
+
+Tables need no class for these (theme-v19): a `code` name in the first column never breaks mid-word; on phones a
+table of two or three columns with code names gives each name its own line above its row, and a wider table scrolls
+in its frame with a fade on the edge that has more. A page prints in Day. A Mermaid diagram fits the column unless it is wrapped in
+`<div class="af-diagram--scroll" markdown>`: then it keeps 28rem (`--af-diagram-min`) and scrolls the same way on phones. Do not add local no-break, scroll or previous / next footer rules to a site.
 
 A table with an empty header row (`| | |`) is a fact sheet: no header, a key column. Admonitions are grey unless a
 person must act: `!!! warning` is the approval role, `!!! danger` / `failure` the failed role. Long markup or lists go

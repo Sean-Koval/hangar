@@ -1,4 +1,4 @@
-/* Airframe theme-v18 for the docs sites. Generated from airframe/docs-site/airframe-docs.css by scripts/airframe.py; do not edit. Load after airframe.css. */
+/* Airframe theme-v19 for the docs sites. Generated from airframe/docs-site/airframe-docs.css by scripts/airframe.py; do not edit. Load after airframe.css. */
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=DM+Mono:wght@400;500&family=Red+Hat+Text:ital,wght@0,400..700;1,400..700&display=swap");
 
 /*
@@ -13,7 +13,8 @@
   Page patterns an author composes from Markdown (attr_list + md_in_html), added in theme-v18 and shown live at
   https://sean-koval.github.io/agent-factory/airframe/docs-sites/ : af-actions, af-tiles / af-tile, af-steps,
   af-phases / af-phase, af-next, af-figure--lead / --frame / --bleed / --tile, af-table--compact, af-table--stack,
-  af-tools--2 / --3 / --4 and af-only-wide / af-only-narrow.
+  af-tools--2 / --3 / --4 and af-only-wide / af-only-narrow. theme-v19 adds af-figure--scroll and the scroll hint
+  (a fade on the edge of a table, a figure or a diagram that has more to the side).
 
   Each site sets its own product hue once (the default is neutral fg), e.g. in docs/stylesheets/product.css:
     :root { --af-product: var(--af-product-hangar); }
@@ -205,12 +206,27 @@ body { background: var(--af-canvas); }
 .md-typeset pre, .md-typeset .highlight { margin: 1.2em 0; }
 .md-typeset .highlight > pre { margin: 0; }
 .md-typeset .md-code__nav, .md-typeset .md-clipboard { background: var(--af-terminal-bg); border-radius: var(--af-radius-control); }
+/* a long first line runs under the button until the block is scrolled: the line fades into the ground before the
+   button and nothing shows between the button and the block's edge, so a glyph is never cut in half (theme-v19).
+   The block's own scroll drives it, so a block whose lines all fit is untouched, and the fade goes when the block
+   is scrolled to its end. Without scroll timelines the button sits as it did. */
+@supports (animation-timeline: scroll()) and (timeline-scope: --af-code) {
+  .md-typeset pre { timeline-scope: --af-code; }
+  .md-typeset pre > code { scroll-timeline: --af-code inline; }
+  .md-typeset .md-code__nav::before, .md-typeset .md-code__nav::after { content: ""; position: absolute; top: 0; bottom: 0; pointer-events: none; opacity: 0; animation: af-scroll-more linear both; animation-timeline: --af-code; }
+  .md-typeset .md-code__nav::before { right: 100%; width: 1.6em; background: linear-gradient(to right, transparent, var(--af-terminal-bg)); }
+  .md-typeset .md-code__nav::after { left: 100%; width: .3em; background: var(--af-terminal-bg); }
+}
 .md-typeset .md-code__button, .md-typeset .md-clipboard { color: var(--af-terminal-dim); }
 .md-typeset pre:hover .md-code__button, .md-typeset .md-code__button:focus-visible, .md-typeset pre:hover .md-clipboard { color: var(--af-terminal-fg); }
 .md-typeset code { border-radius: var(--af-radius-control); font-size: .82em; }
 .md-typeset :not(pre) > code { background: var(--af-raised); color: var(--af-fg); padding: .1em .35em; }
 /* an ID (tail number) never wraps and is never cut: mark it <code class="af-id"> (scripts/airframe.py does for the guide) */
 .md-typeset code.af-id { white-space: nowrap; word-break: keep-all; overflow-wrap: normal; }
+/* a name in a table's first column (a setting, a metric, an event kind) is never cut mid-word ("environmen|t"): it
+   breaks only at a space or a hyphen, and the column takes the width that needs (theme-v19; it was in the sites'
+   own stylesheets). Phones: see "name rows" under tables. */
+.md-typeset table:not([class]) td:first-child code { word-break: normal; overflow-wrap: normal; }
 
 /* tables: full column width, open (no fill, no box), set flush with the text column: the first cell starts where the
    paragraphs start and the last one ends where they end. Sentence-case sans labels at the foot of the header row, a
@@ -235,6 +251,40 @@ body { background: var(--af-canvas); }
   .md-typeset .md-typeset__scrollwrap:not(.af-cards-table .md-typeset__scrollwrap) table:not([class]):has(th:nth-child(3)) { min-width: 26rem; }
   .md-typeset .md-typeset__scrollwrap:not(.af-cards-table .md-typeset__scrollwrap) table:not([class]):has(th:nth-child(4)) { min-width: 32rem; }
   .md-typeset table:not([class]):not(:has(thead th:not(:empty))) td:first-child { white-space: normal; width: 30%; padding-right: 1em; }
+}
+/* name rows (theme-v19). Phones: in a table of two or three columns whose first column is code, the name takes a
+   line of its own, whole, and the row's other cells sit under it in their columns, so nothing is pushed off the
+   screen and the table needs no sideways scroll. The first header cell names the rows on its own line too. A table
+   of four or more columns keeps its width and scrolls, with its names whole. A fact sheet, af-table--stack and
+   af-cards-table keep their own phone layout. */
+@media (max-width: 599px) {
+  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0 !important; }
+  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):has(th:nth-child(3)):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) { grid-template-columns: fit-content(45%) minmax(0, 1fr); }
+  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) > :is(thead, tbody) { display: contents; }
+  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) tr { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; border-top: 1px solid var(--af-line-subtle); }
+  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) :is(thead tr, tbody tr:first-child) { border-top: 0; }
+  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) td { border-top: 0; padding-top: 0; }
+  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) :is(th, td):first-child { grid-column: 1 / -1; padding-right: 0; padding-bottom: .2em; }
+  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) td:first-child { padding-top: .75em; }
+  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) th:first-child { border-bottom: 0; color: var(--af-fg-muted); }
+}
+
+/* the scroll hint (theme-v19): a table, an af-figure--scroll or an af-diagram--scroll diagram that has more to the side fades out
+   on that edge, as the suite strip does, and the fade goes when that end is reached. A scroll-driven animation sets
+   it, so it runs only while the frame overflows: a frame that fits is untouched, and a browser without scroll
+   timelines scrolls as before, with no fade. A table and a diagram are masked; a figure takes two sticky strips
+   over its picture instead (see af-figure--scroll), so its caption is never faded. */
+@property --af-fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --af-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@supports (animation-timeline: scroll(self inline)) {
+  .md-typeset .md-typeset__scrollwrap, .md-typeset .af-diagram--scroll div.mermaid { animation: af-scroll-fade linear both; animation-timeline: scroll(self inline); }
+  @keyframes af-scroll-fade {
+    from { --af-fade-start: 0px; --af-fade-end: 2.4rem; -webkit-mask-image: linear-gradient(to right, transparent, CanvasText var(--af-fade-start), CanvasText calc(100% - var(--af-fade-end)), transparent); mask-image: linear-gradient(to right, transparent, CanvasText var(--af-fade-start), CanvasText calc(100% - var(--af-fade-end)), transparent); }
+    15%, 85% { --af-fade-start: 2.4rem; --af-fade-end: 2.4rem; }
+    to { --af-fade-start: 2.4rem; --af-fade-end: 0px; -webkit-mask-image: linear-gradient(to right, transparent, CanvasText var(--af-fade-start), CanvasText calc(100% - var(--af-fade-end)), transparent); mask-image: linear-gradient(to right, transparent, CanvasText var(--af-fade-start), CanvasText calc(100% - var(--af-fade-end)), transparent); }
+  }
+  @keyframes af-scroll-more { from { opacity: 1; } 85% { opacity: 1; } to { opacity: 0; } }
+  @keyframes af-scroll-back { from { opacity: 0; } 15% { opacity: 1; } to { opacity: 1; } }
 }
 
 /* admonitions: tonal blocks with a 2px start mark and a mono title. Every Material / Zensical type (note, abstract,
@@ -323,7 +373,8 @@ body { background: var(--af-canvas); }
    height it had at the body's 1.65, so a row of tiles is unchanged */
 .af-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 2px; background: var(--af-canvas); margin: 1.5em 0; }
 .af-tool { background: var(--af-raised); padding: var(--af-space-16); display: flex; flex-direction: column; gap: .4em; min-width: 0; text-decoration: none !important; color: var(--af-fg) !important; border-top: 2px solid var(--af-tool, var(--af-line)); }
-.af-tool:hover { background: var(--af-selected); }
+/* only a tile that is a link lights on hover; a static tile (div.af-tool) is not a control */
+.af-tool:where(a, button):hover { background: var(--af-selected); }
 .af-tool b { font-family: var(--af-font-display); font-stretch: var(--af-display-stretch); font-weight: 700; font-size: .9rem; line-height: 1.2; padding: .225em 0; }
 .af-tool small { font-family: var(--af-font-sans); font-weight: 500; font-size: .58rem; letter-spacing: 0; text-transform: none; color: var(--af-fg-subtle); opacity: 1; }
 .af-tool span { color: var(--af-fg-muted); font-size: .72rem; line-height: 1.5; }
@@ -334,6 +385,17 @@ body { background: var(--af-canvas); }
 .md-footer-meta { border-top: 1px solid var(--af-line); }
 .md-footer__link { color: var(--af-fg); }
 .md-footer__direction { font-family: var(--af-font-sans); font-weight: 500; font-size: .6rem; color: var(--af-fg-subtle); opacity: 1; }
+/* previous / next (navigation.footer; theme-v19): each link takes half the row and its title wraps whole instead of
+   being cut ("ADR 0001: Refocu…"); next sits at the trailing edge. On phones the theme shows only the previous
+   link's arrow, so the next title takes the rest of the row. */
+.md-footer__link { flex: 1 1 50%; min-width: 0; }
+.md-footer__link--next { justify-content: flex-end; }
+.md-footer__title { flex: 0 1 auto; min-width: 0; white-space: normal; text-wrap: balance; overflow-wrap: break-word; }
+.md-footer__title .md-ellipsis { overflow: visible; white-space: normal; text-overflow: clip; }
+@media screen and (max-width: 44.984375em) {
+  .md-footer__link--prev { flex: 0 0 auto; }
+  .md-footer__link--next { flex-basis: 0; }
+}
 .md-typeset .af-footer__inner { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1.6rem; padding: 1rem .8rem; font-size: .64rem; }
 .md-typeset .af-footer__line { margin: 0; color: var(--af-fg-muted); }
 .md-typeset .af-footer__line b { color: var(--af-fg); font-weight: 600; }
@@ -352,7 +414,8 @@ body { background: var(--af-canvas); }
 /* ---- page patterns (theme-v18). Everything below is opt-in: a page that uses none of these classes renders as it
    did in theme-v17. They sit on the v17 scale: cards are body-s (.72rem / 1.5), labels .6rem, a pattern that follows
    a heading closes up to it as a paragraph does, and none of them touches headings, body text, tables or captions. */
-.md-typeset :is(h2, h3, h4) + :is(.af-actions, .af-tiles, .af-steps, .af-phases, .af-next) { margin-top: 0; }
+.md-typeset :is(h2, h3, h4) + :is(.af-actions, .af-tiles, .af-tools, .af-steps, .af-phases, .af-next) { margin-top: 0; }
+.md-typeset :is(h2, h3, h4) + :is(.af-table--compact, .af-table--stack) > .md-typeset__scrollwrap:first-child { margin-top: 0; }
 
 /* af-only-wide / af-only-narrow: an element shown from 960px up, or only below it (a wide drawing and its stacked twin) */
 @media (max-width: 959px) { .md-typeset .af-only-wide { display: none !important; } }
@@ -411,7 +474,7 @@ body { background: var(--af-canvas); }
 
 /* af-phases: a numbered sequence grouped into phases (a workflow at a glance). One af-phase per phase: a <b> name, an
    optional <small> note and an <ol> of its steps (continue the numbering with <ol start="4">). Four across on a wide
-   column, two on a narrow one or a phone. */
+   column, two on a narrow one, one a row on a phone. */
 .md-typeset .af-phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 2px; margin: 1.5em 0 2em; }
 .md-typeset .af-phase { background: var(--af-raised); padding: var(--af-space-16); border-top: 2px solid var(--af-line-strong); min-width: 0; }
 .md-typeset .af-phase > b { display: block; font-family: var(--af-font-display); font-stretch: var(--af-display-stretch); font-weight: 700; font-size: .82rem; line-height: 1.25; color: var(--af-fg); }
@@ -420,6 +483,8 @@ body { background: var(--af-canvas); }
 .md-typeset .af-phase > ol { margin: 0; padding-left: 1.4em; font-size: .72rem; line-height: 1.5; color: var(--af-fg-muted); }
 .md-typeset .af-phase > ol > li { margin: 0 0 .3em; }
 .md-typeset .af-phase > ol > li::marker { font-family: var(--af-font-mono); color: var(--af-fg-subtle); }
+/* phones: the phases stack, one a row (three phases sat two and one; theme-v19) */
+@media (max-width: 599px) { .md-typeset .af-phases { grid-template-columns: minmax(0, 1fr); } }
 
 /* af-next: where to go from here. A plain Markdown list in <div class="af-next" markdown>: each item is a link,
    then one sentence. The link is the row's title with an arrow; rows are ruled, two across when there is room. */
@@ -448,6 +513,25 @@ body { background: var(--af-canvas); }
 .md-typeset figure.af-figure--tile :is(img, video) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
 [data-md-color-scheme="slate"] .md-typeset figure.af-figure img[src$="#only-light"], [data-md-color-scheme="default"] .md-typeset figure.af-figure img[src$="#only-dark"],
 [data-md-color-scheme="slate"] .md-typeset .af-tile > img[src$="#only-light"], [data-md-color-scheme="default"] .md-typeset .af-tile > img[src$="#only-dark"] { display: none; }
+/* af-figure--scroll (theme-v19): a wide drawing or a terminal still whose text would shrink below reading size on a
+   phone. Under 600px the picture keeps a minimum width (28rem; set --af-figure-min on the figure for another) and
+   the figure scrolls sideways under the scroll hint; the caption stays in place. One picture (or one Night / Day
+   pair) per figure, bare or inside a link, a paragraph or a <picture>. */
+@media (max-width: 599px) {
+  .md-typeset figure.af-figure--scroll { display: grid; grid-template-columns: minmax(var(--af-figure-min, 28rem), 1fr); overflow-x: auto; overscroll-behavior-x: contain; container-type: inline-size; }
+  .md-typeset figure.af-figure--scroll > :not(figcaption) { grid-area: 1 / 1; min-width: 0; margin: 0; }
+  .md-typeset figure.af-figure--scroll > :is(a, p, picture) > :is(img, svg), .md-typeset figure.af-figure--scroll > p > a > img { width: 100%; max-width: none; height: auto; }
+  .md-typeset figure.af-figure--scroll > figcaption { grid-area: 2 / 1; position: sticky; left: 0; width: 100cqi; max-width: 100cqi; }
+  @supports (animation-timeline: scroll(nearest inline)) {
+    .md-typeset figure.af-figure--scroll::before, .md-typeset figure.af-figure--scroll::after { content: ""; grid-area: 1 / 1; position: sticky; z-index: 1; width: 2.4rem; pointer-events: none; opacity: 0; animation: af-scroll-more linear both; animation-timeline: scroll(nearest inline); }
+    .md-typeset figure.af-figure--scroll::after { right: 0; justify-self: end; background: linear-gradient(to right, transparent, var(--af-canvas)); }
+    .md-typeset figure.af-figure--scroll::before { left: 0; justify-self: start; background: linear-gradient(to left, transparent, var(--af-canvas)); animation-name: af-scroll-back; }
+  }
+  /* a Mermaid diagram is drawn inside a closed shadow root, so no rule reaches its text; its frame is all a page can
+     set. It is opt-in: inside an af-diagram--scroll wrapper the diagram keeps 28rem (--af-diagram-min on the wrapper
+     for another) and scrolls in its frame. Without the wrapper a diagram fits the column whole, as before. */
+  .md-typeset .af-diagram--scroll div.mermaid { display: grid; grid-template-columns: minmax(var(--af-diagram-min, 28rem), 1fr); overflow-x: auto; overscroll-behavior-x: contain; }
+}
 @media (min-width: 1400px) { .md-main:has(.md-sidebar--secondary[hidden]) .md-typeset figure.af-figure--bleed { width: calc(100% + 4rem); max-width: none; margin-right: -4rem; } }
 
 /* table wrappers (<div class="af-table--…" markdown> around a Markdown table; the table itself is the v17 table).
@@ -480,6 +564,8 @@ body { background: var(--af-canvas); }
   .md-typeset h2 { break-after: avoid; }
   .md-typeset figure, .md-typeset table:not([class]) tr { break-inside: avoid; }
   .md-typeset .af-tile, .md-typeset .af-phase, .md-typeset .af-steps > ol > li, .md-typeset .af-next > ul > li { break-inside: avoid; }
+  .md-typeset figure.af-figure--scroll::before, .md-typeset figure.af-figure--scroll::after, .md-typeset .md-code__nav { display: none !important; }
+  .md-typeset .md-typeset__scrollwrap, .md-typeset .af-diagram--scroll div.mermaid { animation: none !important; }
 }
 
 /* Windows Contrast Themes: colors are replaced and box-shadows dropped, so every marker and edge that was a
@@ -515,4 +601,6 @@ body { background: var(--af-canvas); }
   .md-typeset .af-next > ul, .md-typeset .af-next > ul > li { border-color: CanvasText; }
   .md-typeset figure.af-figure--lead > a > img, .md-typeset figure.af-figure--frame :is(img, video) { box-shadow: none; outline: 1px solid CanvasText; }
   .md-typeset .af-table--stack table:not([class]) tr { border-color: CanvasText; }
+  .md-typeset table:not([class]) tr { border-color: CanvasText; }
+  .md-typeset figure.af-figure--scroll::before, .md-typeset figure.af-figure--scroll::after, .md-typeset .md-code__nav::before, .md-typeset .md-code__nav::after { display: none; }
 }
