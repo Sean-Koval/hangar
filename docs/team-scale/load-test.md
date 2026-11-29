@@ -1,6 +1,7 @@
 # The team load test
 
-This page is part of [Team scale](../team-scale.md).
+For whoever sizes or tunes the control plane: the load test behind [Team scale](../team-scale.md), what it measured
+and how to run it.
 
 `scripts/bench/team_load.py` runs the real app on the fake provider (sandboxes are local directories; agents are
 scripts that print an event every 0.5 s) and plays 6 engineers against it. Each has its own token and, at the
@@ -85,7 +86,7 @@ the shared 2-vCPU VM, `bench/results/2026-10-14-team-load-history-*.json`:
 | `GET /api/sessions` p50 / p95 | 74 / 126, 87 / 400 ms | 65 / 176, 65 / 134 ms |
 | SQLite time on the event loop | 1.2 s | 6.5 s |
 
-The loop now spends more time in SQLite (a page of jobs is read and decoded per listing, ~6 ms for 50) and less in
+The loop spends more time in SQLite (a page of jobs is read and decoded per listing, ~6 ms for 50) and less in
 Python over every job in memory. Reading the pages in a worker thread was tried: decoding holds the GIL, so it saved
 the loop nothing and raised the peak RSS by ~35 MB. The `hangar_jobs` and `hangar_sessions` gauges are counted by
 SQLite in a worker thread on a connection of their own, at most a minute old.
@@ -100,7 +101,7 @@ manifests went with it) and testresults' windows (every case after 3 days, runs 
 exported yet: a deleted session's files wait in `<data>/pending-delete/` until its runs are uploaded (or
 `HANGAR_EXPORT_GRACE_DAYS`, 30, audited `retention.unexported_deleted`), and the test results of failed, abandoned
 or failure-labelled jobs outlive the windows until exported. Months of history then live in the bucket, not on the
-control plane's disk: hangar keeps what it needs to run, the sister tool what it needs to look back. Pending-delete
+control plane's disk. Pending-delete
 data counts toward the data volume; `hangar doctor` reports how much. With the outbox off, retention is as before.
 
 **Provider calls.** At 60 sessions and 12–24 jobs the fake saw ~30–60 `exec`s a second, plus 5–15 file reads and as many writes:

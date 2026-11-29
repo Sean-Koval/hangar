@@ -192,7 +192,11 @@ nav:
           - Computer use:
               - computer-use.md
               - "Computer use under gVisor, and self-diagnosis": computer-use/troubleshooting.md
-          - Build caches: caches.md
+          - Build caches:
+              - caches.md
+              - Dependency caches: caches/dependency.md
+              - Compile caches: caches/compile.md
+              - Operating the build caches: caches/operating.md
       - Usage and insight:
           - Activity, usage and budgets: activity.md
           - Observability:
@@ -208,7 +212,12 @@ nav:
       - Overview: reference.md
       - APIs:
           - The Fleet API: api/fleet.md
-          - hangar-envd: envd.md
+          - hangar-envd:
+              - envd.md
+              - How hangar-envd is secured: envd/security.md
+              - What hangar-envd saves: envd/performance.md
+              - hangar-envd and E2B clients: envd/e2b.md
+              - Building and shipping hangar-envd: envd/building.md
           - Trace export (hangar.trace/v1): api/traces.md
           - What a command wrote and ran: api/shell-facts.md
           - Importing a Claude Code session: api/trace-import.md
@@ -232,7 +241,11 @@ nav:
               - Open findings and accepted risks: security/review/risks.md
           - Credentials and git:
               - Credentials in sandboxes: security/credentials.md
-              - The git credential gateway: security/git-gateway.md
+              - The git credential gateway:
+                  - security/git-gateway.md
+                  - Turning the git gateway on: security/git-gateway/setup.md
+                  - Jobs only fetch; hangar delivers: security/git-gateway/delivery.md
+                  - What the git gateway covers: security/git-gateway/coverage.md
               - Who may continue a custom session branch: security/branch-creators.md
               - The vault key ring: security/vault-key.md
           - Network:
@@ -350,7 +363,11 @@ nav:
               - "One hangar for a team": releases/team-release.md
               - "One hangar for a team: changed defaults": releases/team-release-changes.md
               - "One hangar for a team: backup to budgets": releases/team-release-procedure.md
-              - "One hangar for a team: doors and sandboxes": releases/team-release-sandboxes.md
+              - "One hangar for a team: front doors": releases/team-release-sandboxes.md
+              - "One hangar for a team: egress allowlists": releases/team-release-egress.md
+              - "One hangar for a team: sandbox settings": releases/team-release-environments.md
+              - "One hangar for a team: the heavy tier and caches": releases/team-release-heavy.md
+              - "One hangar for a team: models and the canary": releases/team-release-models.md
               - "One hangar for a team: operations, rollback": releases/team-release-operations.md
               - "Upgrading an early install": releases/overnight-stack.md
               - "Early install: changed defaults": releases/overnight-stack-defaults.md

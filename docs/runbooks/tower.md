@@ -46,3 +46,12 @@ Leave every kind in `shadow` for a week. Move a kind to `enforce` only when `han
 `power.sh down` leaves Tower up by default: it is small, and it runs on the `system` pool. After `tower.sh schedule on`, Tower follows the schedule. `down` stops it after the sandbox pools, and `up` starts it first. The setting is the annotation `hangar.dev/power=follow` on Tower's Deployment.
 
 A Tower stopped with `tower.sh down` carries `tower.dev/stopped`, and `power.sh up` leaves it stopped. `tower.sh up` starts it again. `power.sh status` shows which applies.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Governed approvals](../governed-approvals.md) How hangar asks Tower before a risky call, a blocked host or a missing secret.
+- [Tower down](tower-down.md) What to do when Tower doesn't answer and hooks fail closed.
+
+</div>

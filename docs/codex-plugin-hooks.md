@@ -65,3 +65,12 @@ only with hangar's trust.
 ```bash
 HANGAR_TEST_CODEX=$(command -v codex) uv run pytest tests/test_codex_plugins.py
 ```
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Thaw and drift](harness-lock/thaw.md#codex-plugins) How a Codex sandbox gets a lock's plugins.
+- [Harness locks](harness-lock.md) What a `harness.lock` pins, and how it is written and checked.
+
+</div>

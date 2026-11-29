@@ -24,3 +24,12 @@ The agent merges rather than rebases. hangar pushes without force, so the PR kee
 The round counts toward `HANGAR_AUTOFIX_MAX_ROUNDS`, like any other. hangar won't push over someone else's commit on the branch. Only merges through a PR start a check: a direct push to the base doesn't.
 
 Turn it off with `conflicts` left out of `HANGAR_GITHUB_AUTOFIX` for a repo, or of a job's `autofix`.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [An agent loop that finishes the job](agent-loop.md) The verify gate inside the turn and the PR auto-fix loop.
+- [How a PR lands](../landing/how-a-pr-lands.md) Open, approved, armed, merged, and what disarms.
+
+</div>

@@ -66,3 +66,13 @@ Four alerts need a real failure or a lowered threshold. Test them in a maintenan
 
 - **`api-down`.** Scale hangar to zero for 12 minutes: `kubectl -n hangar scale deploy/hangar --replicas=0`. Then scale it back to 1. Jobs wait meanwhile.
 - **`restarts`, `data-disk` and `node-disk`.** Open the policy in Cloud Monitoring and edit its query's threshold. Use `>= 0` for restarts and `> 0.01` for the disks. Wait 20 minutes for the email, then re-run `terraform apply` to put it back.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [The SLOs](slos.md) What hangar promises, and how each promise is measured.
+- [On call and escalation](runbooks/on-call.md) Who answers the alerts, how fast, and what happens when nobody does.
+- [Runbooks](runbooks/README.md) What to do, in order, for each alert.
+
+</div>

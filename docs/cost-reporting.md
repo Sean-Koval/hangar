@@ -38,3 +38,12 @@ new job over either waits for approval. Follow-ups and auto-fix rounds are refus
 
 A month starts at midnight on the first, in `HANGAR_BUDGET_DAY_TIMEZONE`, the zone daily caps use. A repo's policy
 shows `spent_this_month_usd` next to `spent_today_usd`.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Budgets and shadows](repo-policy/budgets.md) Spend caps for a job, and shadow runs.
+- [Spend guardrails](team-scale/spend-guardrails.md) What caps a team's spend by default, and who raises a cap.
+
+</div>

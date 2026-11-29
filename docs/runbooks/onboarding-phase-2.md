@@ -66,3 +66,12 @@ From lightest to heaviest:
    ```
 
 Nothing here deletes work: jobs, sessions and their PRs stay as they are.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [The Friday harness review](harness-review.md) Thirty minutes a week labelling where agents' jobs first went wrong.
+- [On call and escalation](on-call.md) Who answers hangar's and Tower's alerts, and how fast.
+
+</div>

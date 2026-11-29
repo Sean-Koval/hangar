@@ -48,3 +48,12 @@ When hangar asks Tower about a release or a landing, it names each person in the
 Tower maps a person by the email first. `github:<login>` maps only when Tower's `hangar.people` map has that key, so link each person's email in hangar.
 
 hangar finds the person from the account's numeric id, never from the login, because a renamed login can be registered by someone else. When only the id is known, hangar sends `github-id:<id>`, which Tower maps to nobody. An unmapped signer leaves the approval waiting.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [The Tower hook](governance-hook.md) How every tool call in a sandbox asks Tower first.
+- [Job release and landing through Tower](tower-release-landing.md) How hangar asks Tower before it releases an untrusted job or lands a PR.
+
+</div>

@@ -1,12 +1,12 @@
 # Jira intake
 
-This page is part of [Intake: Jira](../intake.md).
+For the admin connecting Jira Cloud or Data Center to [hangar's intake](../intake.md): the token, the webhook, the configuration.
 
 ## Jira Cloud
 
 ### 1. An account and a token for hangar
 
-Create an Atlassian account for hangar (a service user is clearer on the issue than a person's name) with permission to browse, comment on and transition issues in the mapped projects. Then [create an API token](https://id.atlassian.com/manage-profile/security/api-tokens) for it and store it:
+Create an Atlassian account for hangar (a service user is clearer on the issue than a person's name) with permission to browse, comment on and transition issues in the mapped projects. Then [create an API token](https://id.atlassian.com/manage-profile/security/api-tokens) and store it:
 
 ```bash
 hangar cred add jira-api --harness webhook --kind generic       # paste the API token, then Ctrl-D
@@ -14,10 +14,10 @@ hangar cred add jira-api --harness webhook --kind generic       # paste the API 
 
 ### 2. The webhook
 
-In Jira, go to **Settings → System → WebHooks → Create a WebHook**:
+In Jira: **Settings → System → WebHooks → Create a WebHook**:
 
 - **URL:** `https://<your hangar>/api/hooks/jira`
-- **Secret:** generate a long random value, and store the same value in hangar: `hangar cred add jira-webhook --harness webhook --kind generic`
+- **Secret:** a long random value, also stored in hangar: `hangar cred add jira-webhook --harness webhook --kind generic`
 - **Events:** Issue **created** and **updated**, and Comment **created**, each with the JQL `project in (ABC, DEF)` for your mapped projects.
 
 Jira signs each delivery with the secret (`X-Hub-Signature: sha256=<hex HMAC-SHA256 of the body>`) and retries a failed one up to five times over about an hour, with the same `X-Atlassian-Webhook-Identifier`.
@@ -34,7 +34,7 @@ hangar setup jira --url https://acme.atlassian.net --email hangar@acme.com --pro
 #   --status started="Doing"           another status for a stage; --no-statuses leaves the status alone
 ```
 
-Run again, it keeps what you don't pass: an existing configuration keeps its trigger and statuses. Create the *Ready for agent* status in the project's workflow first (hangar doesn't create statuses or workflows), with transitions into the stage statuses. The same as a setting:
+Run again, it keeps what you don't pass, such as the trigger and statuses. Create the *Ready for agent* status in the project's workflow first (hangar doesn't create statuses or workflows), with transitions into the stage statuses. The same as a setting:
 
 ```bash
 hangar config set jira '{
@@ -51,7 +51,7 @@ hangar config set jira '{
 }'
 ```
 
-Alternatively, a label starts jobs: `"trigger": {"label": "hangar"}`, or `{"status": "Ready for agent", "label": "hangar"}` for either. A status is the better door for planned work: it is where the ticket sits on the board, and moving it is a decision someone made.
+Or a label starts jobs: `"trigger": {"label": "hangar"}`, or `{"status": "Ready for agent", "label": "hangar"}` for either. A status is the better door for planned work: it is where the ticket sits on the board, and moving it is a decision someone made.
 
 | Field | Meaning |
 | --- | --- |
@@ -86,7 +86,7 @@ A stage's status can't be the trigger status: hangar would move the issue back i
       "issue": {"key": "{{issue.key}}"}}
      ```
 
-The hidden token stands in for a signature, but it only proves the request came from someone who holds it. It isn't tied to the body, the body's `{{now}}` is whatever the sender writes, and anyone who can edit the rule can change its body, or its URL and with it where the header goes. So hangar checks the request against Jira itself:
+The hidden token stands in for a signature, but it only proves the request came from someone who holds it. It isn't tied to the body, the body's `{{now}}` is whatever the sender writes, and anyone who can edit the rule can change its body, or its URL and with it where the header goes. So hangar checks the request against Jira:
 
 - **Only the issue key and timestamp are read.** hangar reads the issue through the API. The job belongs to whoever the issue's history says moved it into the trigger status or gave it the trigger label (or its creator, when it was created that way); a `user` in the body is ignored.
 - **The issue must have just been moved.** That change must be at most `automation_max_transition_age_minutes` (10) old when the request arrives, allowing `max_age_minutes` of clock skew the other way. A rule fires right after the transition, so an older one means someone is replaying the token for an issue a teammate moved long ago. hangar answers `200 {"ignored": "no recent transition"}`, audits `hook.automation.stale_transition` (the issue, who moved it and how long ago) and alerts the admins.

@@ -53,3 +53,12 @@ plugin, when the host isn't a gateway upstream or the commit isn't in the repo.
 Each git plugin's entry in the manifest's `plugins` section has `git`, its repo URL, and `commit`, the pinned id.
 They sit beside the `digest` of its marketplace entry and directory. A new commit with other content is a new
 digest, so it changes `harness_digest` and rebuilds the image.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Root, plugins and MCP trust](sudo-plugins-mcp.md) Whether the agent gets root, and which plugins and MCP servers it runs.
+- [Harnesses](../harnesses.md#plugins) How the read-only plugin seed is built and loaded.
+
+</div>

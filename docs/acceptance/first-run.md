@@ -114,4 +114,4 @@ bash scripts/acceptance/gke.sh --no-kubectl --skip core,model,steer,gateway     
 ([harnesses.md](../harnesses/canary.md)) run in GitHub Actions only (`harness-contract.yml`, `harness-canary.yml`,
 `harness-canary-land.yml`), never against the cluster: they need no sandboxes and run while the pools are off. Check
 them in the repository's Actions tab: `contract` green on the deploy's commit, and the last nightly canary run green
-or its `harness-canary` issue read. Their owner setup is in [releases/team-release-sandboxes.md](../releases/team-release-sandboxes.md#11b-the-harness-canary).
+or its `harness-canary` issue read. Their owner setup is in [releases/team-release-sandboxes.md](../releases/team-release-models.md#11b-the-harness-canary).

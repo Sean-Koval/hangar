@@ -1,10 +1,11 @@
 # Deploy on your company's cluster
 
-[Running on GKE](gke.md) describes the owner's own install. `deploy/terraform/gke` creates a whole cluster for it;
-`deploy/gke/up.sh` builds the image, `sed`s the project into `deploy/k8s` and applies it; and `deploy.yml` deploys
-into that project's Artifact Registry. None of that suits a company that already runs Kubernetes. This page covers
-the other path: hangar on a cluster your platform team owns, from released images, with your secrets coming from your
-secret manager and hangar's admin configuration kept as reviewed files in your own deploy repository.
+To run hangar on a cluster your platform team already owns, deploy it from released images. Your secrets come from
+your secret manager, and hangar's admin configuration is kept as reviewed files in your own deploy repository.
+
+[Running on GKE](gke.md) is the owner's own install, and doesn't suit a company that already runs Kubernetes.
+`deploy/terraform/gke` creates a whole cluster for it; `deploy/gke/up.sh` builds the image, `sed`s the project into
+`deploy/k8s` and applies it; and `deploy.yml` deploys into that project's Artifact Registry.
 
 | Piece | Where | What it is |
 | --- | --- | --- |

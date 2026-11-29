@@ -39,3 +39,12 @@ inside the sandbox is not seen. Only Claude Code's `settings.json` files are rea
 A settings file without the pin keeps its own digest, whatever sits beside it. Every lock written before the pin
 keeps its identity, and no channel needs a re-key. Freeze still warns that the scripts beside such a file are read
 from the environment as they are now.
+
+## Next
+
+<div class="af-next" markdown>
+
+- [Harness locks](../harness-lock.md) What a `harness.lock` pins, and how it is written and checked.
+- [Thaw and drift](thaw.md) Running a session or job from a lock.
+
+</div>

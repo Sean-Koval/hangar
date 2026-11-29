@@ -23,11 +23,11 @@ Writes, next to this file (or into --out):
                                 home's hero and agent-factory link them): a ticket becomes work, its push to main
                                 waits in the deck, a person approves it and the PR lands; the fixture's console at
                                 680 px, 2x, about 19 s, with a caption band under it
-  ui-jobs.png, ui-sessions.png  the console's Jobs and Sessions views, from the demo run
+  ui-jobs.png, ui-sessions.png  the console's Jobs and Sessions views, from the demo run (and -light, in Day)
   ui-hero.png, ui-hero-light.png  the delivered job's panel, Night and Day (the docs home's hero, linking to the MP4)
-  ui-fleet-board.png            the Fleet's Board with an agent open in place, from the demo run (docs/console.md)
+  ui-fleet-board.png, -light    the Fleet's Board with an agent open in place, from the demo run (docs/console.md)
   ui-needs.png, ui-fleet.png, ui-review.png   Needs you (the deck), the Fleet with its deck, and the Diff, from the fixture
-  ui-needs-light.png, ui-fleet-light.png      the same two in Day, for the docs' light scheme and the README's <picture>
+  ui-needs-light.png, ui-fleet-light.png, ui-review-light.png   the same in Day, for the docs' light scheme and the README's <picture>
   inbox.png                     `hangar inbox` in a terminal
   hangar-suite.svg, -stacked.svg, -dark.png, -light.png   the diagram (diagram.py)
 CI (.github/workflows/front-page.yml) runs this, checks the files and their sizes, and keeps them as an artifact.
@@ -62,6 +62,7 @@ NARROW = 820  # the viewport for the Needs-you and Diff crops: one column, so th
 DOCKED = 1280  # the Fleet still: the deck beside its side column and the rows at their full ten columns
 VIDEO = (1280, 800)  # the MP4's size; the GIF is 960 wide
 MAX_SECONDS = 20  # the demo recording's length
+THEMES = (("dark", ""), ("light", "-light"))  # Night, and Day for the docs' light scheme: (color scheme, file suffix)
 FLEET_VIEWS = ("board",)  # the Board, with an agent open in place (ui-fleet.png, from the fixture, is the List)
 MAX_BYTES = 3_000_000  # each asset stays small enough for the repo
 DEMO_PACE = "0.6"  # the scripted agent's pauses, so the ticket's run fits a 20 s recording
@@ -419,21 +420,29 @@ async def ui(pw, out: Path, work: Path) -> None:
     await page.locator("#fp .fpterm").screenshot(path=str(out / "inbox.png"))
     print("wrote", out / "inbox.png")
 
-    # --- the stills, without the overlay: 1440x900 at 2x
-    shot = await browser.new_context(viewport={"width": W, "height": H}, device_scale_factor=2, color_scheme="dark")
-    await shot.add_init_script(f"sessionStorage.setItem('hangar.token', '{demo.TOKEN}')")
+    # --- the stills, without the overlay: 1440x900 at 2x, Night and Day
+    for theme, suffix in THEMES:
+        await stills(browser, out, theme, suffix)
+    await hero(browser, out)
+    await browser.close()
+
+
+async def stills(browser, out: Path, theme: str = "dark", suffix: str = "") -> None:
+    """The demo run's stills in one theme: the delivered job, a session, and the Fleet's Board with an agent open."""
+    shot = await browser.new_context(viewport={"width": W, "height": H}, device_scale_factor=2, color_scheme=theme)
+    await shot.add_init_script(f"sessionStorage.setItem('hangar.token', '{demo.TOKEN}'); localStorage.setItem('hangar.theme', '{theme}')")
     tab = await shot.new_page()
     await tab.goto(f"{demo.URL}/#jobs", wait_until="networkidle")
     await tab.evaluate("document.fonts.ready")
     await tab.locator("#job-list li", has_text="#42").first.click()
     await tab.wait_for_selector("#job-detail .kv")
     await tab.wait_for_timeout(800)
-    await tab.screenshot(path=str(out / "ui-jobs.png"))
+    await tab.screenshot(path=str(out / f"ui-jobs{suffix}.png"))
     await tab.goto(f"{demo.URL}/#sessions", wait_until="networkidle")
     await tab.locator("#session-list li").first.click()
     await tab.wait_for_timeout(1200)
-    await tab.screenshot(path=str(out / "ui-sessions.png"))
-    print("wrote", out / "ui-jobs.png", "and", out / "ui-sessions.png")
+    await tab.screenshot(path=str(out / f"ui-sessions{suffix}.png"))
+    print("wrote", out / f"ui-jobs{suffix}.png", "and", out / f"ui-sessions{suffix}.png")
     # the fleet both ways; on the Board, the first agent opens in place into its console
     for view in FLEET_VIEWS:
         await tab.goto(f"{demo.URL}/#fleet?view={view}", wait_until="networkidle")
@@ -442,16 +451,15 @@ async def ui(pw, out: Path, work: Path) -> None:
             await tab.locator("#fleet-body .af-agent__face").first.click()
             await tab.wait_for_selector("#fleet-body .af-agent.is-open .af-console")
         await tab.wait_for_timeout(800)
-        await tab.screenshot(path=str(out / f"ui-fleet-{view}.png"))
-        print("wrote", out / f"ui-fleet-{view}.png")
-    await hero(browser, out)
-    await browser.close()
+        await tab.screenshot(path=str(out / f"ui-fleet-{view}{suffix}.png"))
+        print("wrote", out / f"ui-fleet-{view}{suffix}.png")
+    await shot.close()
 
 
 async def hero(browser, out: Path) -> None:
     """The docs home's hero: the demo's delivered job (#42, check passed, draft PR, the agent's summary), cropped to
     the job's panel from a HERO px window at 2x, close to the size the hero shows it at, so its text reads; Night and Day."""
-    for theme, suffix in (("dark", ""), ("light", "-light")):
+    for theme, suffix in THEMES:
         ctx = await browser.new_context(viewport={"width": HERO, "height": H}, device_scale_factor=2,
                                         color_scheme=theme)
         await ctx.add_init_script(f"sessionStorage.setItem('hangar.token', '{demo.TOKEN}'); localStorage.setItem('hangar.theme', '{theme}')")
@@ -509,7 +517,7 @@ async def console(pw, out: Path) -> None:
     each cropped to what its caption names, from a viewport narrow enough that the crop reads at a README's width."""
     browser = await pw.chromium.launch()
     fx = Fixture()
-    for theme, suffix in (("dark", ""), ("light", "-light")):
+    for theme, suffix in THEMES:
         narrow = await _fixture_context(browser, NARROW, theme)
         page = await _console_page(narrow, fx, "needs")
         # the page title and the deck: the held push on top, the next ones peeking, the up-next list (the header's tabs
@@ -523,7 +531,14 @@ async def console(pw, out: Path) -> None:
         await _crop(page, out / f"ui-fleet{suffix}.png", None, "#fleet-body .af-runway .af-agent:nth-child(4)")
         await page.close()
         await docked.close()
-    narrow = await _fixture_context(browser, NARROW)
+    await review_still(browser, fx, out)
+    await review_still(browser, Fixture(), out, "light", "-light")  # a fixture of its own: the Night still left a comment
+    await browser.close()
+
+
+async def review_still(browser, fx: Fixture, out: Path, theme: str = "dark", suffix: str = "") -> None:
+    """The Diff with a comment on its line, in one theme."""
+    narrow = await _fixture_context(browser, NARROW, theme)
     page = await _console_page(narrow, fx, "jobs")
     await page.locator("#job-list li", has_text="Push the refunds").first.click()
     await page.click("[data-diff-show]")
@@ -534,10 +549,9 @@ async def console(pw, out: Path) -> None:
     await page.click("[data-add-comment]")
     await page.wait_for_timeout(400)
     # the change: its files, the diff and the comment on its line, with the sticky bar painted where it sits
-    await _crop(page, out / "ui-review.png", "#job-detail h4:has(+ .changes)", "[data-thread]")
+    await _crop(page, out / f"ui-review{suffix}.png", "#job-detail h4:has(+ .changes)", "[data-thread]")
     await page.close()
     await narrow.close()
-    await browser.close()
 
 
 async def review(pw, out: Path, work: Path) -> None:
@@ -717,11 +731,11 @@ async def clip(pw, out: Path, work: Path, theme: str) -> None:
 def check(out: Path, only: str | None) -> None:
     names = {
         "diagram": ["hangar-suite.svg", "hangar-suite-stacked.svg", "hangar-suite-dark.png", "hangar-suite-light.png"],
-        "ui": ["hangar-demo.gif", "hangar-demo.mp4", "ui-jobs.png", "ui-sessions.png", "inbox.png", "ui-hero.png",
-               "ui-hero-light.png",
-               *(f"ui-fleet-{v}.png" for v in sorted(FLEET_VIEWS))],
+        "ui": ["hangar-demo.gif", "hangar-demo.mp4", "ui-jobs.png", "ui-jobs-light.png", "ui-sessions.png",
+               "ui-sessions-light.png", "inbox.png", "ui-hero.png", "ui-hero-light.png",
+               *(f"ui-fleet-{v}{s}.png" for v in sorted(FLEET_VIEWS) for _, s in THEMES)],
         "clip": ["hangar-clip.mp4", "hangar-clip.png", "hangar-clip-light.mp4", "hangar-clip-light.png"],
-        "console": ["ui-needs.png", "ui-needs-light.png", "ui-fleet.png", "ui-fleet-light.png", "ui-review.png",
+        "console": ["ui-needs.png", "ui-needs-light.png", "ui-fleet.png", "ui-fleet-light.png", "ui-review.png", "ui-review-light.png",
                     "hangar-review.gif", "hangar-review.mp4"],
     }
     want = [n for k, v in names.items() if only in (None, k) for n in v]

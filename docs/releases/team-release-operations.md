@@ -1,6 +1,6 @@
 # The team release: steps 12–14 and rolling back
 
-The Cloud Doctor, the console, the vault key, deploy.yml, clients and proof, and how to roll back. Part of the [team release](team-release.md) (#75–#117); steps 1–8 are on [the procedure](team-release-procedure.md), 9–11 on [sandboxes and front doors](team-release-sandboxes.md).
+The Cloud Doctor, the console, the vault key, deploy.yml, clients and proof, and how to roll back. Part of the [team release](team-release.md) (#75–#117); steps 1–8 are on [the procedure](team-release-procedure.md), 9–11 start on [front doors](team-release-sandboxes.md).
 
 ## 12. Operations: the Cloud Doctor, the console and the vault key
 

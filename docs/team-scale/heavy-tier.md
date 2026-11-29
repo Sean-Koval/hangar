@@ -1,11 +1,11 @@
 # The heavy tier at team scale
 
-This page is part of [Team scale](../team-scale.md).
+The heavy pool's machine type, packing, caps and cost, for whoever sizes [the team's cluster](../team-scale.md).
 
 Sandboxes with Docker inside, and the `large` (8 vCPU / 32 GiB / 100 GiB) and `xlarge` (16 / 64 / 200) profiles, run
 as Kata microVMs on their own pool, `sandboxes-heavy` (terraform's `enable_heavy_pool`;
 [environments.md](../environments/heavy-tier.md), [gke.md](../gke/microvms.md#4a-the-heavy-tier-optional)). It scales from zero
-and powers down with the other sandbox pools, so it costs nothing while nobody runs heavy work.
+and powers down with the other sandbox pools, so it costs nothing while idle.
 
 ## Machine type
 
@@ -22,14 +22,14 @@ prices, fetched 2026-10-15; Spot prices change daily):
 | n4-standard-32 (Hyperdisk only) | 32 / 128 | $1.4512 | $0.8194 | 3 | $0.27 |
 | n2-standard-16 | 16 / 64 | $0.7769 | $0.4427 | 1 | $0.44 |
 
-The default is N2, the series the Kata pool already uses and whose quota (`N2_CPUS`) projects usually have. On Spot,
-`c3-standard-44` holds more per dollar; check your `C3_CPUS` quota first. A `large` gVisor-sized comparison: an
+The default is N2: the Kata pool already uses it, and projects usually have its quota (`N2_CPUS`). On Spot,
+`c3-standard-44` holds more per dollar; check your `C3_CPUS` quota first. For comparison, an
 n2d-standard-16 Spot node holds 14 standard sandboxes at ~$0.023 each an hour, so a large heavy sandbox costs about
 13 standard ones.
 
 ## Packing an n2-standard-32
 
-From GKE's reservation formulas ([plan node sizes][nodes], the conservative case) and kata-deploy's RuntimeClass
+From GKE's reservation formulas ([plan node sizes](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/plan-node-sizes), the conservative case) and kata-deploy's RuntimeClass
 overhead for its QEMU runtime (320 MiB and 250 m a pod, [kata-deploy chart][kata-rc]); *estimates*, not measured:
 
 | | |
@@ -48,7 +48,7 @@ memory limit: a stack that needs more than the profile gives is OOM-killed insid
 `HANGAR_HEAVY_PERSON_MAX` caps what one person holds: 3 `large` or larger, at most 1 of them `xlarge`. Work no person
 owns (jobs from senders linked to nobody, webhooks, schedules without a person) counts as one more person, a team
 bucket with the same caps; repo builds aren't counted. Six people at their caps would need ~7 nodes; `heavy_max_nodes = 4` (12 large) assumes about two heavy sandboxes per person at
-the busiest time. Past it, sandboxes wait with "the sandbox node pool is at its maximum". Quota: `N2_CPUS` ≥ 128 for
+peak. Past it, sandboxes wait with "the sandbox node pool is at its maximum". Quota: `N2_CPUS` ≥ 128 for
 4 nodes, on top of the Kata pool's, and 2,000 GB of `SSD_TOTAL_GB` for their disks.
 
 ## Cost

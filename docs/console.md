@@ -54,7 +54,8 @@ There are two views of the same agents with one selection, kept in the URL (`#fl
   now-line. It ends with a stage capsule, and the owner with the status word or the heartbeat.
 
 <figure class="af-figure af-figure--lead">
-<a href="assets/front/ui-fleet-board.png"><img src="assets/front/ui-fleet-board.png" alt="The Board with an agent open in place"></a>
+<a href="assets/front/ui-fleet-board.png"><img src="assets/front/ui-fleet-board.png#only-dark" alt="The Board with an agent open in place"></a>
+<a href="assets/front/ui-fleet-board-light.png"><img src="assets/front/ui-fleet-board-light.png#only-light" alt="The Board with an agent open in place"></a>
 <figcaption>The Board, with one agent opened in place into its console.</figcaption>
 </figure>
 

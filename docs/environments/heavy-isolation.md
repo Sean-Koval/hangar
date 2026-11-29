@@ -46,3 +46,12 @@ overlay". E2B and CubeSandbox are microVMs too. Docker-in-gVisor for builds alon
 [gvisor-docker]: https://gvisor.dev/docs/tutorials/docker-in-gvisor/
 [gvisor-gke]: https://gvisor.dev/docs/tutorials/docker-in-gke-sandbox/
 [gke-agent-sandbox]: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/how-install-agent-sandbox
+
+## Next
+
+<div class="af-next" markdown>
+
+- [The heavy tier](heavy-tier.md) What a heavy sandbox is, and the bigger resource profiles.
+- [Docker in the sandbox](docker.md) The storage, cgroups and daemon hangar sets up at claim.
+
+</div>

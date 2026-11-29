@@ -1,12 +1,12 @@
 # Intake: Jira
 
-Work reaches hangar where the team already tracks it. The doors:
+A Jira status, a GitHub label or a Slack mention starts a hangar job, and hangar keeps the ticket in step. For whoever writes agent tickets or sets up the doors:
 
 - **Jira "Ready for agent"**, the default for planned work: moving an issue to that status in a mapped project starts a job (`hangar setup jira` sets it up). A label works too, as an alternative.
 - **A GitHub label**, for repo-local chores: the `hangar` label on an issue.
 - **`@hangar` in Slack**, for unplanned work: kept as it is, and not extended beyond `@hangar adr` ([slack.md](slack.md)).
 
-Write tickets from the [agent ticket template](#agent-tickets). hangar keeps the ticket in step as the job runs:
+Write tickets from the [agent ticket template](#agent-tickets). As the job runs:
 
 | Stage | Jira |
 | --- | --- |
@@ -40,7 +40,7 @@ The GitHub Projects door was removed after v0.2.0 (KAN-217): a board's column no
 
 ## Agent tickets
 
-As the work moves to writing tickets an agent can finish, the ticket's shape is the tool. Two templates ship with hangar:
+Two templates ship with hangar:
 
 - [`docs/templates/jira-agent-ticket.md`](https://github.com/Sean-Koval/hangar/blob/main/docs/templates/jira-agent-ticket.md): a Jira description template (paste it, or make it the project's description template);
 - [`docs/templates/github-issue-agent-task.yml`](https://github.com/Sean-Koval/hangar/blob/main/docs/templates/github-issue-agent-task.yml): a GitHub issue form (copy it to `.github/ISSUE_TEMPLATE/agent-task.yml`; it labels the issue `hangar`, so opening one starts a job).
