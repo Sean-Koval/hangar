@@ -1,4 +1,4 @@
-/* Airframe theme-v19 for the docs sites. Generated from airframe/docs-site/airframe-docs.css by scripts/airframe.py; do not edit. Load after airframe.css. */
+/* Airframe theme-v20 for the docs sites. Generated from airframe/docs-site/airframe-docs.css by scripts/airframe.py; do not edit. Load after airframe.css. */
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=DM+Mono:wght@400;500&family=Red+Hat+Text:ital,wght@0,400..700;1,400..700&display=swap");
 
 /*
@@ -14,7 +14,8 @@
   https://sean-koval.github.io/agent-factory/airframe/docs-sites/ : af-actions, af-tiles / af-tile, af-steps,
   af-phases / af-phase, af-next, af-figure--lead / --frame / --bleed / --tile, af-table--compact, af-table--stack,
   af-tools--2 / --3 / --4 and af-only-wide / af-only-narrow. theme-v19 adds af-figure--scroll and the scroll hint
-  (a fade on the edge of a table, a figure or a diagram that has more to the side).
+  (a fade on the edge of a table, a figure or a diagram that has more to the side). theme-v20 adds af-table--names,
+  which makes theme-v19's phone name rows opt-in.
 
   Each site sets its own product hue once (the default is neutral fg), e.g. in docs/stylesheets/product.css:
     :root { --af-product: var(--af-product-hangar); }
@@ -225,8 +226,11 @@ body { background: var(--af-canvas); }
 .md-typeset code.af-id { white-space: nowrap; word-break: keep-all; overflow-wrap: normal; }
 /* a name in a table's first column (a setting, a metric, an event kind) is never cut mid-word ("environmen|t"): it
    breaks only at a space or a hyphen, and the column takes the width that needs (theme-v19; it was in the sites'
-   own stylesheets). Phones: see "name rows" under tables. */
-.md-typeset table:not([class]) td:first-child code { word-break: normal; overflow-wrap: normal; }
+   own stylesheets). From 600px up that holds for every table. On phones it holds inside af-table--names, where the
+   name has a line of its own (see "name rows" under tables); in a bare table a whole name would push the other
+   columns off the screen, so there it may break, as before theme-v19 (theme-v20). */
+.md-typeset .af-table--names table:not([class]) td:first-child code { word-break: normal; overflow-wrap: normal; }
+@media (min-width: 600px) { .md-typeset table:not([class]) td:first-child code { word-break: normal; overflow-wrap: normal; } }
 
 /* tables: full column width, open (no fill, no box), set flush with the text column: the first cell starts where the
    paragraphs start and the last one ends where they end. Sentence-case sans labels at the foot of the header row, a
@@ -252,21 +256,23 @@ body { background: var(--af-canvas); }
   .md-typeset .md-typeset__scrollwrap:not(.af-cards-table .md-typeset__scrollwrap) table:not([class]):has(th:nth-child(4)) { min-width: 32rem; }
   .md-typeset table:not([class]):not(:has(thead th:not(:empty))) td:first-child { white-space: normal; width: 30%; padding-right: 1em; }
 }
-/* name rows (theme-v19). Phones: in a table of two or three columns whose first column is code, the name takes a
-   line of its own, whole, and the row's other cells sit under it in their columns, so nothing is pushed off the
-   screen and the table needs no sideways scroll. The first header cell names the rows on its own line too. A table
-   of four or more columns keeps its width and scrolls, with its names whole. A fact sheet, af-table--stack and
-   af-cards-table keep their own phone layout. */
+/* name rows (theme-v19; opt-in from theme-v20). Phones: inside an af-table--names wrapper, a table of two or three
+   columns gives each row's first cell a line of its own, whole, and the row's other cells sit under it in their
+   columns, so nothing is pushed off the screen and the table needs no sideways scroll. The first header cell names
+   the rows on its own line too. It is for a table whose first column is a code name. theme-v19 applied it to any
+   table with code in a first cell, which also caught prose tables that only mention a command (CSS cannot see the
+   text around the code), so the author now says which tables want it. A table of four or more columns keeps its
+   width and scrolls. A fact sheet, af-table--stack and af-cards-table keep their own phone layout. */
 @media (max-width: 599px) {
-  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0 !important; }
-  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):has(th:nth-child(3)):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) { grid-template-columns: fit-content(45%) minmax(0, 1fr); }
-  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) > :is(thead, tbody) { display: contents; }
-  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) tr { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; border-top: 1px solid var(--af-line-subtle); }
-  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) :is(thead tr, tbody tr:first-child) { border-top: 0; }
-  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) td { border-top: 0; padding-top: 0; }
-  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) :is(th, td):first-child { grid-column: 1 / -1; padding-right: 0; padding-bottom: .2em; }
-  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) td:first-child { padding-top: .75em; }
-  .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) th:first-child { border-bottom: 0; color: var(--af-fg-muted); }
+  .md-typeset .af-table--names table:not([class]):has(thead th:not(:empty)):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0 !important; }
+  .md-typeset .af-table--names table:not([class]):has(thead th:not(:empty)):has(th:nth-child(3)):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) { grid-template-columns: fit-content(45%) minmax(0, 1fr); }
+  .md-typeset .af-table--names table:not([class]):has(thead th:not(:empty)):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) > :is(thead, tbody) { display: contents; }
+  .md-typeset .af-table--names table:not([class]):has(thead th:not(:empty)):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) tr { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; border-top: 1px solid var(--af-line-subtle); }
+  .md-typeset .af-table--names table:not([class]):has(thead th:not(:empty)):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) :is(thead tr, tbody tr:first-child) { border-top: 0; }
+  .md-typeset .af-table--names table:not([class]):has(thead th:not(:empty)):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) td { border-top: 0; padding-top: 0; }
+  .md-typeset .af-table--names table:not([class]):has(thead th:not(:empty)):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) :is(th, td):first-child { grid-column: 1 / -1; padding-right: 0; padding-bottom: .2em; }
+  .md-typeset .af-table--names table:not([class]):has(thead th:not(:empty)):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) td:first-child { padding-top: .75em; }
+  .md-typeset .af-table--names table:not([class]):has(thead th:not(:empty)):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) th:first-child { border-bottom: 0; color: var(--af-fg-muted); }
 }
 
 /* the scroll hint (theme-v19): a table, an af-figure--scroll or an af-diagram--scroll diagram that has more to the side fades out
@@ -415,7 +421,7 @@ body { background: var(--af-canvas); }
    did in theme-v17. They sit on the v17 scale: cards are body-s (.72rem / 1.5), labels .6rem, a pattern that follows
    a heading closes up to it as a paragraph does, and none of them touches headings, body text, tables or captions. */
 .md-typeset :is(h2, h3, h4) + :is(.af-actions, .af-tiles, .af-tools, .af-steps, .af-phases, .af-next) { margin-top: 0; }
-.md-typeset :is(h2, h3, h4) + :is(.af-table--compact, .af-table--stack) > .md-typeset__scrollwrap:first-child { margin-top: 0; }
+.md-typeset :is(h2, h3, h4) + :is(.af-table--compact, .af-table--stack, .af-table--names) > .md-typeset__scrollwrap:first-child { margin-top: 0; }
 
 /* af-only-wide / af-only-narrow: an element shown from 960px up, or only below it (a wide drawing and its stacked twin) */
 @media (max-width: 959px) { .md-typeset .af-only-wide { display: none !important; } }

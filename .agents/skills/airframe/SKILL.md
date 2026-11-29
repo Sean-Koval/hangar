@@ -121,10 +121,10 @@ examples: https://sean-koval.github.io/agent-factory/airframe/docs-sites/
 | `af-only-wide`, `af-only-narrow` | Show an element from 960px up, or only below it (a wide drawing and its stacked twin). |
 | `af-table--compact` | A wrapper `<div markdown>` for a long reference table: tighter rows. |
 | `af-table--stack` | A wrapper `<div markdown>` for an index table: on phones each row stacks, the first cell as its name. |
+| `af-table--names` | A wrapper `<div markdown>` for a table of two or three columns whose first column is a code name: on phones each name gets its own line above its row, so nothing breaks mid-word or scrolls. Opt-in from theme-v20; not for a table whose first column is prose. |
 
-Tables need no class for these (theme-v19): a `code` name in the first column never breaks mid-word; on phones a
-table of two or three columns with code names gives each name its own line above its row, and a wider table scrolls
-in its frame with a fade on the edge that has more. A page prints in Day. A Mermaid diagram fits the column unless it is wrapped in
+Tables need no class for these: from 600px a `code` name in the first column never breaks mid-word; on phones a
+table of three or more columns scrolls in its frame with a fade on the edge that has more. A page prints in Day. A Mermaid diagram fits the column unless it is wrapped in
 `<div class="af-diagram--scroll" markdown>`: then it keeps 28rem (`--af-diagram-min`) and scrolls the same way on phones. Do not add local no-break, scroll or previous / next footer rules to a site.
 
 A table with an empty header row (`| | |`) is a fact sheet: no header, a key column. Admonitions are grey unless a
