@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v1.0.0-rc.1: the suite 1.0 release candidate
+
+The release candidate for suite 1.0 (KAN-141, KAN-239). It carries everything merged since v0.2.0, with the
+entries that were waiting in `changes/`.
+
 ### Before you upgrade
 
 **Four surfaces are removed** (KAN-217, decided on KAN-84). A hangar that still sets one of their settings refuses
@@ -44,6 +49,14 @@ People's own interactive sessions and sandboxes keep using their own subscriptio
 when a listed person added the label and moved it to the trigger status, by the issue's changelog. Without
 `HANGAR_JIRA` `agent_release.people`, such a ticket is refused with a comment
 ([docs/intake/agent-release.md](docs/intake/agent-release.md)).
+- **IAP sign-in needs allowed domains** (KAN-556). Breaking for IAP installs: `HANGAR_SSO_MODE=iap` now refuses to
+  start without `HANGAR_SSO_ALLOWED_DOMAINS`, and serves Workspace accounts only, so an install behind IAP with
+  consumer Google accounts or Identity Platform (no `hd`) can't use IAP mode. IAP's header doesn't say whether
+  Google checked the email, so sign-in is held to a Workspace account (`hd`) of an allowed domain. Set the domains
+  before upgrading. The console now checks the domain and the Google account (`sub`) on every request too, so a
+  console session bound before the upgrade from outside those domains stops working. Its CLI and service tokens
+  keep working until the binding's last check goes stale; review IAP bindings made before the upgrade.
+  [Single sign-on with IAP](docs/security/sso-iap.md).
 
 ### Added
 
@@ -71,6 +84,96 @@ when a listed person added the label and moved it to the trigger status, by the 
   own tokens (`call_*`, with the 5-minute and 1-hour cache writes) and `message_id`; a subagent's events carry
   `parent_id`. The trace adds a `model.call` span (`chat {model}`) per response and hangs a subagent's steps under its
   `subagent` span.
+- **Recovery drills** (KAN-143): `scripts/ops/drill.py restore` backs the database up, loses the disk, restores the
+  latest backup into a clean data directory and checks every row, record, secret and pin set came back, with the time
+  to restore. `scripts/ops/drill.py upgrade --from v0.2.0` rehearses the upgrade to this checkout and both rollbacks
+  (in place, and by restoring the pre-upgrade backup). Both run on a copy (`--data-dir`) or a seeded database, never
+  on the install. The runbooks: [Backups and recovery objectives](docs/runbooks/recovery.md) (each store, RPO 24 h,
+  RTO target 30 min) and [Recovery drills](docs/runbooks/drills.md), with the first results.
+- **Release checklist** (KAN-145): `scripts/release_check.py vX.Y.Z` checks a tag against `pyproject.toml` and
+  `CHANGELOG.md`, as flightdeck's does. `release.yml` now runs the checklist before it builds: the tag is on main,
+  `ci.yml` passed on its commit, the version and changelog match, and the upgrade drill from the previous tag
+  (KAN-143) passes. The steps are in [release notes: making a tag](docs/releases/README.md#making-a-tag).
+- **A task's own grader** (KAN-192, [docs/jobs/experiments.md](docs/jobs/experiments.md#grading)). An experiment task
+  may carry `grader`, which replaces the experiment's for that task's trials and its base check: its own command and
+  its own 64 files and 1 MB, with 16 MB across the experiment. With no experiment grader, every task needs one. One
+  canary covers every grader. A task's own grader is part of its trial-cache identity and is pinned on its task in a
+  pin set (`tasks.<id>.grader_digest`); `POST /api/trials` runs a task's own grader only when its pin set pinned it.
+  Tasks without one keep their digests and pin set ids.
+- **A task's own files** (KAN-192, [docs/jobs/experiments.md](docs/jobs/experiments.md)). An experiment task may carry
+  `workspace`, its files in place of a repo (500 files, 1 MB; 16 MB across the tasks). hangar commits them, so the
+  same files always give the same commit, keeps the commit as a bundle under the data directory and pins it as the
+  task's base (`pins.tasks.<id>.workspace`). Each trial and grader sandbox clones it with no remote, so isolation and
+  grading work as for a repo. The files are part of the task's trial-cache identity; tasks without them keep their
+  digests. `POST /api/trials` runs a workspace task only when its files make the commit its pin set pinned.
+- **The live intake check** (KAN-27): `scripts/acceptance/intake_live.py` walks one real Jira ticket through intake on
+  the deployed hangar. A person moves the ticket when asked. It checks for exactly one job for the mover, no duplicate
+  after a second move while that job is open, and a succeeded job with a draft PR whose title and `Jira:` line carry
+  the key. `preflight` spends nothing. The checklist is [The live intake check](docs/runbooks/intake-check.md).
+- **The harness contract runs nightly** (KAN-275). `harness-contract.yml` now also runs at 06:41 UTC, on changes to
+  `govhook*.py`, and runs the real-CLI tests in `test_codex_plugins.py` and `test_modelgw.py`. It installs the locked
+  CLIs with their checksums and uses no model key. A failed nightly run opens, or comments on, one issue labelled
+  `harness-contract`.
+- **What a command wrote and ran** (KAN-287, [docs/api/shell-facts.md](docs/api/shell-facts.md)). A shell call's
+  event now carries `writes`, `runs` and `probe`, read from the whole command before its 200-character preview is
+  clipped: the files it writes (redirects, `tee`, `sed -i`, `cp`/`mv` targets, a diff fed to `git apply`, Python
+  writes in a heredoc), the programs it runs (`git status`, `python -m pytest`, past `uv run` and `timeout`) and
+  whether its test runs only asked for a version, help or test list. A file tool's event carries `writes`. Trace
+  spans get `hangar.shell.writes`, `.runs` and `.probe`; older events are read from their preview.
+- **Claude Code on Vertex AI** (KAN-291). A Google service-account key stored for Claude Code
+  (`hangar cred add NAME --team --harness claude-code --kind generic --file key.json`) runs Claude Code on Vertex AI,
+  billed to the key's project or the environment's `ANTHROPIC_VERTEX_PROJECT_ID`, in `CLOUD_ML_REGION` (default
+  `global`). It is an API-key-class login, so jobs take it. A sandbox with it, or whose environment sets
+  `CLAUDE_CODE_USE_VERTEX`, may reach Vertex AI's endpoints and nothing more of Google's. Adding a Vertex key
+  doesn't move existing work: beside another Claude Code login it is used only where an environment names it. An
+  environment that names both is warned; a `model_gateway: record` sandbox keeps the gateway.
+  `hangar doctor`'s `claude on vertex` line checks each key with one call that reaches no model. Vertex model ids
+  are priced in `/api/usage`. [Claude Code on Vertex AI](docs/team/vertex.md).
+- A Jira-started job gets the Confluence pages its ticket links to (KAN-293): remote links, the description and
+  comments by linked people. hangar reads them on the control plane with the Jira site's token, never off that site,
+  and only when the person who started the job can read them too. They become untrusted `confluence-<id>-<slug>.md`
+  context files: 5 pages, 50,000 bytes each; child pages noted, not named or read. `jira-<key>.md` says which file each link
+  became or why it wasn't read. Search in configured spaces is off by default. Data Center links are listed, not
+  read. See docs/intake/confluence.md.
+- **Single sign-on, off by default** (KAN-294). `HANGAR_SSO_MODE=oidc` signs the console in through the team's
+  identity provider (Google Workspace, Okta or Entra ID) with PKCE, into an `HttpOnly`, `SameSite=Strict` session
+  cookie; `hangar login --sso` gets a CLI token the same way. `HANGAR_SSO_MODE=iap` checks Google IAP's signed header.
+  Removing someone at the provider, or from `HANGAR_SSO_REQUIRED_GROUP`, revokes their tokens at the next recheck,
+  and the relay, Tower passports, Slack, GitHub and Jira stop acting for them. With SSO on, the tokens of people
+  who never signed in through it stop too, unless `HANGAR_SSO_REQUIRED=false`.
+  The admin and bootstrap tokens stay for break-glass, and `hangar doctor` warns after one is used.
+  [Single sign-on](docs/security/sso.md).
+- **Data handling for a company install** (KAN-296, [docs/security/data-handling.md](docs/security/data-handling.md)).
+  Audit entries are chained with an HMAC whose key is in the vault, and `hangar doctor` verifies the chain; each log
+  line carries its `seq` and `hash`. The audit table has its own retention, `HANGAR_AUDIT_RETENTION_DAYS` (400).
+  `hangar admin purge --person ID` deletes what hangar holds about a person and keeps their audit entries under a
+  stable pseudonym. `hangar admin export --job ID` writes one archive for review. The `hangar-workload` Terraform
+  module offers the same locked audit sink as the owner's cluster (`enable_audit_export`).
+- **`hangar trace import --all` imports a whole Claude Code projects folder** (KAN-345), one directory per session,
+  with `--since` and `--repo` to narrow it. `index.json` makes it incremental: a second run writes nothing and says
+  so, and a grown session is imported again. A session whose branch starts with a Jira key (`KAN-35-apply-atomic`)
+  carries `hangar.ticket.key`, as hangar-run sessions do, with `hangar.git.branch` and `hangar.repo.dir`.
+  [A whole folder](docs/api/trace-import.md#a-whole-folder-again-and-again).
+- **`hangar doctor --local` checks a laptop before any server** (KAN-351), with no login. Its only network calls are
+  one HTTPS request per host. It covers Python and uv, which container runtime answers (Docker Desktop's licence is a
+  `!`), the port, and a TLS-inspecting proxy without `HANGAR_EXTRA_CA_BUNDLE`. It also checks reachability of
+  github.com and the harnesses' hosts, whether jobs would find an API key, and that `hangar trace import` works
+  offline. `hangar up` runs it first and stops on a ✗.
+  [Before a server](docs/team/doctor.md#before-a-server-hangar-doctor-local).
+- **`hangar trace import` names the team harness** (KAN-353). A session's `.claude/team-harness.json`, in its project
+  or, for a directory inside the importer's home, `~/.claude`, sets each turn's `hangar.harness` and its revision,
+  channel and digest, so flightdeck's specs for that harness apply. It is read only when the session's directory is on this computer; `--manifest PATH` and
+  `--no-manifest` override it ([docs/api/trace-import.md](docs/api/trace-import.md#the-team-harness)).
+- **An MCP call's preview keeps the fields that name its target** (KAN-353), like a Jira issue's `summary`, ahead of a
+  long description, as a JSON object. This holds for hangar's own Claude Code runs and for imports.
+- **`hangar doctor` compares the audit table with the audit bucket** (KAN-541). With `HANGAR_AUDIT_BUCKET` set to the
+  locked audit bucket's view, a new `audit bucket` line reads the bucket's audit lines of the last 30 days. It fails
+  when the table stops short of the newest `seq`, holds an entry with another `hash`, or the bucket holds one entry
+  twice with different links: rows cut from the end, a reset table, or a restore from an older backup written past.
+  Unset or unreadable, the line says "not run", never ok. The Terraform audit export grants hangar
+  `roles/logging.viewAccessor` on that one view and outputs `audit_view`; `deploy/gke/up.sh` sets the variable.
+  [Doctor's comparison](docs/security/audit.md#doctors-comparison).
+- A Jira project can attach a versioned standards skill to marked jobs. Hangar validates the configured digest, delivers its full text in the agent prompt, and records the applied skill on the job. See [Jira intake](docs/intake/jira.md).
 
 ### Changed
 
@@ -171,6 +274,62 @@ when a listed person added the label and moved it to the trigger status, by the 
   When any PR merges, hangar checks its other open PRs on that base. One GitHub marks `dirty` gets a round: the agent
   merges the base in, resolves the conflicts, reruns the check, and hangar pushes without force. `autofix` gains
   `conflicts`, on by default.
+- `hangar.shell.ops` finds more test runs (KAN-279): inside loops and conditions (`for f in a; do pytest $f; done`),
+  past a wrapper flag's value (`uv run --project svc pytest`) and in test or CI scripts run by `sh`, `bash` or their
+  path (`bash scripts/ci/verify.sh`). A runner asked only for `--version`, `--help`, `--collect-only` or its test list
+  is no longer a test run. Behavior specs, digests and step labels keyed on `test` see the difference.
+- Spend guardrails are on by default (KAN-290): the owner deploy and the company overlay set a $5 job budget, a $25 a
+  person a day cap, a $500 a person a month cap and a new $50 a repo a day default (`HANGAR_REPO_MAX_USD_PER_DAY`;
+  amounts decided on KAN-536). hangar DMs the person and the admins when a person's or a repo's daily cap is 80% and 100%
+  spent (`HANGAR_SPEND_ALERT_AT`), logs `event=spend_cap` for the new `spend-cap-80` and `spend-cap-100` Cloud
+  Monitoring alerts, and counts `hangar_spend_cap_alerts_total`. `hangar doctor` now fails on a Kubernetes deploy
+  with no budget. Env-setup jobs keep their own $30 budget. See docs/team-scale/spend-guardrails.md.
+- A job budget is a ceiling: only an admin may ask for more than the repo policy's or the deploy's, and a new job's
+  budget is lowered to what is left of its person's and repo's caps.
+- **Jira comments can't pass for trusted ones** (KAN-292). In `jira-<key>.md`, each comment's body, the description,
+  the parent's description and each attachment are fenced so their text can't close the fence. Names, summaries and
+  file names sit on one line in inline code, after hangar's trust label. A comment is trusted only when its author
+  and its last editor are both linked to hangar people. Comments only a group or role can see, and service-desk
+  internal notes (`jsdPublic: false`), are left out, with a count, and their Confluence links aren't read.
+- A hook script now moves `harness_digest` (KAN-374). When a settings file pins its sibling native files with
+  `env.HARNESS_NATIVE_DIGEST` (the team harness writes it), the turn manifest checks the pin: a hook script that
+  doesn't match gives the settings file's hooks a digest no lock holds, so the turn reports drift. Freeze refuses
+  such a turn, and `hangar harness check` fails a harness whose scripts changed under the pin. A settings file
+  without the pin keeps its digest, so existing locks and channels keep their identity. See
+  docs/harness-lock/hook-scripts.md.
+- **Break-glass needs two people, not two tokens** (KAN-554). hangar now records who could hold each token: its
+  person, plus whoever held the token that minted it. Confirming break-glass needs a token no one could hold together
+  with the starting token, so an admin can no longer confirm with a token they minted for another admin. Confirm
+  with your own single sign-on (`hangar login --sso`) or a token minted on the server's host
+  (`hangar token create --person <you>`).
+- **Do this before you need break-glass:** tokens minted before this release can't start or confirm it, admin tokens
+  included. Each admin signs in once with `hangar login --sso` or gets a host-minted token, and checks it with
+  `hangar governance status`. [Break-glass](docs/runbooks/break-glass-tower.md#break-glass).
+- **The driver sidecar's probe and the local runner keep the agent out** (KAN-555). The sidecar probe runs
+  `/bin/sh`, never a `sh` found through the agent's `PATH`, so a planted `~/.local/bin/sh` can't answer it. The
+  relay starts only with a `python3` from a system directory whose library path and links the agent can't change,
+  and the probe's user ids must match the pod's spec, which may not run the agent as root. Sandboxes probed before
+  are probed again. `hangar env local` gives its internal network's bridge no IPv4 address and the agent no IPv6 or
+  raw sockets, so the agent can't reach services on your computer; `check` fails if anything there answers or
+  refuses.
+  On Docker Desktop, `check` also tries Desktop's address for the Mac or Windows host. A probe whose `python3`
+  lists no library directories is refused.
+- **Only the driver speaks for hangar in a run log** (KAN-556). The harness's stderr now reaches the log a whole line
+  at a time, and a line hangar would read as one of the driver's `hangar.*` events is kept with a prefix, on stderr
+  as on stdout. The test is the parser's own, so a line padded with a Unicode space, or nested deeper than the
+  sandbox's Python parses, no longer slips through. The driver signs its events with the run's key: hangar reads no
+  unsigned `hangar.*` line of a live run as an event, even when the key won't open, and a tree counts as trusted
+  only with a valid signature. A harness that fills its stderr pipe no longer stalls a long prompt. A split run's
+  log tail is read as hangar's user, not through the agent's container. A turn still running on the old driver
+  when hangar upgrades loses its approval requests from the log; without the uid split they time out and are
+  denied, so let live turns finish first. [How steering works](docs/steering/how-it-works.md#trees).
+- **The audit sink keeps only real audit lines** (KAN-556). `hangar serve` now writes each log record as one entry:
+  every line after a record's first starts with `| `, uvicorn's lines, warnings and uncaught exceptions included,
+  and a line over 16,000 bytes is cut into such lines before the container runtime splits it. The audit sink's
+  filter in `deploy/terraform/gke/audit.tf` and `modules/hangar-workload/audit.tf`, and the read command they print,
+  are anchored at the start of the line. A sandbox's output quoted in a warning can no longer put a line that looks
+  like an audit record into the locked bucket. An audit record over 16,000 bytes now reaches the bucket cut short
+  (its first piece only); the database keeps it whole. Run `terraform apply` to update the sink.
 
 ### Fixed
 
@@ -199,6 +358,21 @@ when a listed person added the label and moved it to the trigger status, by the 
   ended, so every `run_command` read as `ok`. A shell result is now unknown (no `hangar.tool.ok`, no error), or failed
   when its output ends in the shell's "command not found".
 - A pull request opened in the same second a notifier was first enabled is now sent to it. GitHub dates a PR in whole seconds, so it looked older than the notifier and was dropped (KAN-201).
+- An environment saved over a shipped one (for example to set `warm_pool: 0` on `claude-python`) now finds a relative
+  skill or plugin path in the shipped environment's directory when it isn't beside the saved file, so it renders after
+  the save and after a restart (KAN-304). A copy beside the saved file still wins. A saved child may list an inherited
+  skill again. Saving a spec whose skill path doesn't resolve is refused with a 400 (validating it reports it as
+  not valid), and the catalog is left as it was; the image manifest digests skills where render finds them.
+- **A turn that spends past its budget and then ends before the next poll is now `over_budget`** (KAN-557). Before,
+  only a poll during the turn checked its usage, so the last spending went unseen: the turn counted as finished
+  and its work went out as a ready PR. hangar now checks the usage once more when the turn, or its output-schema
+  repair run, ends. It records `finished over budget (…)` and delivers the work as a draft. Codex, which reports
+  usage only at the end, now has its token and cost budgets applied this way, and so do best-of-N attempts. The
+  agent's own last message stays the summary, and a question it asked still waits for an answer. The job event
+  and GitHub comment now say "over budget" rather than "stopped", since such a turn wasn't stopped.
+- **Internal:** the monthly-cap test no longer flakes (KAN-543). It admitted its first job under the $0.002 cap, so
+  the job's budget was lowered to $0.002 (KAN-290) and its $0.003 raced the over-budget stop. Like the daily-cap
+  tests, it now admits the job before setting the cap.
 
 ## v0.2.0: the safe release
 
