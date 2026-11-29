@@ -18,6 +18,8 @@ hangar repo set acme/app --branch-template 'feature/{ticket_key}-{job}' --requir
 hangar repo check acme/app          # is it ready for agent work? (below)
 ```
 
+<div class="af-table--names" markdown>
+
 | Field | What it sets |
 | --- | --- |
 | `verify` | The repo's check (see [jobs §7](jobs/agent-loop.md)). `""` means no check, even if the environment has one. |
@@ -56,6 +58,8 @@ hangar repo check acme/app          # is it ready for agent work? (below)
 | `title_template` | The title of the repo's agent PRs, e.g. `{ticket_key}: {title}` (`--title-template`; `''` clears it). Placeholders: `{job}`, `{ticket}`, `{ticket_key}`, `{title}`, `{role}`. |
 | `best_of_n` | `{sequential, escalate_at, max_n}` for best-of-N jobs. Attempt 1 runs alone first, may use `escalate_at` of the job budget, and `max_n` caps attempts per risk tier. See [sequential best-of-N](jobs/sequential-best-of-n.md). |
 
+</div>
+
 The repo is `owner/repo` for GitHub (any URL form, any case), or the git URL for another host.
 
 ## Precedence
@@ -83,6 +87,8 @@ environment, then hangar's settings.**
 
 Admin tokens only. The repo is a query or body field, because git URLs carry slashes and colons.
 
+<div class="af-table--names" markdown>
+
 | Route | |
 | --- | --- |
 | `GET /api/repos` | Every policy, each with `allowed_environments` (from `HANGAR_GITHUB_REPOS`), the environment's own `environment_verify`, and the `effective_verify`. |
@@ -90,6 +96,8 @@ Admin tokens only. The repo is a query or body field, because git URLs carry sla
 | `PUT /api/repos/policy` | `{"repo": "acme/app", "verify": "pytest -q"}`: sets the fields sent and keeps the rest; a field sent as `null` is cleared. A policy no job could run with is refused: an unknown environment, an environment the allowlist doesn't have for the repo, or a harness the environment doesn't enable. |
 | `DELETE /api/repos/policy?repo=acme/app[&field=verify]` | Clears the fields named, or removes the policy. |
 | `GET /api/repos/{owner}/{repo}/readiness` | The [readiness report](repo-policy/readiness.md#is-this-repo-ready) for a GitHub repo, the same object `hangar repo check --json` prints. |
+
+</div>
 
 Policies are stored in hangar's database, written durably like `hangar config` settings, and apply to the next job without a restart. Every change is audited (`repo.policy.set`, `.unset`, `.delete`).
 

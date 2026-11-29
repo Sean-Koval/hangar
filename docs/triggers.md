@@ -97,6 +97,8 @@ Systems that can only send webhooks (Sentry, PagerDuty, internal services) start
 
 Store the signing secret in the vault: `hangar cred add sentry-hook --harness webhook --kind generic`.
 
+<div class="af-table--names" markdown>
+
 | Field | Meaning |
 | --- | --- |
 | `secret` | Vault credential with the HMAC key. |
@@ -110,6 +112,8 @@ Store the signing secret in the vault: `hangar cred add sentry-hook --harness we
 | `harness`, `model`, `verify`, `deliver` | Fixed job options for this source. |
 | `template` | `title`, `instructions`, `context` (`name`, `kind`, `content`) and `labels`. `{a.b.c}` is replaced by that payload field (`{list.0}` indexes a list, `{$}` is the whole payload; objects become JSON; missing fields become empty). Nothing else is evaluated. |
 | `filter` | Optional `{"field": "a.b", "equals": value}`, or a list of them (all must match). Other deliveries get `200 {"ignored": ...}`. |
+
+</div>
 
 Formats verified against the providers' docs (October 2026):
 
@@ -162,6 +166,8 @@ The same over REST (`/api/schedules`: `GET`, `POST`, `GET/PATCH/DELETE /{id or n
 
 ## Settings
 
+<div class="af-table--names" markdown>
+
 | Variable | Default | |
 | --- | --- | --- |
 | `HANGAR_GITHUB_TRUSTED` | `[]` | Trusted logins and `@org/team`s; unset: owners, members and collaborators |
@@ -172,5 +178,7 @@ The same over REST (`/api/schedules`: `GET`, `POST`, `GET/PATCH/DELETE /{id or n
 | `HANGAR_INBOUND_MAX_BODY_BYTES` | 1000000 | |
 | `HANGAR_SCHEDULE_POLL_SECONDS` | 10 | Scheduler and approval-expiry loop |
 | `HANGAR_WEBHOOK_REPLAY_HOURS` | 168 | How long signed GitHub and inbound deliveries are remembered |
+
+</div>
 
 Schedules aren't rate limited: each slot runs at most once by design. Rate limits and caps are in [security/front-doors.md](security/front-doors.md#front-door-limits).

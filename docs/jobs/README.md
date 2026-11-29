@@ -105,6 +105,8 @@ curl -sS https://hangar.example.com/api/jobs \
 EOF
 ```
 
+<div class="af-table--names" markdown>
+
 | Field | Meaning |
 | --- | --- |
 | `instructions` | What to do (required, up to 64 KB). |
@@ -123,6 +125,8 @@ EOF
 | `budget` | `{"max_minutes", "max_tokens", "max_cost_usd"}` per agent turn. A turn that crosses it is stopped, and what it did is delivered as a draft (`reason: "over_budget"`). See [Activity, usage and budgets](../activity.md). |
 | `job_budget` | `{"max_cost_usd", "max_tokens", "max_turns"}` for all the job's turns together: follow-ups, verify-fix and auto-fix turns, best-of-N attempts and the judge. Left out: the repo's policy, then `HANGAR_JOB_BUDGET_*`. See [repo-policy.md](../repo-policy/budgets.md#budgets). |
 | `output_schema` | JSON Schema for a structured result; it comes back as `result.data`. See [context exchange](../context-exchange.md). |
+
+</div>
 
 `context` can also carry your local work in progress: `patch` (uncommitted changes) and `bundle` (unpushed commits)
 items, applied before the agent starts. `hangar job submit --from-local` builds them from the current checkout. See

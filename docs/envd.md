@@ -44,10 +44,14 @@ A failed transport drops the cached address, so a resumed pod (new IP) is looked
 
 ## Settings
 
+<div class="af-table--names" markdown>
+
 | Setting | Default | |
 | --- | --- | --- |
 | `HANGAR_ENVD` | `auto` | `off` keeps every call on the provider's exec path. |
 | `HANGAR_ENVD_DIR` | unset | Directory holding `hangar-envd-x86_64` / `hangar-envd-aarch64`. Unset: `/usr/local/lib/hangar` (the control-plane image), then `envd/dist` in a checkout. |
+
+</div>
 
 ## Troubleshooting
 

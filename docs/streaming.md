@@ -34,6 +34,8 @@ Without a daemon the command runs through the provider's exec and its output arr
 
 E2B's `commands.run(background=True)`, `connect`, `send_stdin`, `kill` and `list`, as one MCP tool:
 
+<div class="af-table--names" markdown>
+
 | `action` | Arguments | |
 | --- | --- | --- |
 | `start` | `command`, `cwd` | Starts it (`bash -lc`) and returns its `process_id` at once |
@@ -41,6 +43,8 @@ E2B's `commands.run(background=True)`, `connect`, `send_stdin`, `kill` and `list
 | `input` | `process_id`, `input`, `eof` | Writes to its stdin; `eof` closes it |
 | `kill` | `process_id` | SIGTERM to its process group, SIGKILL 3 s later if it is still running |
 | `list` | | Your processes in the sandbox |
+
+</div>
 
 hangar follows each process and keeps the last 256 KiB of its output (stdout and stderr together) while nobody is
 attached, so attaching later shows what it printed. A process belongs to the token that started it: no other token
@@ -105,6 +109,8 @@ REST: `GET /api/sandboxes/{ref}/watch?path=...&recursive=true` (SSE).
 
 ## Limits and closing
 
+<div class="af-table--names" markdown>
+
 | Setting | Default | |
 | --- | --- | --- |
 | `HANGAR_STREAM_MAX_PER_TOKEN` | 16 | Open streams per token: streamed execs, attaches, event and watch streams. One more is refused (MCP error, REST 429). |
@@ -116,6 +122,8 @@ REST: `GET /api/sandboxes/{ref}/watch?path=...&recursive=true` (SSE).
 | `HANGAR_WATCH_MAX_PER_TOKEN` | 8 | Directory watches per token (envd allows 64 per sandbox) |
 | `HANGAR_STREAM_RECHECK_SECONDS` | 5 | How often open streams check that their token is still valid |
 | `HANGAR_STREAM_TURN_LOGS` | true | Follow running turns' logs through the daemon |
+
+</div>
 
 Every stream ends, with what it has so far and why (`closed`, or an SSE `close` event), when:
 
@@ -131,12 +139,16 @@ Every stream ends, with what it has so far and why (`closed`, or an SSE `close` 
 Each stream is a span (`stream exec`, `stream events`, `stream watch`, `stream process`, `stream turn_log`, ...) with
 its bytes and why it ended. Metrics:
 
+<div class="af-table--names" markdown>
+
 | Metric | |
 | --- | --- |
 | `hangar_streams_open{kind}` | Open streams |
 | `hangar_streams{kind, reason}` | Streams closed: `done`, `client`, `shutdown`, `destroyed`, `paused`, `revoked`, `lifetime`, `error` |
 | `hangar_stream_bytes{kind}` | Bytes streamed |
 | `hangar_stream_first_output_seconds{kind}` | From a stream's start to its first output |
+
+</div>
 
 ## Numbers
 

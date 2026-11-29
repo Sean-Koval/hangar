@@ -31,6 +31,8 @@ deploy:
   environments: [dev]                   # one in v1: promotion to prod stays your CD's and its approvals
 ```
 
+<div class="af-table--names" markdown>
+
 | Field | Meaning |
 | --- | --- |
 | `schema` | `hangar.changeset-profile/v1`. |
@@ -40,6 +42,8 @@ deploy:
 | `land_order` | Every role the agent writes, in the order their PRs land. A role that didn't change is skipped. |
 | `primary` | The role whose repo is the parent job's `repo` (its checkout is the one in session checkpoints). Default: `code` when there is one, else the last role in `land_order`. |
 | `deploy` | Optional. `role`: a `read` role outside `land_order` (the step changes it, never the agent). `after`: roles of `land_order` that must have merged (default: all of them). `ready` (default: ready at once) and `apply`: [deliverers](#deliverers), each a `kind` plus its own settings. `environments`: at most one name, `{environment}` in templates. |
+
+</div>
 
 `hangar changeset validate FILE` checks a profile offline. Setting it (`hangar changeset profile-set FILE`, `PUT /api/changesets/profiles`) also checks that the environment exists and that each deliverer kind is registered. Each change set keeps a copy of the profile it was made from and its `profile_digest` (sha256 over the profile's content), so editing a profile changes new sets only.
 
@@ -101,6 +105,8 @@ Each change of state is an event on the parent job (`changeset.landing: …`, `c
 
 **Events out.** Every [notifier](plugins.md#events) (the signed webhook to a chat bot, say) hears the set's progress as `hangar.event/v1` events with stable ids (`<changeset>:<type>[:<key>]`, so a repeat is the same event), carrying the parent job, its person and its `reply_to`:
 
+<div class="af-table--names" markdown>
+
 | Type | When | Key |
 | --- | --- | --- |
 | `changeset.created` | the parent job is submitted | |
@@ -109,6 +115,8 @@ Each change of state is an event on the parent job (`changeset.landing: …`, `c
 | `changeset.landed` | a role's PR merged | `<role>` |
 | `changeset.landing`, `changeset.deploying`, `changeset.done`, `changeset.broken` | the set's state changed | |
 | `changeset.deployed` | the deploy PR merged | `<deploy role>` |
+
+</div>
 
 Each part job carries the parent's `relay.reply_to` label, so the PRs' own events (`pr.opened`, `pr.approved`, `pr.landed`) go to the same conversation.
 
@@ -121,10 +129,14 @@ The deploy step is two **deliverers**, named by `kind` (`hangar.plugin/v1`, `src
 
 Two are built in:
 
+<div class="af-table--names" markdown>
+
 | Kind | `ready` | `apply` |
 | --- | --- | --- |
 | `command` | ready at once | `run`: one command line, run in the checkout; a non-zero exit fails the step with its output |
 | `image-ready` | ready when `image:tag` is in its registry (asked over the OCI distribution API, as `hangar images` does: Workload Identity or a Google access token for Google's registries, others anonymously or by their challenge). A registry that can't answer is "not yet", with a note. Gives `{ready.image}` and `{ready.digest}` to `apply`. | none (a ready check only) |
+
+</div>
 
 A step's settings take placeholders: `{<role>.merge_sha}`, `{<role>.pr}`, `{<role>.repo}` for each merged role, `{changeset}`, `{ticket}`, `{ticket_key}`, `{environment}` and, in `apply`, `{ready.<key>}`. In a command each value is shell-quoted. A placeholder with no value (a role that didn't change, say) fails the step rather than running it with a hole in it.
 
@@ -134,11 +146,15 @@ Your own deliverer, an Argo CD bumper for example, is an object with a `kind` an
 
 Three [repo policy](repo-policy.md) fields apply to every job, single-repo or not, and to each repo of a change set:
 
+<div class="af-table--names" markdown>
+
 | Field | Meaning |
 | --- | --- |
 | `branch_template` | The job's branch in this repo, e.g. `feature/{ticket_key}-{job}`. It must contain `{job}` (a job only ever pushes a new branch of its own). Without a ticket, a template that uses one falls back to `hangar/<job>`, and the job's events say so. Unset: `hangar/<job>`. A branch a caller names itself must still be under `hangar/`. |
 | `require_ticket` | `true` refuses a job with no `ticket`. |
 | `title_template` | The title of the job's PRs, e.g. `{ticket_key}: {title}`. Unset, or without a ticket: the job's title. |
+
+</div>
 
 Placeholders: `{job}`, `{ticket}`, `{ticket_key}` (`PAY-412` for `jira:PAY-412`), `{title}` and `{role}`. Set them with `hangar repo set` or `PUT /api/repos/policy`.
 

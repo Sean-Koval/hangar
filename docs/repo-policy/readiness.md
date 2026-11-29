@@ -10,6 +10,8 @@ it, and the last line says `ready` or `not ready (N failing)`. It exits 1 when a
 prints the object `GET /api/repos/{owner}/{repo}/readiness` returns (admin tokens):
 `{repo, ready, failing, warnings, summary, checks: [{check, status, detail, fix}]}`.
 
+<div class="af-table--names" markdown>
+
 | Check | `ok` when | Not ok |
 | --- | --- | --- |
 | `allowlist` | the repo is in `HANGAR_GITHUB_REPOS` | fail |
@@ -34,6 +36,8 @@ prints the object `GET /api/repos/{owner}/{repo}/readiness` returns (admin token
 | `credentials ENV` | the agent login a job no person owns would use is an API key | fail for a subscription login (`oauth_token`, `auth_file`) or none ([team.md](../team/subscription-logins.md)) |
 | `jira`, `jira transitions KEY` | a Jira project maps to the repo, and its workflow has the trigger status and the `started`, `needs_input`, `delivered` and `failed` statuses | fail for a status the workflow lacks; warn for no project or an unset stage; ok when Jira intake is off |
 | `slack` | informational: the channels that start jobs on the repo | warn when Slack is on and no channel maps to it |
+
+</div>
 
 The environments are the policy's, those `HANGAR_GITHUB_REPOS` lists for the repo, and any a Jira project mapped to it
 names. Nothing is written to GitHub, Jira or Slack: every call is a read, except the App's installation-token mint,

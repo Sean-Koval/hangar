@@ -148,6 +148,8 @@ use it by default with `HANGAR_DEFAULT_HARNESS=team-default@stable`. Set `HANGAR
 
 ## REST
 
+<div class="af-table--names" markdown>
+
 | Route | |
 | --- | --- |
 | `POST /api/credentials` | `team: true` makes a team credential (admins); `person` an admin names makes it that person's; otherwise an admin's is their own and a member's is theirs. `team: true` with a subscription login is refused (403). The answer has `owner`. |
@@ -157,6 +159,8 @@ use it by default with `HANGAR_DEFAULT_HARNESS=team-default@stable`. Set `HANGAR
 | `DELETE /api/people/{id}/links?source=github&id=alice-gh` | Unlinks it (admins). |
 | `GET /api/people` | Each person with their `links` and inbox delivery settings (`notify`, `tz`, `digest`, `digest_weekends`, `quiet`). |
 | `PUT /api/people/{id}/delivery` | `{"dm": "off", "tz": "Europe/Berlin", "digest": ["09:30"], "digest_weekends": false, "quiet": "20:00-08:00"}`, any subset: the person themselves, or an admin. |
+
+</div>
 
 ## Moved from this page
 

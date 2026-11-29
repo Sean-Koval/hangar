@@ -16,6 +16,8 @@ Everything is set through `HANGAR_*` settings (see `src/hangar/config.py`), whic
 
 `hangar config list` shows each value and where it came from. The common settings:
 
+<div class="af-table--names" markdown>
+
 | Variable | Purpose |
 | --- | --- |
 | `HANGAR_ADMIN_TOKEN` | Admin bearer token. If unset, a bootstrap token is generated once. |
@@ -29,6 +31,8 @@ Everything is set through `HANGAR_*` settings (see `src/hangar/config.py`), whic
 | `HANGAR_EXTRA_CA_BUNDLE` | PEM file trusted inside every image, for corporate TLS-inspecting proxies |
 | `HANGAR_DEFAULT_TTL_MINUTES` / `HANGAR_MAX_SANDBOXES` | Fleet guardrails |
 | `HANGAR_E2B_GCP_SERVICE_ACCOUNT_JSON` / `HANGAR_E2B_AWS_*` / `HANGAR_E2B_REGISTRY_USERNAME` | How E2B pulls images from a private `HANGAR_REGISTRY` |
+
+</div>
 
 `hangar gc` lists containers left behind by crashed creates or other state directories, and `hangar gc --yes` removes
 them.

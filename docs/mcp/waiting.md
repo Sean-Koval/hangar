@@ -53,6 +53,8 @@ Clients without elicitation see the requests in `pending_approvals` (on `wait_fo
 
 ## Resources and subscriptions
 
+<div class="af-table--names" markdown>
+
 | URI | Content |
 | --- | --- |
 | `hangar://sessions/<name>` | the session (JSON): state, turns, summaries, question, checkpoints |
@@ -64,6 +66,8 @@ Clients without elicitation see the requests in `pending_approvals` (on `wait_fo
 | `.../events?since=<seq>` | only the events after `seq` (what a subscriber reads after a notification) |
 | `hangar://sandboxes/<sandbox>/watch?path=<dir>` | file changes under a directory, watched while you subscribe ([streaming](../streaming.md#file-watches)) |
 | `hangar://inbox` | what needs you: PRs to review, agents' questions, approvals, failed jobs ([landing](../landing/review.md#7-the-inbox-what-needs-you)); it changes with any job or session |
+
+</div>
 
 `exec(stream=true)` sends a command's output as progress notifications while it runs, and `process` runs background
 commands you attach to later; see [streaming](../streaming.md).

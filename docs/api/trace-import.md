@@ -10,10 +10,14 @@ hangar trace import ~/.claude/projects/-home-me-repo/<session>.jsonl --out analy
 
 It writes two files into `--out`, and prints a count of events by kind and spans by tool kind:
 
+<div class="af-table--names" markdown>
+
 | File | What it holds |
 | --- | --- |
 | `events.jsonl` | One event per line, numbered by `seq` from 1, in the shape `GET /api/sessions/{name}/events` returns. The trace compiler reads it with its `hangar-events/v1` profile. |
 | `trace.json` | A `hangar.trace/v1` session export ([the contract](traces.md)): one `session` span, one `turn` per prompt. |
+
+</div>
 
 ## A whole folder, again and again
 

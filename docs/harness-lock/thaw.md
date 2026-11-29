@@ -114,9 +114,13 @@ team-default@r14` for a thawed job) as git trailers, and its review packet shows
 version against `harnesses.lock.yaml`, and each `path:` skill against its source in the environments that declare
 it. It changes nothing; exit 1 when something is outdated.
 
+<div class="af-table--names" markdown>
+
 | Variable | Default | |
 | --- | --- | --- |
 | `HANGAR_HARNESS_REPO` | unset | The harness registry: a local checkout, or a git URL with an optional `#ref` ([the team harness repo](../harness-lock.md#the-team-harness-repo)) |
 | `HANGAR_HARNESS_REPO_REFRESH_SECONDS` | `600` | How often hangar fetches a URL registry (also on a GitHub `push` webhook) |
 | `HANGAR_DEFAULT_HARNESS` | unset | The lock intake jobs run from when they name none, e.g. `team-default@stable` |
 | `HANGAR_HARNESS_DRIFT` | `warn` | What turn 1's drift from its lock does: `warn` or `fail` |
+
+</div>

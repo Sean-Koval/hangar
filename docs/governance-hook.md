@@ -13,11 +13,15 @@ governance:
 
 Or for every environment with `HANGAR_GOVERNANCE_HOOK=required`. Either one is enough: an environment can't loosen the default.
 
+<div class="af-table--names" markdown>
+
 | Setting | What it holds |
 | --- | --- |
 | `HANGAR_GOVERNANCE_URL` | Tower's address, as the sandbox reaches it |
 | `HANGAR_GOVERNANCE_HOOK_CREDENTIAL` | The vault credential with a coding agent's key in Tower |
 | `HANGAR_GOVERNANCE_HOOK_WAIT_SECONDS` | How long the hook waits for a person to sign, 300 by default |
+
+</div>
 
 An environment with `allowlist` egress needs Tower's host on its list.
 

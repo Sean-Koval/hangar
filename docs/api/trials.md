@@ -10,6 +10,8 @@ and model.
 A pin set records what a trial runs with. Once created it never changes: its id is the hash of its content, the store
 refuses to update or delete a row (SQLite triggers), and there is no `PUT` or `DELETE`.
 
+<div class="af-table--names" markdown>
+
 | Field | Meaning |
 | --- | --- |
 | `id` | `pin-<sha256 of the canonical body>[:16]`: the same content always gives the same id |
@@ -25,6 +27,8 @@ refuses to update or delete a row (SQLite triggers), and there is no `PUT` or `D
 | `knowledge_snapshot` | Optional: a retrieval snapshot id, once a retrieval tool exists |
 | `overlay_digest` | Only on pin sets an overlay experiment records ([jobs/experiments.md](../jobs/experiments.md)) |
 | `created_by`, `created_at` | The first creator; not part of the id |
+
+</div>
 
 ```bash
 # a proposed pin set from what hangar runs now: the lock's digest, model and approvals, the environment's digests,
@@ -58,6 +62,8 @@ curl -s -X POST $HANGAR/api/trials -H "Authorization: Bearer $TOKEN" -d '{
 curl -s $HANGAR/api/trials/job-1a2b3c4d.2 -H "Authorization: Bearer $TOKEN"
 ```
 
+<div class="af-table--names" markdown>
+
 | Request field | Meaning |
 | --- | --- |
 | `pin_set` | The pin set to run against |
@@ -70,6 +76,8 @@ curl -s $HANGAR/api/trials/job-1a2b3c4d.2 -H "Authorization: Bearer $TOKEN"
 | `variant`, `name` | Labels: the variant's name in the index (default: the pin set's id), the experiment's name |
 | `reuse` | `{min_trials: k}`: use cached trials of the same key when it has at least k ([the cache](#the-cache)) |
 | `task_digest` | Flightdeck's own task digest for the cache key (default: computed from the task) |
+
+</div>
 
 **How they run.** hangar makes one experiment job for the request, whose only variant is the pin set
 (`{harness_lock}`). Its trials run as experiment trials do:

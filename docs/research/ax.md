@@ -83,6 +83,8 @@ The launch post's "durable execution … via an event log and snapshotting", "se
 
 hangar's `Provider` interface ([`providers/base.py`](https://github.com/Sean-Koval/hangar/blob/main/src/hangar/providers/base.py)) is small on purpose: "everything above this layer … is built on `exec`, `read_file` and `write_file`". Here is how each method would map onto AX:
 
+<div class="af-table--names" markdown>
+
 | `Provider` method | On AX | Notes |
 | --- | --- | --- |
 | `capabilities` | `pause=True`, `full_snapshots=False`, `warm_pools=True` (Substrate golden snapshots and WorkerPools), `microvm=True` if the template uses the microVM class, `local_build=False`, `image_volumes=False` | AX exposes no snapshot or fork RPC |
@@ -98,6 +100,8 @@ hangar's `Provider` interface ([`providers/base.py`](https://github.com/Sean-Kov
 | `explain_pending` | Task conditions (`WorkspaceReady`, `Ready`) and the reason | |
 | `set_expiry` | none: hangar's reaper enforces TTLs, as on Docker | AX lists "token/timeout budgets" on its roadmap |
 | `snapshot` / `delete_snapshot` | not available; `fork_session` keeps using 0010 checkpoints | "Stateful Task Branching" is on the roadmap |
+
+</div>
 
 **What's missing or awkward:**
 

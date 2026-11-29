@@ -48,6 +48,8 @@ curl -X POST "$HANGAR_URL/api/runs/ses-1a2b3c4d.run-5e6f7a8b/fork" -H "Authoriza
 curl "$HANGAR_URL/api/forks/job-9c8d7e6f" -H "Authorization: Bearer $TOKEN"
 ```
 
+<div class="af-table--names" markdown>
+
 | Field | |
 | --- | --- |
 | `at_seq` | The step to fork at: the tape's answers for steps 1..N are replayed, the request after step N is checked, then the run goes live. `0` checks the first request and goes live at once. |
@@ -56,6 +58,8 @@ curl "$HANGAR_URL/api/forks/job-9c8d7e6f" -H "Authorization: Bearer $TOKEN"
 | `on_divergence` | `stop` (the default: the trial ends at the divergence) or `live` (it goes live from there). |
 | `budget` | Each continuation's job budget (default `{"max_cost_usd": 5}`). |
 | `wait_seconds` | Answer once every prefix has settled, or after this long (0: at once, `status: replaying`). |
+
+</div>
 
 `divergence` is `null` when every trial's prefix was clean, else the earliest trial's `{seq, kind, ...}`: `model`
 (the requests differ outside tool outputs), `tool` (a tool's output differs: a test that reads the clock), `network`

@@ -38,11 +38,15 @@ HANGAR_TIERS='{"fast": ["e2b"], "isolated": ["kubernetes"], "heavy": ["kubernete
 A heavy sandbox only ever runs on a provider listed there, in order, falling back past one that is full or down. It
 never runs anywhere else: like `isolated`, it is a security choice (a privileged sandbox needs a VM around it).
 
+<div class="af-table--names" markdown>
+
 | Provider | What a heavy sandbox is | Setup |
 | --- | --- | --- |
 | `kubernetes` | a Kata pod (`HANGAR_HEAVY_RUNTIME_CLASS`, `kata-qemu-runtime-rs`) on the `sandboxes-heavy` pool | [Running on GKE](../gke/microvms.md#4a-the-heavy-tier-optional): the pool, kata-deploy, and the Agent Sandbox controller caveat |
 | `e2b` | an E2B or CubeSandbox microVM | [the microVM tier](../microvm.md#the-heavy-tier-on-microvms) |
 | `docker` | a privileged runc container: **root on the host** | `HANGAR_HEAVY_DOCKER_PRIVILEGED=true`, for CI and throwaway machines only |
+
+</div>
 
 ## What decides
 

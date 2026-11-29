@@ -18,6 +18,8 @@ To onboard the team itself (people, credentials, and each repo's App, branch pro
 
 ### Settings
 
+<div class="af-table--names" markdown>
+
 | Variable | Default | |
 | --- | --- | --- |
 | `HANGAR_MAX_SANDBOXES` | 120 (was 50) | The whole fleet: 60 sessions, job slots (8, or up to 24 set by hand), best-of-N attempts, forks, logins |
@@ -29,6 +31,8 @@ To onboard the team itself (people, credentials, and each repo's App, branch pro
 | `HANGAR_SANDBOX_RETENTION_DAYS` / `HANGAR_SANDBOX_ARCHIVE_DAYS` | 7 / 180 | When settled records move to the archive, and when archived ones are deleted (0 = never) |
 | `HANGAR_WORKSPACE_TRANSFER_MB` | 1024 | Workspace archives in the control plane's memory at once (read at startup) |
 | `HANGAR_K8S_CPU_REQUEST_FRACTION` | 0.5 | Share of an environment's `cpus` a sandbox pod requests; the limit stays `cpus`. 1 = Guaranteed QoS, as before |
+
+</div>
 
 `GET /api/overview` reports the per-person sandbox and session caps as `person_caps`; the web UI's **Fleet → Owners**
 view shows each person's use of them, with their sandboxes by environment and what they spent today.

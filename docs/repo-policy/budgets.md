@@ -29,10 +29,14 @@ For each field the order is the job, then the repo's policy, then the settings.
 Evals run on API keys with dollar caps, so eval spend has a monthly budget of its own, across experiments and trials
 (#182):
 
+<div class="af-table--names" markdown>
+
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `HANGAR_EVAL_BUDGET_USD_MONTH` | 1500 | The team's eval spend per calendar month (UTC); 0 turns the eval budget off |
 | `HANGAR_EVAL_AUTHOR_CAP_USD_MONTH` | 400 | Each author's share; `hangar person set alice --eval-cap 600` (an admin) gives one person their own |
+
+</div>
 
 - **What counts.** Eval jobs (`queue_class: eval`: experiment trials, the trials API's, shadows) created this month,
   by their author: the experiment's person, else who asked for it. Every session that carried a trial counts, deleted

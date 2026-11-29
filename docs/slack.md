@@ -83,6 +83,8 @@ hangar setup slack --manifest slack-app.yaml
 
 ## Settings
 
+<div class="af-table--names" markdown>
+
 | Variable | Default | |
 | --- | --- | --- |
 | `HANGAR_SLACK_SIGNING_SECRET_CREDENTIAL` | | Vault credential holding the signing secret. The Slack routes return 404 until it is set. |
@@ -91,6 +93,8 @@ hangar setup slack --manifest slack-app.yaml
 | `HANGAR_SLACK_USERS` | `[]` | Slack user IDs (`U…`, or `T…/U…` to pin the workspace) allowed to start jobs and follow up on team jobs. Empty means anyone in a mapped channel from the app's workspace. A linked account is always allowed. Members of other organizations (Slack Connect) count only when listed here. |
 | `HANGAR_SLACK_TEAMS` | `[]` | Other workspace IDs (`T…`) whose members count as your own, for Enterprise Grid orgs whose users carry another workspace's ID |
 | `HANGAR_SLACK_API_URL` | `https://slack.com/api` | |
+
+</div>
 
 ## How it behaves
 

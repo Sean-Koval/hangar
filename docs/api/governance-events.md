@@ -6,12 +6,16 @@ Tower pushes approval events and run stops to hangar on one route. This page is 
 
 The route answers 404 until governance is on. It needs both settings below; a secret named but not stored answers 503.
 
+<div class="af-table--names" markdown>
+
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `HANGAR_GOVERNANCE` | `off` | Any kind in `shadow` or `enforce` (here or in `HANGAR_GOVERNANCE_MODES`) turns the route on |
 | `HANGAR_GOVERNANCE_WEBHOOK_SECRET` | unset | The vault credential holding the secret Tower signs with: `tower-webhook` on GKE |
 | `HANGAR_GOVERNANCE_URL`, `HANGAR_GOVERNANCE_CREDENTIAL` | unset | Where hangar re-reads a decision, and its key for that |
 | `HANGAR_GOVERNANCE_SUSPEND_AFTER_SECONDS` | `60` | How long a tool call waits in its turn before the session is suspended |
+
+</div>
 
 ## The request
 
@@ -36,10 +40,14 @@ Each refusal is audited `governance.event_rejected` with its reason. A replay an
 
 ## The events
 
+<div class="af-table--names" markdown>
+
 | `kind` | Fields hangar reads | What hangar does |
 | --- | --- | --- |
 | `approval.created`, `approval.decided` | `approval.id`; `approval.decided_by` for display | Re-reads `GET /v1/decisions/{id}` and acts on that answer |
 | `run.stop` | `run.session` or `corr.session`, else `run.job` or `corr.job`; `run.run`; `run.stopped_by`; `run.reason` | Interrupts the run and marks the session stopped |
+
+</div>
 
 An approval event is a hint. Its payload never decides anything, so events may arrive late, twice or out of order. A "decided" before its "created" is kept for an hour. hangar reads it once the call it decides starts waiting.
 

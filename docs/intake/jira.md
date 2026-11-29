@@ -53,6 +53,8 @@ hangar config set jira '{
 
 Or a label starts jobs: `"trigger": {"label": "hangar"}`, or `{"status": "Ready for agent", "label": "hangar"}` for either. A status is the better door for planned work: it is where the ticket sits on the board, and moving it is a decision someone made.
 
+<div class="af-table--names" markdown>
+
 | Field | Meaning |
 | --- | --- |
 | `url`, `email`, `token_credential` | The site and the account the API token belongs to (basic auth) |
@@ -69,6 +71,8 @@ Or a label starts jobs: `"trigger": {"label": "hangar"}`, or `{"status": "Ready 
 | `context_comments`, `context_max_bytes` | What `jira-<key>.md` holds besides the description: the newest comments (30), fenced, trusted only when author and last editor are linked, restricted ones left out; the parent or epic, subtasks, links, text attachments (1 MB each) and [Confluence pages](confluence.md); at most 200,000 bytes, with a note on what was cut |
 | `agent_release` | Who may release a ticket to agents: `people` (account ids, no default) and `labels` (`exec:agent`, `lane:agent`). Without it, a ticket with a release label is refused. See [Who releases a ticket to agents](agent-release.md) |
 | `automation_max_transition_age_minutes`, `automation_max_starts_per_issue_per_day` | The [Automation fallback](#fallback-an-automation-rule) only: how recent the issue's trigger transition must be (10), and how many jobs one issue may start a day (3) |
+
+</div>
 
 A stage's status can't be the trigger status: hangar would move the issue back into the trigger and start the job again. `hangar doctor` checks the configuration, that the credentials are stored, that the token works (`GET /myself`) and that every mapped repo is allowlisted, and shows the trigger (`jira trigger`).
 

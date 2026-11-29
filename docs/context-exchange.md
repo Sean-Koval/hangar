@@ -67,12 +67,16 @@ Every sandbox has the `hangar-agent` helper on its `PATH` (installed at sandbox 
 
 `context` takes the same items on `submit_job`, `follow_up_job`, `new_session` and `send_to_session` (REST, MCP and the CLI's `--file PATH` and `--text TEXT`):
 
+<div class="af-table--names" markdown>
+
 | `kind` | Content | What happens |
 | --- | --- | --- |
 | `text`, `file`, `log`, `issue`, `diff` | text, or base64 with `"encoding": "base64"` | Written to `in/<turn>/<name>` (a job's first-turn context goes in the job directory itself, as before). Up to 50 items and 2 MB per turn. |
 | `url` | `url` | Listed in the prompt. |
 | `patch` | a `git diff --binary` | Applied on top of the branch before the turn, as uncommitted changes. If it doesn't apply, the turn fails with git's reason. Up to 10 MB. |
 | `bundle` | a base64 git bundle, plus `base_commit` | Its commits are fetched and the work branch moved to them: a fast-forward, or a fresh start if the session has no commits of its own yet (the session's base becomes `base_commit`). `base_commit` must be on the remote. Up to 50 MB. |
+
+</div>
 
 Build both from a checkout yourself:
 
@@ -105,6 +109,8 @@ git diff --binary HEAD > local.patch                      # plus untracked files
 
 ## Settings
 
+<div class="af-table--names" markdown>
+
 | Variable | Default | |
 | --- | --- | --- |
 | `HANGAR_EXCHANGE_MAX_PATCH_MB` | 10 | `patch` items, and the largest `get_session_patch` |
@@ -115,3 +121,5 @@ git diff --binary HEAD > local.patch                      # plus untracked files
 | `HANGAR_EXCHANGE_MAX_ARTIFACTS_MB` | 100 | Per turn |
 | `HANGAR_EXCHANGE_INLINE_ARTIFACT_KB` | 512 | Largest `get_artifact` answer |
 | `HANGAR_EXCHANGE_REPAIR_TIMEOUT_MINUTES` | 10 | The repair turn for a missing or invalid result |
+
+</div>
