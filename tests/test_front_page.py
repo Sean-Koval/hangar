@@ -85,10 +85,12 @@ def test_the_fleet_views_are_explained_on_the_console_page_only():
 
 def test_the_front_pages_link_the_roadmap_not_issue_numbers():
     """Status lives on the suite roadmap (agent-factory AGENTS.md): the README, the docs home and the nav name no
-    issue or ticket numbers; a demo's fictional issue and PR (#42, #43) are what is on screen, not status."""
+    issue or ticket numbers; a demo's fictional issue and PR (#42, #43) are what is on screen, not status. The one
+    exception is the parked notice at the top of the README and the docs home, which names its decision (KAN-739)."""
     nav = re.search(r"^nav:\n(.*)", (ROOT / "mkdocs.yml").read_text(), re.M | re.S).group(1)
+    exempt = r"#4[23]\b|^> \*\*Parked [^\n]*KAN-739\.\*\*$"
     for text, name in ((README, "README.md"), (INDEX, "docs/index.md"), (nav, "the nav")):
-        refs = set(re.findall(r"KAN-\d+|#\d+", re.sub(r"#4[23]\b", "", text)))
+        refs = set(re.findall(r"KAN-\d+|#\d+", re.sub(exempt, "", text, flags=re.M)))
         assert not refs, f"{name} names {sorted(refs)}; link the roadmap instead"
 
 

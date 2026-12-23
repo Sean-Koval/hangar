@@ -15,8 +15,6 @@ on:
       - docs/assets/front/**
       - src/hangar/ui/**
       - docs/stylesheets/airframe.css
-  schedule:
-    - cron: "17 6 * * 1"  # weekly: the UI and the CLI change without touching these paths
   workflow_dispatch:
 
 permissions:

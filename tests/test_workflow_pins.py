@@ -1,7 +1,7 @@
 """Every third-party action is pinned by full commit SHA, with its version in a comment (KAN-171, security review M-6).
 
 A tag can be moved by whoever controls the action's repository, and several jobs hold `id-token: write`, the deploy
-identity or an App key. Dependabot (.github/dependabot.yml) bumps the SHAs and their comments."""
+identity or an App key. Dependabot bumped the SHAs until hangar was parked (KAN-739); its config is removed."""
 
 from __future__ import annotations
 
@@ -32,6 +32,6 @@ def test_every_action_is_pinned_by_commit_sha_with_its_version():
     assert not no_version, "add the version after the SHA (`  # vX.Y.Z`):\n" + "\n".join(no_version)
 
 
-def test_dependabot_bumps_the_pinned_actions():
-    text = (ROOT / ".github" / "dependabot.yml").read_text()
-    assert re.search(r'package-ecosystem:\s*"?github-actions"?', text)
+def test_parked_repo_runs_no_dependabot():
+    """KAN-739: hangar is parked, so no bot opens version-bump PRs against it."""
+    assert not (ROOT / ".github" / "dependabot.yml").exists()

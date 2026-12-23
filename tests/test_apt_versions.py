@@ -49,9 +49,11 @@ def test_release_and_main_builds_bust_the_apt_cache(workflow, value):
         assert "date -u +%G-W%V" in text
 
 
-def test_the_weekly_check_is_scheduled_with_least_privilege():
+def test_the_apt_check_runs_by_hand_with_least_privilege():
+    """KAN-739: hangar is parked, so the weekly schedule is off; the check still runs on workflow_dispatch."""
     text = (WORKFLOWS / "apt-versions.yml").read_text()
-    assert re.search(r"^\s+- cron:", text, re.M) and "scripts/ci/apt_versions.py" in text
+    assert "workflow_dispatch:" in text and "scripts/ci/apt_versions.py" in text
+    assert not re.search(r"^\s+- cron:", text, re.M)
     assert re.search(r"^permissions:\n  contents: read\n", text, re.M)
     granted = set(re.findall(r"^\s+(\w[\w-]*): write", text, re.M))
     assert granted == {"issues"}, granted

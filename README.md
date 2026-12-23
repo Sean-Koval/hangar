@@ -1,3 +1,5 @@
+> **Parked 2026-12: not maintained; see KAN-739.**
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-dark.svg">
   <img alt="hangar: hand a ticket to a coding agent in an isolated cloud sandbox, and get back a verified draft pull request. Part of the agent factory (run plane)." src="docs/assets/brand/banner-light.svg" width="960" height="320">
@@ -30,7 +32,7 @@ The **review loop**: decide what is held, read the agent's change as a greyscale
 
 ## Where it sits
 
-Many doors bring work in; hangar runs it; the pull request is the one gate out. Around it, the team harness repo defines the harness (ai-dlc adds an optional workflow plugin), flightdeck judges the runs and [Tower](https://sean-koval.github.io/agent-factory/tools/workspace/), the Govern plane, decides risky actions. hangar asks it once an admin turns governance on ([spec 0015](docs/specs/0015-governance-decision-point.md)).
+Many doors bring work in; hangar runs it; the pull request is the one gate out. Around it, the team harness repo defines the harness, flightdeck judges the runs and [Tower](https://sean-koval.github.io/agent-factory/tools/workspace/), the Govern plane, decides risky actions. hangar asks it once governance is on ([spec 0015](docs/specs/0015-governance-decision-point.md)).
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/front/hangar-suite-light.png">
