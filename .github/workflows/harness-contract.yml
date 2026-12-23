@@ -10,8 +10,6 @@ on:
   pull_request:
   push:
     branches: [main]
-  schedule:
-    - cron: "41 6 * * *"  # KAN-275: nightly, 36 minutes before the canary (07:17 UTC)
   workflow_dispatch:
 
 concurrency:

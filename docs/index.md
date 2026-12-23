@@ -4,6 +4,8 @@ hide:
   - toc
 ---
 
+> **Parked 2026-12: not maintained; see KAN-739.**
+
 <div class="af-hero af-hero--visual" markdown>
 <div markdown>
 <span class="af-eyebrow">Agent factory · Run</span>
@@ -39,7 +41,7 @@ hide:
 
 ## How it works
 
-Many doors bring work in; hangar runs it in a sandbox and verifies it; the pull request is the one gate out. Around it, the team harness repo defines what the agents run, flightdeck judges the runs and [Tower](https://sean-koval.github.io/agent-factory/tools/workspace/) decides risky actions once an admin turns governance on. The suite's [architecture page](https://sean-koval.github.io/agent-factory/architecture/) shows how they connect.
+Many doors bring work in; hangar runs and verifies it; the pull request is the one gate out. Around it, the team harness repo defines what the agents run, flightdeck judges the runs and [Tower](https://sean-koval.github.io/agent-factory/tools/workspace/) decides risky actions. The suite's [architecture page](https://sean-koval.github.io/agent-factory/architecture/) shows how they connect.
 
 <figure class="af-figure af-figure--wide" markdown="0">
 --8<-- "hangar-suite.svg"

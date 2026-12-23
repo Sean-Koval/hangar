@@ -6,8 +6,6 @@
 # The fix is `python scripts/ci/apt_versions.py --write` and a PR. It never talks to the cluster.
 name: apt-versions
 on:
-  schedule:
-    - cron: "41 6 * * 2"  # weekly, Tuesdays
   workflow_dispatch:
 
 concurrency:
