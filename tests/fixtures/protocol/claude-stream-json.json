@@ -23,7 +23,8 @@
   "session_id",
   "state",
   "type",
-  "uuid"
+  "uuid",
+  "written_at"
  ],
  "control_cancel_request": [
   "request_id",
@@ -57,6 +58,7 @@
   "fast_mode_state",
   "is_error",
   "modelUsage",
+  "model_usage_since_last_result",
   "num_turns",
   "permission_denials",
   "queued_turn_count",
@@ -94,7 +96,8 @@
   "usage.speed",
   "user_message_uuid",
   "user_message_uuids",
-  "uuid"
+  "uuid",
+  "written_at"
  ],
  "result/success": [
   "api_error_status",
@@ -103,9 +106,11 @@
   "fast_mode_disabled_reason",
   "fast_mode_state",
   "first_content_frame_ms",
+  "first_request_cache_read_input_tokens",
   "first_request_input_tokens",
   "is_error",
   "modelUsage",
+  "model_usage_since_last_result",
   "num_turns",
   "permission_denials",
   "queued_turn_count",
@@ -148,9 +153,11 @@
   "usage.speed",
   "user_message_uuid",
   "user_message_uuids",
-  "uuid"
+  "uuid",
+  "written_at"
  ],
  "system/init": [
+  "additional_directories",
   "agents",
   "analytics_disabled",
   "apiKeySource",
@@ -164,11 +171,14 @@
   "memory_paths.auto",
   "messaging_socket_path",
   "model",
+  "original_cwd",
   "output_style",
   "per_turn_effort_active",
   "permissionMode",
   "plugins",
   "product_feedback_disabled",
+  "sandbox_enabled",
+  "served_by_anthropic",
   "session_id",
   "skills",
   "slash_commands",
@@ -176,8 +186,12 @@
   "terminal_slash_commands",
   "tools",
   "type",
+  "ultrathink_available",
+  "ultrathink_typed_raises",
+  "user_message_uuids",
   "uuid",
-  "view_mode"
+  "view_mode",
+  "written_at"
  ],
  "user": [
   "message",
